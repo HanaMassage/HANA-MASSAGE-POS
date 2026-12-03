@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5efe4">
 <title>HANA | Massage & Wellness POS</title>
-<!-- HANA Japanese Spa theme assets are stored in ./hana-assets/ -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,8 +35,8 @@
 body {
   margin:0;
   background:
-    linear-gradient(rgba(250,246,238,.88),rgba(250,246,238,.90)),
-    url('hana-assets/washi-background.jpg') center top / cover fixed,
+    radial-gradient(ellipse at 15% 10%,rgba(220,197,164,.16),transparent 35%),
+    radial-gradient(ellipse at 90% 85%,rgba(222,190,174,.13),transparent 35%),
     var(--cream);
   color:var(--text);
   font-family:'Kanit',sans-serif;
@@ -56,9 +55,7 @@ button { cursor:pointer; }
 
 /* SIDEBAR */
 .sidebar {
-  background:
-    linear-gradient(rgba(246,239,226,.80),rgba(239,229,214,.88)),
-    url('hana-assets/sidebar-wood.jpg') center / cover;
+  background:#eee5d8;
   border-right:1px solid var(--border);
   padding:25px 17px;
   display:flex;
@@ -183,20 +180,6 @@ button { cursor:pointer; }
   max-width:1700px;
   width:100%;
   margin:auto;
-  position:relative;
-  isolation:isolate;
-}
-.main::after {
-  content:"";
-  position:fixed;
-  right:0;
-  bottom:0;
-  width:clamp(105px,15vw,205px);
-  height:clamp(105px,15vw,205px);
-  background:url('hana-assets/corner-japanese.jpg') right bottom / contain no-repeat;
-  opacity:.72;
-  pointer-events:none;
-  z-index:-1;
 }
 
 .topbar {
@@ -205,11 +188,6 @@ button { cursor:pointer; }
   align-items:center;
   gap:15px;
   margin-bottom:26px;
-  min-height:92px;
-  padding:14px 18px;
-  border-radius:16px;
-  background:linear-gradient(90deg,rgba(250,246,238,.96) 0%,rgba(250,246,238,.82) 42%,rgba(250,246,238,.28) 100%),url('hana-assets/sakura-banner.jpg') right center / auto 100% no-repeat;
-  border:1px solid rgba(225,207,180,.55);
 }
 
 .page-heading h1 {
@@ -248,6 +226,55 @@ button { cursor:pointer; }
   background:var(--paper);
   color:#947b5c;
   font-size:17px;
+}
+
+/* WELCOME */
+.welcome {
+  background:linear-gradient(105deg,#e9dfcf,#f5ecdf 65%,#eee3d4);
+  border:1px solid #e2d5c2;
+  border-radius:var(--radius);
+  padding:23px 27px;
+  margin-bottom:22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  position:relative;
+  overflow:hidden;
+}
+
+.welcome:after {
+  content:"❀";
+  position:absolute;
+  right:25px;
+  top:-26px;
+  font-size:130px;
+  color:rgba(183,145,111,.13);
+  pointer-events:none;
+}
+
+.welcome h2 {
+  font-family:'Noto Serif Thai',serif;
+  font-size:20px;
+  font-weight:500;
+  margin:0 0 5px;
+  color:#72563c;
+}
+
+.welcome p {
+  font-size:12px;
+  color:#947f68;
+  margin:0;
+}
+
+.welcome-tag {
+  background:rgba(255,253,248,.65);
+  border:1px solid rgba(189,155,104,.3);
+  border-radius:30px;
+  padding:8px 15px;
+  font-size:11px;
+  color:#8d7354;
+  z-index:1;
 }
 
 /* STATS */
@@ -365,13 +392,12 @@ button { cursor:pointer; }
   background:#fffdf9;
   border:1px solid #e8dece;
   border-radius:15px;
-  padding:0 0 12px;
+  padding:14px;
   text-align:left;
   transition:.2s;
   min-width:0;
   color:var(--text);
   position:relative;
-  overflow:hidden;
 }
 
 .bed-card:hover {
@@ -379,17 +405,6 @@ button { cursor:pointer; }
   box-shadow:0 8px 20px rgba(103,78,51,.09);
   border-color:#cbb28e;
 }
-
-.bed-photo {
-  display:block;
-  width:100%;
-  height:118px;
-  object-fit:cover;
-  margin:0 0 10px;
-  border-bottom:1px solid #e8dece;
-}
-
-.bed-card .bed-top,.bed-card .bed-service,.bed-card .bed-therapist,.bed-card .bed-time { margin-left:13px; margin-right:13px; }
 
 .bed-top {
   display:flex;
@@ -405,7 +420,12 @@ button { cursor:pointer; }
   color:#6d563f;
 }
 
-.bed-symbol { display:none; }
+.bed-symbol {
+  font-size:24px;
+  margin:13px 0 8px;
+  display:block;
+  opacity:.8;
+}
 
 .bed-service {
   font-size:12px;
@@ -680,7 +700,6 @@ tr:last-child td { border-bottom:0; }
 
 @media(max-width:760px) {
   .app { display:block; }
-  .sidebar { background-position:center 38%; }
   .sidebar {
     min-height:auto;
     padding:10px 13px;
@@ -712,11 +731,7 @@ tr:last-child td { border-bottom:0; }
   }
   .nav-icon { font-size:14px;width:auto; }
   .main { padding:19px 13px 25px; }
-  .topbar {
-    align-items:flex-start;
-    background-size:cover, auto 100%;
-    background-position:center, right center;
-  }
+  .topbar { align-items:flex-start; }
   .page-heading h1 { font-size:21px; }
   .date-display { display:none; }
   .welcome { padding:18px; }
@@ -734,507 +749,12 @@ tr:last-child td { border-bottom:0; }
 
 @media(max-width:420px) {
   .bed-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
-  .bed-card { padding:0 0 10px; }
-  .bed-photo { height:104px; }
+  .bed-card { padding:11px; }
   .bed-name { font-size:13px; }
   .bed-symbol { font-size:21px; }
   .bed-service { font-size:11px; }
   .legend { gap:8px; }
 }
-
-
-/* HANA iPad / Tablet layout */
-@media (min-width:761px) and (max-width:1100px) {
-  .app {
-    display:block;
-    min-height:100vh;
-  }
-
-  .sidebar {
-    min-height:auto;
-    padding:12px 18px;
-    border-right:0;
-    border-bottom:1px solid var(--border);
-    display:flex;
-    flex-direction:row;
-    align-items:center;
-    gap:14px;
-    overflow-x:auto;
-    background-position:center 42%;
-  }
-
-  .brand {
-    flex:0 0 auto;
-    padding:0 14px 0 0;
-    border:0;
-    gap:9px;
-  }
-
-  .brand-mark {
-    width:42px;
-    height:42px;
-    font-size:21px;
-  }
-
-  .brand-name { font-size:18px; }
-  .brand-sub { font-size:8px; letter-spacing:1.4px; }
-
-  .menu-label,
-  .sidebar-bottom {
-    display:none;
-  }
-
-  .sidebar > .nav,
-  .sidebar > nav.nav {
-    flex:0 0 auto;
-    flex-direction:row;
-    gap:5px;
-    min-width:max-content;
-  }
-
-  .nav-item {
-    min-height:44px;
-    width:auto;
-    padding:10px 12px;
-    font-size:12px;
-    white-space:nowrap;
-  }
-
-  .nav-icon {
-    width:auto;
-    font-size:16px;
-  }
-
-  .main {
-    max-width:none;
-    padding:20px 22px 30px;
-  }
-
-  .stats {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
-  }
-
-  .stat-card { padding:15px 17px; }
-
-  .bed-grid {
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:12px;
-  }
-
-  .bed-photo { height:112px; }
-
-  .lower-grid {
-    grid-template-columns:minmax(0,1.25fr) minmax(250px,.9fr);
-    gap:14px;
-  }
-
-  .section { padding:18px; }
-
-  button,
-  .nav-item,
-  .quick-button,
-  .icon-button,
-  .close-button {
-    touch-action:manipulation;
-  }
-
-  .quick-button,
-  .btn {
-    min-height:46px;
-  }
-}
-
-/* iPad portrait and compact tablets */
-@media (min-width:761px) and (max-width:900px) {
-  .sidebar {
-    align-items:flex-start;
-    flex-wrap:wrap;
-    gap:8px 12px;
-  }
-
-  .brand {
-    width:100%;
-    padding-bottom:8px;
-    border-bottom:1px solid rgba(223,210,192,.8);
-  }
-
-  .sidebar > .nav,
-  .sidebar > nav.nav {
-    max-width:100%;
-    overflow-x:auto;
-    padding-bottom:2px;
-  }
-
-  .main { padding:16px 16px 26px; }
-
-  .topbar {
-    min-height:78px;
-    margin-bottom:17px;
-    padding:12px 15px;
-  }
-
-  .page-heading h1 { font-size:22px; }
-
-  .bed-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:11px;
-  }
-
-  .bed-photo { height:125px; }
-
-  .lower-grid { grid-template-columns:1fr; }
-
-  .section { padding:15px; }
-}
-
-/* Touch-friendly sizing on all touch layouts */
-@media (pointer:coarse) {
-  .nav-item,
-  .quick-button,
-  .icon-button,
-  .btn,
-  .close-button {
-    min-height:44px;
-  }
-
-  .bed-card {
-    -webkit-tap-highlight-color:transparent;
-  }
-
-  .bed-card:active,
-  .quick-button:active,
-  .nav-item:active {
-    transform:scale(.99);
-  }
-}
-
-
-
-/* HANA dashboard: lock sidebar/header/summary; scroll only the bed area */
-@media (min-width: 761px) {
-  html, body {
-    height: 100%;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .app {
-    height: 100dvh;
-    min-height: 0;
-    overflow: hidden;
-    grid-template-columns: 245px minmax(0, 1fr);
-  }
-
-  .sidebar {
-    position: relative;
-    height: 100dvh;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-  }
-
-  .main {
-    height: 100dvh;
-    min-height: 0;
-    overflow: hidden;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 14px;
-    padding: 18px 24px 16px;
-  }
-
-  .topbar {
-    margin-bottom: 0;
-    flex-shrink: 0;
-  }
-
-  #dashboardPage {
-    min-height: 0;
-    overflow: hidden;
-    display: grid;
-    grid-template-rows: auto minmax(170px, 1fr) auto;
-    gap: 12px;
-  }
-
-  #dashboardPage > .stats {
-    margin-bottom: 0;
-    gap: 10px;
-  }
-
-  #dashboardPage > .stats .stat-card {
-    padding: 12px 16px;
-  }
-
-  #dashboardPage > .stats .stat-number {
-    margin-top: 6px;
-    font-size: 22px;
-  }
-
-  .bed-section {
-    min-height: 0;
-    margin-bottom: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding: 14px 17px;
-  }
-
-  .bed-section .section-header {
-    flex: 0 0 auto;
-    margin-bottom: 10px;
-  }
-
-  .bed-scroll {
-    min-width: 0;
-    min-height: 0;
-    flex: 1 1 auto;
-    overflow: auto;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    padding: 2px 3px 8px 0;
-  }
-
-  .bed-grid {
-    min-width: 720px;
-    grid-template-columns: repeat(4, minmax(155px, 1fr));
-    align-content: start;
-    gap: 10px;
-  }
-
-  .bed-photo {
-    height: clamp(76px, 11vh, 118px);
-  }
-
-  .lower-grid {
-    min-height: 0;
-    max-height: 230px;
-    overflow: hidden;
-    gap: 12px;
-    margin-bottom: 0;
-  }
-
-  .lower-grid > .section {
-    min-height: 0;
-    overflow: hidden;
-    margin-bottom: 0;
-    padding: 12px 15px;
-  }
-
-  .lower-grid .section-header {
-    margin-bottom: 7px;
-  }
-
-  .lower-grid .summary-box {
-    padding: 9px 12px;
-    margin-bottom: 7px;
-  }
-
-  .lower-grid .summary-row {
-    margin: 5px 0;
-    font-size: 11px;
-  }
-
-  .lower-grid .summary-total {
-    padding-top: 7px;
-    margin-top: 7px;
-  }
-
-  .lower-grid .quick-actions {
-    gap: 6px;
-  }
-
-  .lower-grid .quick-button {
-    padding: 7px 6px;
-    font-size: 10px;
-  }
-
-  .lower-grid .quick-button span {
-    font-size: 15px;
-    margin-bottom: 2px;
-  }
-
-  .footer {
-    display: none;
-  }
-}
-
-/* On smaller touch screens, keep the page usable with natural vertical scrolling. */
-@media (max-width: 760px) {
-  .bed-scroll {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  .bed-grid {
-    min-width: 520px;
-  }
-}
-
-
-/* =========================================================
-   HANA REDESIGN — quiet Japanese luxury / warm wood & ink
-   Visual-only layer. Existing HTML, IDs, and JavaScript stay.
-   ========================================================= */
-:root{
-  --cream:#f4f0e8;
-  --cream2:#e9e1d4;
-  --paper:#fffefa;
-  --wood:#9b7954;
-  --wood-dark:#5b4635;
-  --gold:#c5a875;
-  --text:#39382f;
-  --muted:#918b7e;
-  --green:#68745f;
-  --green-light:#e8ede4;
-  --pink:#c98f85;
-  --pink-light:#f5e9e5;
-  --border:#e6dfd3;
-  --shadow:0 7px 24px rgba(58,49,37,.055);
-  --radius:15px;
-}
-body{
-  background:
-    radial-gradient(ellipse at 90% 0%,rgba(218,204,180,.23),transparent 36%),
-    #f3f0e9;
-  color:#3c3b33;
-  font-weight:300;
-}
-.app{grid-template-columns:252px minmax(0,1fr)}
-.sidebar{
-  background:
-    linear-gradient(180deg,rgba(38,39,32,.97),rgba(48,43,35,.985)),
-    url('hana-assets/sidebar-wood.jpg') center/cover;
-  border-right:1px solid rgba(197,168,117,.22);
-  padding:26px 17px 20px;
-  color:#eee8dc;
-}
-.brand{border-bottom:1px solid rgba(222,207,177,.18);padding:5px 8px 25px}
-.brand-mark{
-  background:linear-gradient(145deg,#d8c49e,#a98d61);
-  border:1px solid rgba(255,255,255,.25);
-  color:#302e26;
-  box-shadow:0 4px 14px rgba(0,0,0,.2);
-}
-.brand-name{color:#f5efe3;font-size:23px;letter-spacing:3px}
-.brand-sub{color:#c6ad82;letter-spacing:1.65px}
-.menu-label{color:#a99570;margin:25px 10px 10px;letter-spacing:2px;font-size:9px}
-.nav{gap:6px}
-.nav-item{
-  color:#d2cabb;
-  padding:12px 13px;
-  border:1px solid transparent;
-  border-radius:10px;
-  font-size:12px;
-}
-.nav-item:hover{background:rgba(255,255,255,.07);color:#fff8e9}
-.nav-item.active{
-  color:#f9f3e7;
-  background:linear-gradient(100deg,rgba(173,143,95,.30),rgba(173,143,95,.10));
-  border-color:rgba(198,169,117,.3);
-  box-shadow:inset 3px 0 #c8aa76;
-}
-.nav-icon{color:#c5a875}
-.sidebar-bottom{border-top:1px solid rgba(222,207,177,.18)}
-.shop-status{background:rgba(255,255,255,.055);border:1px solid rgba(222,207,177,.18);color:#eee8dc}
-.status-line{color:#eee8dc}
-.green-dot{background:#a6b58d;box-shadow:0 0 0 4px rgba(166,181,141,.12)}
-.shop-small{color:#b6a990}
-.main{
-  max-width:none;
-  padding:20px 25px 16px;
-}
-.main::after{opacity:.18;width:150px;height:150px}
-.topbar{
-  min-height:82px;
-  margin-bottom:20px;
-  padding:14px 22px;
-  border:1px solid #e5ddcf;
-  border-radius:13px;
-  background:
-    linear-gradient(90deg,rgba(255,254,250,.98) 0%,rgba(255,254,250,.94) 62%,rgba(255,254,250,.42) 100%),
-    url('hana-assets/sakura-banner.jpg') right center/auto 100% no-repeat;
-  box-shadow:0 3px 14px rgba(67,56,42,.035);
-}
-.page-heading h1{font-size:23px;color:#46453a;letter-spacing:.1px}
-.page-heading p{font-size:11px;color:#928b7e}
-.date-display{
-  background:#f8f5ef;
-  border:1px solid #e7dfd2;
-  border-radius:9px;
-  padding:9px 13px;
-  color:#76664e;
-}
-.icon-button{background:#fffefa;border:1px solid #e6dfd3;border-radius:10px;color:#8a7655}
-.stats{gap:12px;margin-bottom:18px}
-.stat-card{
-  position:relative;
-  background:#fffefa;
-  border:1px solid #e8e1d6;
-  border-radius:13px;
-  padding:15px 17px;
-  box-shadow:0 4px 16px rgba(59,49,36,.035);
-}
-.stat-card:before{
-  content:"";
-  position:absolute;left:0;top:15px;bottom:15px;width:3px;
-  border-radius:0 3px 3px 0;background:#bba174;
-}
-.stat-title{color:#938b7c;font-size:11px}
-.stat-icon{background:#f1ece2;color:#91764e;border-radius:10px;width:32px;height:32px}
-.stat-number{font-size:24px;color:#454338;margin-top:9px}
-.stat-foot{color:#a29a8d;font-size:10px}
-.section{
-  background:#fffefa;
-  border:1px solid #e7e0d5;
-  border-radius:14px;
-  padding:17px 18px;
-  box-shadow:0 4px 18px rgba(59,49,36,.035);
-}
-.section-title{color:#454438;font-size:17px}
-.section-sub{color:#999183;font-size:10px}
-.legend{color:#817c70}
-.legend-dot{width:7px;height:7px}
-
-.lower-grid{gap:13px}
-.lower-grid>.section{padding:14px 16px}
-th{color:#9b9487;font-size:9px;border-bottom:1px solid #ebe5db}
-td{color:#6f6a5f;border-bottom:1px solid #f1ede6;font-size:10px;padding:10px 8px}
-.amount{color:#806b4b}
-.payment-tag{background:#edf1e9;color:#65745a;border-radius:5px}
-.summary-box{background:#f6f3ec;border:1px solid #ebe4d8;border-radius:10px}
-.summary-row{color:#898274;font-size:11px}
-.summary-row strong{color:#514d41}
-.summary-total{border-top:1px solid #e4dccf}
-.quick-button{
-  background:#fffefa;
-  border:1px solid #e7dfd2;
-  color:#77674e;
-  border-radius:9px;
-  transition:.18s;
-}
-.quick-button:hover{background:#f4f0e8;border-color:#d2c2a5}
-.modal-backdrop{background:rgba(30,29,25,.55);backdrop-filter:blur(3px)}
-.modal{border:1px solid #e5dccd;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.2)}
-.modal-header{border-bottom:1px solid #eee7dc}
-.modal-title{color:#49463b}
-.form-group select,.form-group input{border:1px solid #e4dccf;border-radius:9px;background:#fffefa}
-.btn{border-radius:9px}
-.btn-primary{background:#626d56}
-.btn-primary:hover{background:#505a46}
-.btn-secondary{background:#eee8dc;color:#655a49}
-.btn-danger{background:#a96f64}
-.empty-note{color:#989083}
-
-/* Keep the redesigned palette and proportions on compact devices. */
-@media(max-width:760px){
-  .sidebar{background:linear-gradient(180deg,#292a23,#383329);border-bottom:1px solid rgba(197,168,117,.25)}
-  .main{padding:14px 12px 22px}
-  .topbar{padding:13px 14px;min-height:72px}
-  .page-heading h1{font-size:19px}
-  .stat-card{padding:13px}
-  .section{padding:14px}
-}
-
 </style>
 </head>
 
@@ -1300,7 +820,7 @@ td{color:#6f6a5f;border-bottom:1px solid #f1ede6;font-size:10px;padding:10px 8px
     <header class="topbar">
       <div class="page-heading">
         <h1 id="pageTitle">หน้าหลัก</h1>
-        <p>ภาพรวมการให้บริการ</p>
+        <p>ยินดีต้อนรับสู่ระบบจัดการร้าน HANA</p>
       </div>
       <div class="top-actions">
         <div class="date-display" id="todayDate">กำลังโหลดวันที่...</div>
@@ -1309,6 +829,14 @@ td{color:#6f6a5f;border-bottom:1px solid #f1ede6;font-size:10px;padding:10px 8px
     </header>
 
     <div id="dashboardPage">
+      <section class="welcome">
+        <div>
+          <h2>ยินดีต้อนรับสู่ HANA</h2>
+          <p>ความสงบ เรียบง่าย และการดูแลที่ใส่ใจในทุกรายละเอียด</p>
+        </div>
+        <div class="welcome-tag">花 Japanese Wellness</div>
+      </section>
+
       <section class="stats">
         <div class="stat-card">
           <div class="stat-top">
@@ -1347,7 +875,7 @@ td{color:#6f6a5f;border-bottom:1px solid #f1ede6;font-size:10px;padding:10px 8px
         </div>
       </section>
 
-      <section class="section bed-section">
+      <section class="section">
         <div class="section-header">
           <div>
             <div class="section-title">สถานะเตียงนวด</div>
@@ -1359,7 +887,7 @@ td{color:#6f6a5f;border-bottom:1px solid #f1ede6;font-size:10px;padding:10px 8px
             <span class="legend-item"><i class="legend-dot" style="background:#d5bd91"></i> เตรียมเตียง</span>
           </div>
         </div>
-        <div class="bed-scroll"><div class="bed-grid" id="bedGrid"></div></div>
+        <div class="bed-grid" id="bedGrid"></div>
       </section>
 
       <div class="lower-grid">
@@ -1522,7 +1050,6 @@ function renderBeds() {
 
     return `
       <button class="bed-card ${bed.status}" onclick="openBed(${bed.id})">
-        <img class="bed-photo" src="hana-assets/beds/bed-${String(bed.id).padStart(2,'0')}.jpg" alt="ห้องนวดเตียง ${bed.id}" loading="lazy" onerror="this.style.display='none'">
         <div class="bed-top">
           <span class="bed-name">${bed.name}</span>
           <span class="bed-status ${statusClass}">${statusText}</span>
