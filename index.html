@@ -1070,6 +1070,201 @@ tr:last-child td { border-bottom:0; }
   }
 }
 
+
+/* =========================================================
+   HANA REDESIGN — quiet Japanese luxury / warm wood & ink
+   Visual-only layer. Existing HTML, IDs, and JavaScript stay.
+   ========================================================= */
+:root{
+  --cream:#f4f0e8;
+  --cream2:#e9e1d4;
+  --paper:#fffefa;
+  --wood:#9b7954;
+  --wood-dark:#5b4635;
+  --gold:#c5a875;
+  --text:#39382f;
+  --muted:#918b7e;
+  --green:#68745f;
+  --green-light:#e8ede4;
+  --pink:#c98f85;
+  --pink-light:#f5e9e5;
+  --border:#e6dfd3;
+  --shadow:0 7px 24px rgba(58,49,37,.055);
+  --radius:15px;
+}
+body{
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(218,204,180,.23),transparent 36%),
+    #f3f0e9;
+  color:#3c3b33;
+  font-weight:300;
+}
+.app{grid-template-columns:252px minmax(0,1fr)}
+.sidebar{
+  background:
+    linear-gradient(180deg,rgba(38,39,32,.97),rgba(48,43,35,.985)),
+    url('hana-assets/sidebar-wood.jpg') center/cover;
+  border-right:1px solid rgba(197,168,117,.22);
+  padding:26px 17px 20px;
+  color:#eee8dc;
+}
+.brand{border-bottom:1px solid rgba(222,207,177,.18);padding:5px 8px 25px}
+.brand-mark{
+  background:linear-gradient(145deg,#d8c49e,#a98d61);
+  border:1px solid rgba(255,255,255,.25);
+  color:#302e26;
+  box-shadow:0 4px 14px rgba(0,0,0,.2);
+}
+.brand-name{color:#f5efe3;font-size:23px;letter-spacing:3px}
+.brand-sub{color:#c6ad82;letter-spacing:1.65px}
+.menu-label{color:#a99570;margin:25px 10px 10px;letter-spacing:2px;font-size:9px}
+.nav{gap:6px}
+.nav-item{
+  color:#d2cabb;
+  padding:12px 13px;
+  border:1px solid transparent;
+  border-radius:10px;
+  font-size:12px;
+}
+.nav-item:hover{background:rgba(255,255,255,.07);color:#fff8e9}
+.nav-item.active{
+  color:#f9f3e7;
+  background:linear-gradient(100deg,rgba(173,143,95,.30),rgba(173,143,95,.10));
+  border-color:rgba(198,169,117,.3);
+  box-shadow:inset 3px 0 #c8aa76;
+}
+.nav-icon{color:#c5a875}
+.sidebar-bottom{border-top:1px solid rgba(222,207,177,.18)}
+.shop-status{background:rgba(255,255,255,.055);border:1px solid rgba(222,207,177,.18);color:#eee8dc}
+.status-line{color:#eee8dc}
+.green-dot{background:#a6b58d;box-shadow:0 0 0 4px rgba(166,181,141,.12)}
+.shop-small{color:#b6a990}
+.main{
+  max-width:none;
+  padding:20px 25px 16px;
+}
+.main::after{opacity:.18;width:150px;height:150px}
+.topbar{
+  min-height:82px;
+  margin-bottom:20px;
+  padding:14px 22px;
+  border:1px solid #e5ddcf;
+  border-radius:13px;
+  background:
+    linear-gradient(90deg,rgba(255,254,250,.98) 0%,rgba(255,254,250,.94) 62%,rgba(255,254,250,.42) 100%),
+    url('hana-assets/sakura-banner.jpg') right center/auto 100% no-repeat;
+  box-shadow:0 3px 14px rgba(67,56,42,.035);
+}
+.page-heading h1{font-size:23px;color:#46453a;letter-spacing:.1px}
+.page-heading p{font-size:11px;color:#928b7e}
+.date-display{
+  background:#f8f5ef;
+  border:1px solid #e7dfd2;
+  border-radius:9px;
+  padding:9px 13px;
+  color:#76664e;
+}
+.icon-button{background:#fffefa;border:1px solid #e6dfd3;border-radius:10px;color:#8a7655}
+.stats{gap:12px;margin-bottom:18px}
+.stat-card{
+  position:relative;
+  background:#fffefa;
+  border:1px solid #e8e1d6;
+  border-radius:13px;
+  padding:15px 17px;
+  box-shadow:0 4px 16px rgba(59,49,36,.035);
+}
+.stat-card:before{
+  content:"";
+  position:absolute;left:0;top:15px;bottom:15px;width:3px;
+  border-radius:0 3px 3px 0;background:#bba174;
+}
+.stat-title{color:#938b7c;font-size:11px}
+.stat-icon{background:#f1ece2;color:#91764e;border-radius:10px;width:32px;height:32px}
+.stat-number{font-size:24px;color:#454338;margin-top:9px}
+.stat-foot{color:#a29a8d;font-size:10px}
+.section{
+  background:#fffefa;
+  border:1px solid #e7e0d5;
+  border-radius:14px;
+  padding:17px 18px;
+  box-shadow:0 4px 18px rgba(59,49,36,.035);
+}
+.section-title{color:#454438;font-size:17px}
+.section-sub{color:#999183;font-size:10px}
+.legend{color:#817c70}
+.legend-dot{width:7px;height:7px}
+.bed-section{background:rgba(255,254,250,.94)}
+.bed-grid{gap:12px}
+.bed-card{
+  background:#fffefa;
+  border:1px solid #e9e3d9;
+  border-radius:12px;
+  box-shadow:0 2px 9px rgba(55,48,38,.025);
+  padding-bottom:13px;
+}
+.bed-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 9px 20px rgba(55,48,38,.09);
+  border-color:#cdbb9c;
+}
+.bed-photo{
+  height:clamp(82px,12vh,122px);
+  border-bottom:1px solid #e8e1d6;
+  margin-bottom:11px;
+  filter:saturate(.82);
+}
+.bed-name{color:#49483d;font-size:14px}
+.bed-service{color:#756b5b;font-size:11px}
+.bed-therapist{color:#a0998d;font-size:10px}
+.bed-time{color:#927b57;font-size:10px}
+.bed-status{font-size:9px;padding:4px 9px;border-radius:6px;font-weight:400}
+.status-ready{color:#617354;background:#edf1e9}
+.status-busy{color:#a56f65;background:#f7ece8}
+.status-clean{color:#92764e;background:#f3eee3}
+.bed-card.ready{border-top:2px solid #9eae8f}
+.bed-card.busy{border-top:2px solid #d39a8f}
+.bed-card.clean{border-top:2px solid #c8ae7d}
+.lower-grid{gap:13px}
+.lower-grid>.section{padding:14px 16px}
+th{color:#9b9487;font-size:9px;border-bottom:1px solid #ebe5db}
+td{color:#6f6a5f;border-bottom:1px solid #f1ede6;font-size:10px;padding:10px 8px}
+.amount{color:#806b4b}
+.payment-tag{background:#edf1e9;color:#65745a;border-radius:5px}
+.summary-box{background:#f6f3ec;border:1px solid #ebe4d8;border-radius:10px}
+.summary-row{color:#898274;font-size:11px}
+.summary-row strong{color:#514d41}
+.summary-total{border-top:1px solid #e4dccf}
+.quick-button{
+  background:#fffefa;
+  border:1px solid #e7dfd2;
+  color:#77674e;
+  border-radius:9px;
+  transition:.18s;
+}
+.quick-button:hover{background:#f4f0e8;border-color:#d2c2a5}
+.modal-backdrop{background:rgba(30,29,25,.55);backdrop-filter:blur(3px)}
+.modal{border:1px solid #e5dccd;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.2)}
+.modal-header{border-bottom:1px solid #eee7dc}
+.modal-title{color:#49463b}
+.form-group select,.form-group input{border:1px solid #e4dccf;border-radius:9px;background:#fffefa}
+.btn{border-radius:9px}
+.btn-primary{background:#626d56}
+.btn-primary:hover{background:#505a46}
+.btn-secondary{background:#eee8dc;color:#655a49}
+.btn-danger{background:#a96f64}
+.empty-note{color:#989083}
+
+/* Keep the redesigned palette and proportions on compact devices. */
+@media(max-width:760px){
+  .sidebar{background:linear-gradient(180deg,#292a23,#383329);border-bottom:1px solid rgba(197,168,117,.25)}
+  .main{padding:14px 12px 22px}
+  .topbar{padding:13px 14px;min-height:72px}
+  .page-heading h1{font-size:19px}
+  .stat-card{padding:13px}
+  .section{padding:14px}
+}
+
 </style>
 </head>
 
