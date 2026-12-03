@@ -689,6 +689,23 @@ tr:last-child td { border-bottom:0; }
   padding:12px;
 }
 
+
+/* SERVICE MANAGEMENT */
+.service-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.service-form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
+.service-form-grid .form-group{margin:0}
+.service-table{min-width:650px}
+.service-action{display:flex;gap:6px;flex-wrap:wrap}
+.service-action .btn{padding:7px 10px;font-size:11px}
+.service-status{display:inline-block;padding:4px 9px;border-radius:20px;font-size:10px;background:#edf1e7;color:#718263}
+.service-status.inactive{background:#f7e9e5;color:#a36f61}
+.service-counts{display:flex;gap:10px;flex-wrap:wrap}
+.service-count-pill{background:#f4ecdf;border:1px solid #e7dac7;padding:8px 12px;border-radius:11px;font-size:11px;color:#806b53}
+.service-message{font-size:12px;color:#8b7b66;min-height:18px;margin-top:8px}
+.service-price{font-family:'Noto Serif Thai',serif;font-weight:600;color:#806446}
+@media(max-width:760px){.service-form-grid{grid-template-columns:1fr 1fr}.service-form-grid .form-group:first-child{grid-column:1/-1}}
+@media(max-width:420px){.service-form-grid{grid-template-columns:1fr}.service-form-grid .form-group:first-child{grid-column:auto}}
+
 /* RESPONSIVE */
 @media(max-width:1100px) {
   .app { grid-template-columns:205px minmax(0,1fr); }
@@ -960,18 +977,47 @@ tr:last-child td { border-bottom:0; }
       </div>
     </div>
 
+    <div id="servicesPage" style="display:none">
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-title">จัดการรายการบริการ</div>
+            <div class="section-sub">เพิ่ม แก้ไขราคา ระยะเวลา และค่ามือหมอ โดยบันทึกลง Google Sheets</div>
+          </div>
+          <div class="service-counts">
+            <span class="service-count-pill">รายการทั้งหมด <strong id="serviceTotal">0</strong></span>
+            <span class="service-count-pill">เปิดใช้งาน <strong id="serviceActive">0</strong></span>
+          </div>
+        </div>
+        <div class="service-form-grid">
+          <div class="form-group"><label for="serviceNameInput">ชื่อรายการบริการ</label><input id="serviceNameInput" placeholder="เช่น นวดไทย" maxlength="100"></div>
+          <div class="form-group"><label for="serviceDurationInput">เวลา (นาที)</label><input id="serviceDurationInput" type="number" min="1" step="1" placeholder="60"></div>
+          <div class="form-group"><label for="servicePriceInput">ราคาบริการ (บาท)</label><input id="servicePriceInput" type="number" min="0" step="0.01" placeholder="300"></div>
+          <div class="form-group"><label for="serviceFeeInput">ค่ามือหมอ (บาท)</label><input id="serviceFeeInput" type="number" min="0" step="0.01" placeholder="100"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="serviceSaveButton" onclick="saveService()">บันทึกรายการ</button>
+          <button class="btn btn-secondary" onclick="resetServiceForm()">ล้างข้อมูล</button>
+          <button class="btn btn-secondary" onclick="loadServices(true)">↻ โหลดข้อมูลใหม่</button>
+        </div>
+        <div class="service-message" id="serviceMessage" role="status"></div>
+      </section>
+      <section class="section">
+        <div class="section-header"><div><div class="section-title">รายการบริการในระบบ</div><div class="section-sub">ข้อมูลจาก Google Sheets แท็บ Services</div></div></div>
+        <div class="table-wrap">
+          <table class="service-table">
+            <thead><tr><th>ชื่อบริการ</th><th>เวลา</th><th>ราคาบริการ</th><th>ค่ามือหมอ</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
+            <tbody id="servicesTableBody"><tr><td colspan="6" class="empty-note">กำลังโหลดรายการบริการ...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
     <section class="section" id="otherPage" style="display:none">
       <div class="section-title" id="otherTitle">หน้าระบบ</div>
-      <p class="section-sub" id="otherDescription">
-        ส่วนนี้จะพัฒนาในขั้นตอนถัดไป
-      </p>
-      <div class="empty-note" style="padding:35px 10px">
-        หน้านี้ยังอยู่ระหว่างการพัฒนา
-        <br>ข้อมูลจะเชื่อมต่อกับ Google Sheets ในขั้นตอนถัดไป
-      </div>
-      <button class="btn btn-primary" onclick="showPage('dashboard')">
-        กลับหน้าหลัก
-      </button>
+      <p class="section-sub" id="otherDescription">ส่วนนี้จะพัฒนาในขั้นตอนถัดไป</p>
+      <div class="empty-note" style="padding:35px 10px">หน้านี้ยังอยู่ระหว่างการพัฒนา<br>ข้อมูลจะเชื่อมต่อกับ Google Sheets ในขั้นตอนถัดไป</div>
+      <button class="btn btn-primary" onclick="showPage('dashboard')">กลับหน้าหลัก</button>
     </section>
 
     <div class="footer">
@@ -997,8 +1043,8 @@ tr:last-child td { border-bottom:0; }
   HANA MASSAGE POS
   Frontend version 1.0
 
-  ขณะนี้ใช้ข้อมูลตัวอย่างสำหรับทดสอบหน้าจอ
-  ยังไม่ได้เชื่อมต่อ Google Sheets จริง
+  ข้อมูลบริการเชื่อมต่อ Google Sheets ผ่าน Apps Script JSONP
+  ส่วนเตียงและยอดขายบางส่วนยังเป็นโหมดตัวอย่าง
 */
 
 const beds = [
@@ -1012,13 +1058,11 @@ const beds = [
   {id:8,name:'เตียง 08',status:'ready',service:'',therapist:'',minutes:0}
 ];
 
-const demoServices = [
-  'นวดไทย',
-  'นวดน้ำมัน',
-  'นวดเท้า',
-  'นวดคอ บ่า ไหล่',
-  'นวดประคบสมุนไพร'
-];
+// URL เว็บแอป Google Apps Script ของ HANA
+const HANA_API_URL = 'https://script.google.com/macros/s/AKfycbxX__aeVpQqyasGfvA91U4DuK35S9Tmsslg9bYHGKGq-LT6sXdkNHkDBEsnXxDhCs6p6w/exec';
+let serviceRecords = [];
+let editingServiceId = null;
+let selectedServiceRecord = null;
 
 let sales = [];
 let selectedBed = null;
@@ -1103,23 +1147,26 @@ function openBed(id) {
     content.innerHTML = `
       <div class="form-group">
         <label>เลือกบริการนวด</label>
-        <select id="serviceSelect">
-          <option value="">เลือกบริการ</option>
-          ${demoServices.map(s=>`<option>${s}</option>`).join('')}
+        <select id="serviceSelect" onchange="onBedServiceChange()">
+          <option value="">กำลังโหลดรายการบริการ...</option>
         </select>
+        <div class="section-sub" id="selectedServiceInfo" style="margin-top:7px">เลือกรายการบริการเพื่อดูราคาและเวลา</div>
       </div>
       <div class="form-group">
         <label>ชื่อหมอนวด</label>
         <input id="therapistInput" placeholder="กรอกชื่อหมอนวด">
       </div>
       <div class="form-group">
-        <label>ระยะเวลานวด</label>
-        <select id="durationSelect">
-          <option value="30">30 นาที</option>
-          <option value="60" selected>60 นาที</option>
-          <option value="90">90 นาที</option>
-          <option value="120">120 นาที</option>
-        </select>
+        <label>ระยะเวลาตามรายการบริการ</label>
+        <input id="durationSelect" type="text" value="เลือกบริการก่อน" readonly>
+      </div>
+      <div class="form-group">
+        <label>ราคาบริการ</label>
+        <input id="bedServicePrice" type="text" value="-" readonly>
+      </div>
+      <div class="form-group">
+        <label>ค่ามือหมอ</label>
+        <input id="bedTherapistFee" type="text" value="-" readonly>
       </div>
       <div class="form-group">
         <label>ส่วนลด (บาท)</label>
@@ -1161,15 +1208,19 @@ function openBed(id) {
     `;
   }
 
+  if (selectedBed.status === 'ready') populateBedServiceOptions();
+
   document.getElementById('bedModal').classList.add('show');
 }
 
 function prepareBed() {
-  const service = document.getElementById('serviceSelect').value;
+  const serviceId = document.getElementById('serviceSelect').value;
+  const chosenService = serviceRecords.find(x => String(x.ServiceID) === String(serviceId) && String(x.Status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+  const service = chosenService ? chosenService.ServiceName : '';
   const therapist = document.getElementById('therapistInput').value.trim();
-  const duration = Number(document.getElementById('durationSelect').value);
+  const duration = chosenService ? Number(chosenService.Duration) : 0;
 
-  if (!service) return alert('กรุณาเลือกบริการนวด');
+  if (!chosenService) return alert('กรุณาเลือกรายการบริการจากฐานข้อมูล');
   if (!therapist) return alert('กรุณากรอกชื่อหมอนวด');
 
   const assigned = beds.find(b =>
@@ -1182,6 +1233,9 @@ function prepareBed() {
   }
 
   selectedBed.service = service;
+  selectedBed.serviceId = chosenService.ServiceID;
+  selectedBed.servicePrice = Number(chosenService.Price || 0);
+  selectedBed.therapistFee = Number(chosenService.TherapistFee || 0);
   selectedBed.therapist = therapist;
   selectedBed.minutes = duration;
   selectedBed.status = 'clean';
@@ -1209,7 +1263,7 @@ function finishBed() {
   const bed = selectedBed;
   if (!bed) return;
 
-  const amountText = prompt('กรุณากรอกยอดชำระ (บาท)');
+  const amountText = prompt('กรุณากรอกยอดชำระ (บาท)', String(bed.servicePrice || 0));
   if (amountText === null) return;
 
   const amount = Number(amountText);
@@ -1231,12 +1285,15 @@ function finishBed() {
     service:bed.service,
     bed:bed.name,
     amount:amount,
-    fee:0,
+    fee:Number(bed.therapistFee || 0),
     payment:method
   });
 
   bed.status = 'clean';
   bed.service = '';
+  bed.serviceId = '';
+  bed.servicePrice = 0;
+  bed.therapistFee = 0;
   bed.therapist = '';
   bed.minutes = 0;
 
@@ -1275,36 +1332,199 @@ function backdropClose(event) {
 
 function showPage(page, button) {
   const titles = {
-    dashboard:'หน้าหลัก',
-    beds:'จัดการเตียงนวด',
-    booking:'รายการจอง',
-    services:'รายการบริการ',
-    employees:'พนักงาน / หมอนวด',
-    sales:'ขายและคิดเงิน',
-    reports:'รายงานยอดขาย',
-    closing:'ปิดยอดประจำวัน',
-    settings:'ตั้งค่าระบบ'
+    dashboard:'หน้าหลัก', beds:'จัดการเตียงนวด', booking:'รายการจอง',
+    services:'รายการบริการ', employees:'พนักงาน / หมอนวด', sales:'ขายและคิดเงิน',
+    reports:'รายงานยอดขาย', closing:'ปิดยอดประจำวัน', settings:'ตั้งค่าระบบ'
   };
-
   document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
   if (button) button.classList.add('active');
-
   const isDashboard = page === 'dashboard';
-
+  const isServices = page === 'services';
   document.getElementById('dashboardPage').style.display = isDashboard ? 'block' : 'none';
-  document.getElementById('otherPage').style.display = isDashboard ? 'none' : 'block';
-
+  document.getElementById('servicesPage').style.display = isServices ? 'block' : 'none';
+  document.getElementById('otherPage').style.display = (!isDashboard && !isServices) ? 'block' : 'none';
   document.getElementById('pageTitle').textContent = titles[page] || 'หน้าระบบ';
   document.getElementById('otherTitle').textContent = titles[page] || 'หน้าระบบ';
-
   document.getElementById('otherDescription').textContent =
-    isDashboard ? '' :
-    'หน้านี้จะพัฒนาและเชื่อมต่อกับฐานข้อมูล HANA ในขั้นตอนถัดไป';
+    isDashboard || isServices ? '' : 'หน้านี้จะพัฒนาและเชื่อมต่อกับฐานข้อมูล HANA ในขั้นตอนถัดไป';
+  if (page === 'beds') document.getElementById('otherDescription').textContent =
+    'การจัดการเตียงนวดจะพัฒนาต่อจากหน้าหลัก โดยใช้ข้อมูลเตียงชุดเดียวกัน';
+  if (isServices) loadServices();
+}
 
-  if (page === 'beds') {
-    document.getElementById('otherDescription').textContent =
-      'การจัดการเตียงนวดจะพัฒนาต่อจากหน้าหลัก โดยใช้ข้อมูลเตียงชุดเดียวกัน';
+
+// เรียก Apps Script ผ่าน JSONP เพื่อให้ GitHub Pages อ่านข้อมูลข้ามโดเมนได้
+function hanaApi(action, data = {}) {
+  return new Promise((resolve, reject) => {
+    const callbackName = 'hanaJsonp_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+    const script = document.createElement('script');
+    const params = new URLSearchParams({
+      action,
+      callback: callbackName,
+      data: JSON.stringify(data || {})
+    });
+    let finished = false;
+    const cleanup = () => {
+      if (script.parentNode) script.parentNode.removeChild(script);
+      try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+    };
+    const timer = setTimeout(() => {
+      if (finished) return;
+      finished = true; cleanup(); reject(new Error('หมดเวลารอการตอบกลับจาก Google Apps Script'));
+    }, 20000);
+    window[callbackName] = result => {
+      if (finished) return;
+      finished = true; clearTimeout(timer); cleanup();
+      if (result && result.success === false) reject(new Error(result.message || 'ทำรายการไม่สำเร็จ'));
+      else resolve(result);
+    };
+    script.onerror = () => {
+      if (finished) return;
+      finished = true; clearTimeout(timer); cleanup(); reject(new Error('เชื่อมต่อ Google Apps Script ไม่สำเร็จ กรุณาตรวจสอบการ Deploy และสิทธิ์การเข้าถึง'));
+    };
+    script.src = HANA_API_URL + (HANA_API_URL.includes('?') ? '&' : '?') + params.toString();
+    document.head.appendChild(script);
+  });
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function setServiceMessage(message, isError = false) {
+  const el = document.getElementById('serviceMessage');
+  if (!el) return;
+  el.textContent = message;
+  el.style.color = isError ? '#a36f61' : '#718263';
+}
+function activeServices() {
+  return serviceRecords.filter(x => String(x.Status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+}
+async function loadServices(showMessage = false) {
+  const tbody = document.getElementById('servicesTableBody');
+  if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="empty-note">กำลังโหลดรายการบริการ...</td></tr>';
+  try {
+    const result = await hanaApi('getServices');
+    serviceRecords = Array.isArray(result) ? result : (result.services || result.data || []);
+    renderServices();
+    populateBedServiceOptions();
+    if (showMessage) setServiceMessage('โหลดรายการบริการจาก Google Sheets แล้ว');
+  } catch (error) {
+    if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="empty-note">โหลดข้อมูลไม่สำเร็จ: '+escapeHtml(error.message)+'</td></tr>';
+    setServiceMessage(error.message, true);
   }
+}
+function renderServices() {
+  const tbody = document.getElementById('servicesTableBody');
+  if (!tbody) return;
+  const active = activeServices();
+  document.getElementById('serviceTotal').textContent = serviceRecords.length;
+  document.getElementById('serviceActive').textContent = active.length;
+  if (!serviceRecords.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-note">ยังไม่มีรายการบริการ กรุณาเพิ่มรายการใหม่</td></tr>';
+    return;
+  }
+  tbody.innerHTML = serviceRecords.map(item => {
+    const isActive = String(item.Status || 'ACTIVE').toUpperCase() === 'ACTIVE';
+    const id = escapeHtml(item.ServiceID || '');
+    return `<tr>
+      <td>${escapeHtml(item.ServiceName || '')}</td>
+      <td>${Number(item.Duration || 0)} นาที</td>
+      <td class="service-price">${money(item.Price)}</td>
+      <td class="service-price">${money(item.TherapistFee)}</td>
+      <td><span class="service-status ${isActive ? '' : 'inactive'}">${isActive ? 'เปิดใช้งาน' : 'ปิดใช้งาน'}</span></td>
+      <td><div class="service-action"><button class="btn btn-secondary" ${isActive ? '' : 'disabled'} onclick="editService('${id}')">แก้ไข</button><button class="btn btn-danger" ${isActive ? '' : 'disabled'} onclick="deleteService('${id}')">ลบ</button></div></td>
+    </tr>`;
+  }).join('');
+}
+function resetServiceForm() {
+  editingServiceId = null;
+  ['serviceNameInput','serviceDurationInput','servicePriceInput','serviceFeeInput'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('serviceSaveButton').textContent = 'บันทึกรายการ';
+  setServiceMessage('');
+}
+function editService(serviceId) {
+  const item = serviceRecords.find(x => String(x.ServiceID) === String(serviceId));
+  if (!item) return alert('ไม่พบรายการบริการนี้');
+  editingServiceId = item.ServiceID;
+  document.getElementById('serviceNameInput').value = item.ServiceName || '';
+  document.getElementById('serviceDurationInput').value = item.Duration || '';
+  document.getElementById('servicePriceInput').value = item.Price ?? '';
+  document.getElementById('serviceFeeInput').value = item.TherapistFee ?? '';
+  document.getElementById('serviceSaveButton').textContent = 'บันทึกการแก้ไข';
+  document.getElementById('serviceNameInput').focus();
+  setServiceMessage('กำลังแก้ไข: ' + item.ServiceName);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+async function saveService() {
+  const data = {
+    ServiceName: document.getElementById('serviceNameInput').value.trim(),
+    Duration: Number(document.getElementById('serviceDurationInput').value),
+    Price: Number(document.getElementById('servicePriceInput').value),
+    TherapistFee: Number(document.getElementById('serviceFeeInput').value),
+    Category: '',
+    serviceName: document.getElementById('serviceNameInput').value.trim(),
+    duration: Number(document.getElementById('serviceDurationInput').value),
+    price: Number(document.getElementById('servicePriceInput').value),
+    therapistFee: Number(document.getElementById('serviceFeeInput').value)
+  };
+  if (!data.ServiceName) return setServiceMessage('กรุณากรอกชื่อรายการบริการ', true);
+  if (!Number.isFinite(data.Duration) || data.Duration <= 0) return setServiceMessage('กรุณากรอกเวลาเป็นนาทีมากกว่า 0', true);
+  if (!Number.isFinite(data.Price) || data.Price < 0) return setServiceMessage('กรุณากรอกราคาบริการให้ถูกต้อง', true);
+  if (!Number.isFinite(data.TherapistFee) || data.TherapistFee < 0) return setServiceMessage('กรุณากรอกค่ามือหมอให้ถูกต้อง', true);
+  const button = document.getElementById('serviceSaveButton');
+  button.disabled = true; button.textContent = 'กำลังบันทึก...';
+  try {
+    if (editingServiceId) {
+      data.ServiceID = editingServiceId;
+      data.serviceId = editingServiceId;
+      await hanaApi('updateService', data);
+      setServiceMessage('แก้ไขรายการบริการเรียบร้อยแล้ว');
+    } else {
+      await hanaApi('addService', data);
+      setServiceMessage('เพิ่มรายการบริการเรียบร้อยแล้ว');
+    }
+    resetServiceForm();
+    await loadServices();
+    setServiceMessage('บันทึกข้อมูลแล้ว รายการใหม่พร้อมให้เลือกใน Popup หน้าแรก');
+  } catch (error) {
+    setServiceMessage(error.message, true);
+  } finally {
+    button.disabled = false; button.textContent = editingServiceId ? 'บันทึกการแก้ไข' : 'บันทึกรายการ';
+  }
+}
+async function deleteService(serviceId) {
+  const item = serviceRecords.find(x => String(x.ServiceID) === String(serviceId));
+  if (!item) return;
+  if (!confirm('ต้องการปิดใช้งานบริการ “' + item.ServiceName + '” ใช่หรือไม่? ข้อมูลเดิมจะยังอยู่เพื่อเก็บประวัติ')) return;
+  try {
+    await hanaApi('deleteService', {ServiceID:serviceId, serviceId:serviceId});
+    await loadServices();
+    setServiceMessage('ปิดใช้งานรายการบริการแล้ว');
+  } catch (error) { setServiceMessage(error.message, true); }
+}
+function populateBedServiceOptions() {
+  const select = document.getElementById('serviceSelect');
+  if (!select) return;
+  const current = select.value;
+  const list = activeServices();
+  select.innerHTML = '<option value="">เลือกบริการ</option>' + list.map(item =>
+    `<option value="${escapeHtml(item.ServiceID)}">${escapeHtml(item.ServiceName)} · ${Number(item.Duration || 0)} นาที · ${money(item.Price)}</option>`
+  ).join('');
+  if (list.some(x => String(x.ServiceID) === String(current))) select.value = current;
+  onBedServiceChange();
+}
+function onBedServiceChange() {
+  const select = document.getElementById('serviceSelect');
+  if (!select) return;
+  const item = serviceRecords.find(x => String(x.ServiceID) === String(select.value) && String(x.Status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+  const duration = document.getElementById('durationSelect');
+  const price = document.getElementById('bedServicePrice');
+  const fee = document.getElementById('bedTherapistFee');
+  const info = document.getElementById('selectedServiceInfo');
+  if (duration) duration.value = item ? Number(item.Duration || 0) + ' นาที' : 'เลือกบริการก่อน';
+  if (price) price.value = item ? money(item.Price) : '-';
+  if (fee) fee.value = item ? money(item.TherapistFee) : '-';
+  if (info) info.textContent = item ? 'ราคา ' + money(item.Price) + ' · ค่ามือหมอ ' + money(item.TherapistFee) : 'เลือกรายการบริการเพื่อดูราคาและเวลา';
 }
 
 function showNotice() {
@@ -1325,6 +1545,7 @@ function initDate() {
 initDate();
 renderBeds();
 renderSales();
+loadServices();
 </script>
 </body>
 </html>
