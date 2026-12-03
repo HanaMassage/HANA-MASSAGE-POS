@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5efe4">
 <title>HANA | Massage & Wellness POS</title>
+<!-- HANA Japanese Spa theme assets are stored in ./hana-assets/ -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,8 +36,8 @@
 body {
   margin:0;
   background:
-    radial-gradient(ellipse at 15% 10%,rgba(220,197,164,.16),transparent 35%),
-    radial-gradient(ellipse at 90% 85%,rgba(222,190,174,.13),transparent 35%),
+    linear-gradient(rgba(250,246,238,.88),rgba(250,246,238,.90)),
+    url('hana-assets/washi-background.jpg') center top / cover fixed,
     var(--cream);
   color:var(--text);
   font-family:'Kanit',sans-serif;
@@ -55,7 +56,9 @@ button { cursor:pointer; }
 
 /* SIDEBAR */
 .sidebar {
-  background:#eee5d8;
+  background:
+    linear-gradient(rgba(246,239,226,.80),rgba(239,229,214,.88)),
+    url('hana-assets/sidebar-wood.jpg') center / cover;
   border-right:1px solid var(--border);
   padding:25px 17px;
   display:flex;
@@ -180,6 +183,20 @@ button { cursor:pointer; }
   max-width:1700px;
   width:100%;
   margin:auto;
+  position:relative;
+  isolation:isolate;
+}
+.main::after {
+  content:"";
+  position:fixed;
+  right:0;
+  bottom:0;
+  width:clamp(105px,15vw,205px);
+  height:clamp(105px,15vw,205px);
+  background:url('hana-assets/corner-japanese.jpg') right bottom / contain no-repeat;
+  opacity:.72;
+  pointer-events:none;
+  z-index:-1;
 }
 
 .topbar {
@@ -188,6 +205,11 @@ button { cursor:pointer; }
   align-items:center;
   gap:15px;
   margin-bottom:26px;
+  min-height:92px;
+  padding:14px 18px;
+  border-radius:16px;
+  background:linear-gradient(90deg,rgba(250,246,238,.96) 0%,rgba(250,246,238,.82) 42%,rgba(250,246,238,.28) 100%),url('hana-assets/sakura-banner.jpg') right center / auto 100% no-repeat;
+  border:1px solid rgba(225,207,180,.55);
 }
 
 .page-heading h1 {
@@ -226,55 +248,6 @@ button { cursor:pointer; }
   background:var(--paper);
   color:#947b5c;
   font-size:17px;
-}
-
-/* WELCOME */
-.welcome {
-  background:linear-gradient(105deg,#e9dfcf,#f5ecdf 65%,#eee3d4);
-  border:1px solid #e2d5c2;
-  border-radius:var(--radius);
-  padding:23px 27px;
-  margin-bottom:22px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  position:relative;
-  overflow:hidden;
-}
-
-.welcome:after {
-  content:"❀";
-  position:absolute;
-  right:25px;
-  top:-26px;
-  font-size:130px;
-  color:rgba(183,145,111,.13);
-  pointer-events:none;
-}
-
-.welcome h2 {
-  font-family:'Noto Serif Thai',serif;
-  font-size:20px;
-  font-weight:500;
-  margin:0 0 5px;
-  color:#72563c;
-}
-
-.welcome p {
-  font-size:12px;
-  color:#947f68;
-  margin:0;
-}
-
-.welcome-tag {
-  background:rgba(255,253,248,.65);
-  border:1px solid rgba(189,155,104,.3);
-  border-radius:30px;
-  padding:8px 15px;
-  font-size:11px;
-  color:#8d7354;
-  z-index:1;
 }
 
 /* STATS */
@@ -392,12 +365,13 @@ button { cursor:pointer; }
   background:#fffdf9;
   border:1px solid #e8dece;
   border-radius:15px;
-  padding:14px;
+  padding:0 0 12px;
   text-align:left;
   transition:.2s;
   min-width:0;
   color:var(--text);
   position:relative;
+  overflow:hidden;
 }
 
 .bed-card:hover {
@@ -405,6 +379,36 @@ button { cursor:pointer; }
   box-shadow:0 8px 20px rgba(103,78,51,.09);
   border-color:#cbb28e;
 }
+
+.bed-image-wrap {
+  width:calc(100% - 26px);
+  height:118px;
+  margin:0 13px 10px;
+  border:1px solid #e8dece;
+  border-radius:11px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#f3eadc,#e8dece);
+}
+
+.bed-photo {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+.bed-photo-fallback {
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  color:#9b7654;
+  font-size:34px;
+  background:linear-gradient(135deg,#f3eadc,#e8dece);
+}
+
+.bed-card .bed-top,.bed-card .bed-service,.bed-card .bed-therapist,.bed-card .bed-time { margin-left:13px; margin-right:13px; }
 
 .bed-top {
   display:flex;
@@ -420,18 +424,7 @@ button { cursor:pointer; }
   color:#6d563f;
 }
 
-/* รูปภาพเตียง */
-.bed-photo {
-  display:block;
-  width:100%;
-  height:125px;
-  object-fit:cover;
-  object-position:center;
-  border-radius:11px;
-  margin:13px 0 10px;
-  border:1px solid #e9dfd0;
-  background:#f1e8dc;
-}
+.bed-symbol { display:none; }
 
 .bed-service {
   font-size:12px;
@@ -706,6 +699,7 @@ tr:last-child td { border-bottom:0; }
 
 @media(max-width:760px) {
   .app { display:block; }
+  .sidebar { background-position:center 38%; }
   .sidebar {
     min-height:auto;
     padding:10px 13px;
@@ -737,7 +731,11 @@ tr:last-child td { border-bottom:0; }
   }
   .nav-icon { font-size:14px;width:auto; }
   .main { padding:19px 13px 25px; }
-  .topbar { align-items:flex-start; }
+  .topbar {
+    align-items:flex-start;
+    background-size:cover, auto 100%;
+    background-position:center, right center;
+  }
   .page-heading h1 { font-size:21px; }
   .date-display { display:none; }
   .welcome { padding:18px; }
@@ -755,9 +753,10 @@ tr:last-child td { border-bottom:0; }
 
 @media(max-width:420px) {
   .bed-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
-  .bed-card { padding:11px; }
+  .bed-card { padding:0 0 10px; }
+  .bed-image-wrap { height:104px; }
   .bed-name { font-size:13px; }
-  .bed-photo { height:105px; }
+  .bed-symbol { font-size:21px; }
   .bed-service { font-size:11px; }
   .legend { gap:8px; }
 }
@@ -817,4 +816,515 @@ tr:last-child td { border-bottom:0; }
           <span class="green-dot"></span>
           <strong>ระบบพร้อมใช้งาน</strong>
         </div>
-        <div class
+        <div class="shop-small">HANA Massage & Wellness</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="page-heading">
+        <h1 id="pageTitle">หน้าหลัก</h1>
+        <p>ภาพรวมการให้บริการ</p>
+      </div>
+      <div class="top-actions">
+        <div class="date-display" id="todayDate">กำลังโหลดวันที่...</div>
+        <button class="icon-button" title="แจ้งเตือน" onclick="showNotice()">♧</button>
+      </div>
+    </header>
+
+    <div id="dashboardPage">
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">ยอดขายวันนี้</span>
+            <span class="stat-icon">฿</span>
+          </div>
+          <div class="stat-number" id="todaySales">฿ 0</div>
+          <div class="stat-foot">ยอดขายรวมประจำวัน</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">ลูกค้าวันนี้</span>
+            <span class="stat-icon">♙</span>
+          </div>
+          <div class="stat-number" id="todayCustomers">0</div>
+          <div class="stat-foot">จำนวนรายการใช้บริการ</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">เตียงที่กำลังใช้งาน</span>
+            <span class="stat-icon">▤</span>
+          </div>
+          <div class="stat-number" id="busyBeds">0 / 8</div>
+          <div class="stat-foot">สถานะเตียงนวด</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">ค่ามือพนักงาน</span>
+            <span class="stat-icon">♧</span>
+          </div>
+          <div class="stat-number" id="todayFees">฿ 0</div>
+          <div class="stat-foot">ค่ามือรวมประจำวัน</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-title">สถานะเตียงนวด</div>
+            <div class="section-sub">เลือกเตียงเพื่อดูรายละเอียดและจัดการการใช้บริการ</div>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><i class="legend-dot" style="background:#aab69a"></i> ว่าง</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#d9a49a"></i> กำลังนวด</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#d5bd91"></i> เตรียมเตียง</span>
+          </div>
+        </div>
+        <div class="bed-grid" id="bedGrid"></div>
+      </section>
+
+      <div class="lower-grid">
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-title">รายการขายล่าสุด</div>
+              <div class="section-sub">รายการใช้บริการและการชำระเงิน</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>เวลา</th>
+                  <th>บริการ</th>
+                  <th>เตียง</th>
+                  <th>ยอดชำระ</th>
+                  <th>ช่องทาง</th>
+                </tr>
+              </thead>
+              <tbody id="salesTable">
+                <tr><td colspan="5" class="empty-note">ยังไม่มีรายการขาย</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-title">สรุปประจำวัน</div>
+              <div class="section-sub">ภาพรวมการให้บริการวันนี้</div>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>จำนวนเตียงทั้งหมด</span><strong>8 เตียง</strong>
+            </div>
+            <div class="summary-row">
+              <span>เตียงว่าง</span><strong id="readyCount">8 เตียง</strong>
+            </div>
+            <div class="summary-row">
+              <span>กำลังให้บริการ</span><strong id="busyCount">0 เตียง</strong>
+            </div>
+            <div class="summary-row">
+              <span>รับเงินสด</span><strong id="cashTotal">฿ 0</strong>
+            </div>
+            <div class="summary-row">
+              <span>เงินโอน</span><strong id="transferTotal">฿ 0</strong>
+            </div>
+            <div class="summary-row summary-total">
+              <span>ยอดรวมวันนี้</span><strong id="summaryTotal">฿ 0</strong>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button class="quick-button" onclick="showPage('beds')">
+              <span>▤</span>จัดการเตียง
+            </button>
+            <button class="quick-button" onclick="showPage('sales')">
+              <span>฿</span>คิดเงิน
+            </button>
+            <button class="quick-button" onclick="showPage('employees')">
+              <span>♙</span>พนักงาน
+            </button>
+            <button class="quick-button" onclick="showPage('reports')">
+              <span>▥</span>ดูรายงาน
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="section" id="otherPage" style="display:none">
+      <div class="section-title" id="otherTitle">หน้าระบบ</div>
+      <p class="section-sub" id="otherDescription">
+        ส่วนนี้จะพัฒนาในขั้นตอนถัดไป
+      </p>
+      <div class="empty-note" style="padding:35px 10px">
+        หน้านี้ยังอยู่ระหว่างการพัฒนา
+        <br>ข้อมูลจะเชื่อมต่อกับ Google Sheets ในขั้นตอนถัดไป
+      </div>
+      <button class="btn btn-primary" onclick="showPage('dashboard')">
+        กลับหน้าหลัก
+      </button>
+    </section>
+
+    <div class="footer">
+      HANA MASSAGE & WELLNESS · Japanese Minimal Wellness
+    </div>
+  </main>
+</div>
+
+<!-- BED MODAL -->
+<div class="modal-backdrop" id="bedModal" onclick="backdropClose(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalBedTitle">รายละเอียดเตียง</div>
+      <button class="close-button" onclick="closeBedModal()">×</button>
+    </div>
+
+    <div id="bedModalContent"></div>
+  </div>
+</div>
+
+<script>
+/*
+  HANA MASSAGE POS
+  Frontend version 1.0
+
+  ขณะนี้ใช้ข้อมูลตัวอย่างสำหรับทดสอบหน้าจอ
+  ยังไม่ได้เชื่อมต่อ Google Sheets จริง
+*/
+
+const beds = [
+  {id:1,name:'เตียง 01',status:'ready',service:'',therapist:'',minutes:0},
+  {id:2,name:'เตียง 02',status:'ready',service:'',therapist:'',minutes:0},
+  {id:3,name:'เตียง 03',status:'ready',service:'',therapist:'',minutes:0},
+  {id:4,name:'เตียง 04',status:'ready',service:'',therapist:'',minutes:0},
+  {id:5,name:'เตียง 05',status:'ready',service:'',therapist:'',minutes:0},
+  {id:6,name:'เตียง 06',status:'ready',service:'',therapist:'',minutes:0},
+  {id:7,name:'เตียง 07',status:'ready',service:'',therapist:'',minutes:0},
+  {id:8,name:'เตียง 08',status:'ready',service:'',therapist:'',minutes:0}
+];
+
+const demoServices = [
+  'นวดไทย',
+  'นวดน้ำมัน',
+  'นวดเท้า',
+  'นวดคอ บ่า ไหล่',
+  'นวดประคบสมุนไพร'
+];
+
+let sales = [];
+let selectedBed = null;
+
+const money = value =>
+  '฿ ' + Number(value || 0).toLocaleString('th-TH');
+
+function renderBeds() {
+  const grid = document.getElementById('bedGrid');
+
+  grid.innerHTML = beds.map(bed => {
+    const statusText = {
+      ready:'ว่าง',
+      busy:'กำลังนวด',
+      clean:'เตรียมเตียง'
+    }[bed.status];
+
+    const statusClass = {
+      ready:'status-ready',
+      busy:'status-busy',
+      clean:'status-clean'
+    }[bed.status];
+
+    let symbol = bed.status === 'busy' ? '♨' :
+                 bed.status === 'clean' ? '✿' : '▱';
+
+    return `
+      <button class="bed-card ${bed.status}" type="button" onclick="openBed(${bed.id})">
+        <div class="bed-image-wrap">
+          <img
+            class="bed-photo"
+            src="hana-assets/beds/bed-${String(bed.id).padStart(2,'0')}.jpg"
+            alt="ภาพเตียงนวด ${bed.name}"
+            loading="lazy"
+            onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+          >
+          <div class="bed-photo-fallback" hidden aria-label="ไม่มีภาพเตียง">${symbol}</div>
+        </div>
+        <div class="bed-top">
+          <span class="bed-name">${bed.name}</span>
+          <span class="bed-status ${statusClass}">${statusText}</span>
+        </div>
+        <span class="bed-symbol">${symbol}</span>
+        <div class="bed-service">${bed.service || 'พร้อมให้บริการ'}</div>
+        <div class="bed-therapist">${bed.therapist ? 'หมอนวด: '+bed.therapist : 'ยังไม่มีผู้ใช้บริการ'}</div>
+        <div class="bed-time">${bed.status === 'busy' ? 'เวลา '+bed.minutes+' นาที' : 'HANA Wellness'}</div>
+      </button>
+    `;
+  }).join('');
+
+  updateSummary();
+}
+
+function updateSummary() {
+  const busy = beds.filter(b => b.status === 'busy').length;
+  const ready = beds.filter(b => b.status === 'ready').length;
+  const total = sales.reduce((sum,s) => sum+s.amount,0);
+  const fees = sales.reduce((sum,s) => sum+s.fee,0);
+  const cash = sales.filter(s=>s.payment==='เงินสด').reduce((sum,s)=>sum+s.amount,0);
+  const transfer = sales.filter(s=>s.payment==='โอนเงิน').reduce((sum,s)=>sum+s.amount,0);
+
+  document.getElementById('busyBeds').textContent = busy+' / '+beds.length;
+  document.getElementById('busyCount').textContent = busy+' เตียง';
+  document.getElementById('readyCount').textContent = ready+' เตียง';
+  document.getElementById('todaySales').textContent = money(total);
+  document.getElementById('todayCustomers').textContent = sales.length;
+  document.getElementById('todayFees').textContent = money(fees);
+  document.getElementById('cashTotal').textContent = money(cash);
+  document.getElementById('transferTotal').textContent = money(transfer);
+  document.getElementById('summaryTotal').textContent = money(total);
+}
+
+function openBed(id) {
+  selectedBed = beds.find(b => b.id === id);
+  if (!selectedBed) return;
+
+  document.getElementById('modalBedTitle').textContent = selectedBed.name;
+
+  const content = document.getElementById('bedModalContent');
+
+  if (selectedBed.status === 'ready') {
+    content.innerHTML = `
+      <div class="form-group">
+        <label>เลือกบริการนวด</label>
+        <select id="serviceSelect">
+          <option value="">เลือกบริการ</option>
+          ${demoServices.map(s=>`<option>${s}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ชื่อหมอนวด</label>
+        <input id="therapistInput" placeholder="กรอกชื่อหมอนวด">
+      </div>
+      <div class="form-group">
+        <label>ระยะเวลานวด</label>
+        <select id="durationSelect">
+          <option value="30">30 นาที</option>
+          <option value="60" selected>60 นาที</option>
+          <option value="90">90 นาที</option>
+          <option value="120">120 นาที</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ส่วนลด (บาท)</label>
+        <input id="discountInput" type="number" min="0" value="0">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="prepareBed()">เตรียมพร้อม</button>
+        <button class="btn btn-secondary" onclick="closeBedModal()">ปิด</button>
+      </div>
+    `;
+  } else if (selectedBed.status === 'clean') {
+    content.innerHTML = `
+      <p>เตียงนี้อยู่ระหว่างเตรียมความพร้อม</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="makeBedReady()">พร้อมให้บริการ</button>
+        <button class="btn btn-secondary" onclick="closeBedModal()">ปิด</button>
+      </div>
+    `;
+  } else {
+    content.innerHTML = `
+      <div class="summary-box">
+        <div class="summary-row"><span>บริการ</span><strong>${selectedBed.service}</strong></div>
+        <div class="summary-row"><span>หมอนวด</span><strong>${selectedBed.therapist}</strong></div>
+        <div class="summary-row"><span>เวลาเริ่มต้น</span><strong>${selectedBed.minutes} นาที</strong></div>
+      </div>
+      <div class="form-group">
+        <label>ต่อเวลา</label>
+        <select id="extendSelect">
+          <option value="30">เพิ่ม 30 นาที</option>
+          <option value="60">เพิ่ม 60 นาที</option>
+          <option value="90">เพิ่ม 90 นาที</option>
+          <option value="120">เพิ่ม 120 นาที</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="extendBed()">ต่อเวลา</button>
+        <button class="btn btn-secondary" onclick="finishBed()">เสร็จสิ้น / คิดเงิน</button>
+      </div>
+    `;
+  }
+
+  document.getElementById('bedModal').classList.add('show');
+}
+
+function prepareBed() {
+  const service = document.getElementById('serviceSelect').value;
+  const therapist = document.getElementById('therapistInput').value.trim();
+  const duration = Number(document.getElementById('durationSelect').value);
+
+  if (!service) return alert('กรุณาเลือกบริการนวด');
+  if (!therapist) return alert('กรุณากรอกชื่อหมอนวด');
+
+  const assigned = beds.find(b =>
+    b.status === 'busy' &&
+    b.therapist.trim() === therapist
+  );
+
+  if (assigned) {
+    return alert('หมอนวดคนนี้กำลังให้บริการอยู่ที่ '+assigned.name);
+  }
+
+  selectedBed.service = service;
+  selectedBed.therapist = therapist;
+  selectedBed.minutes = duration;
+  selectedBed.status = 'clean';
+
+  renderBeds();
+  closeBedModal();
+  alert('บันทึกข้อมูลเตียงแล้ว กรุณาเตรียมเตียงก่อนเริ่มนวด');
+}
+
+function makeBedReady() {
+  selectedBed.status = 'busy';
+  renderBeds();
+  closeBedModal();
+}
+
+function extendBed() {
+  const extra = Number(document.getElementById('extendSelect').value);
+  selectedBed.minutes += extra;
+  renderBeds();
+  closeBedModal();
+  alert('เพิ่มเวลาเรียบร้อย');
+}
+
+function finishBed() {
+  const bed = selectedBed;
+  if (!bed) return;
+
+  const amountText = prompt('กรุณากรอกยอดชำระ (บาท)');
+  if (amountText === null) return;
+
+  const amount = Number(amountText);
+  if (!Number.isFinite(amount) || amount < 0) {
+    alert('กรุณากรอกยอดเงินให้ถูกต้อง');
+    return;
+  }
+
+  const payment = prompt('เลือกวิธีชำระ: พิมพ์ 1 = เงินสด, 2 = โอนเงิน');
+  if (payment !== '1' && payment !== '2') {
+    alert('กรุณาเลือกวิธีชำระให้ถูกต้อง');
+    return;
+  }
+
+  const method = payment === '1' ? 'เงินสด' : 'โอนเงิน';
+
+  sales.unshift({
+    time:new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),
+    service:bed.service,
+    bed:bed.name,
+    amount:amount,
+    fee:0,
+    payment:method
+  });
+
+  bed.status = 'clean';
+  bed.service = '';
+  bed.therapist = '';
+  bed.minutes = 0;
+
+  renderBeds();
+  renderSales();
+  closeBedModal();
+  alert('บันทึกรายการตัวอย่างเรียบร้อย');
+}
+
+function renderSales() {
+  const tbody = document.getElementById('salesTable');
+
+  if (!sales.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty-note">ยังไม่มีรายการขาย</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = sales.slice(0,8).map(s => `
+    <tr>
+      <td>${s.time}</td>
+      <td>${s.service}</td>
+      <td>${s.bed}</td>
+      <td class="amount">${money(s.amount)}</td>
+      <td><span class="payment-tag">${s.payment}</span></td>
+    </tr>
+  `).join('');
+}
+
+function closeBedModal() {
+  document.getElementById('bedModal').classList.remove('show');
+}
+
+function backdropClose(event) {
+  if (event.target.id === 'bedModal') closeBedModal();
+}
+
+function showPage(page, button) {
+  const titles = {
+    dashboard:'หน้าหลัก',
+    beds:'จัดการเตียงนวด',
+    booking:'รายการจอง',
+    services:'รายการบริการ',
+    employees:'พนักงาน / หมอนวด',
+    sales:'ขายและคิดเงิน',
+    reports:'รายงานยอดขาย',
+    closing:'ปิดยอดประจำวัน',
+    settings:'ตั้งค่าระบบ'
+  };
+
+  document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+  if (button) button.classList.add('active');
+
+  const isDashboard = page === 'dashboard';
+
+  document.getElementById('dashboardPage').style.display = isDashboard ? 'block' : 'none';
+  document.getElementById('otherPage').style.display = isDashboard ? 'none' : 'block';
+
+  document.getElementById('pageTitle').textContent = titles[page] || 'หน้าระบบ';
+  document.getElementById('otherTitle').textContent = titles[page] || 'หน้าระบบ';
+
+  document.getElementById('otherDescription').textContent =
+    isDashboard ? '' :
+    'หน้านี้จะพัฒนาและเชื่อมต่อกับฐานข้อมูล HANA ในขั้นตอนถัดไป';
+
+  if (page === 'beds') {
+    document.getElementById('otherDescription').textContent =
+      'การจัดการเตียงนวดจะพัฒนาต่อจากหน้าหลัก โดยใช้ข้อมูลเตียงชุดเดียวกัน';
+  }
+}
+
+function showNotice() {
+  alert('ยังไม่มีการแจ้งเตือนใหม่');
+}
+
+function initDate() {
+  const now = new Date();
+  document.getElementById('todayDate').textContent =
+    now.toLocaleDateString('th-TH',{
+      weekday:'short',
+      year:'numeric',
+      month:'long',
+      day:'numeric'
+    });
+}
+
+initDate();
+renderBeds();
+renderSales();
+</script>
+</body>
+</html>
