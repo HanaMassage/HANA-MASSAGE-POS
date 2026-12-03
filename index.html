@@ -1,0 +1,1470 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5efe4">
+<title>HANA | Massage & Wellness POS</title>
+<!-- HANA Japanese Spa theme assets are stored in ./hana-assets/ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#f7f2e9;
+  --cream2:#eee5d7;
+  --paper:#fffdf8;
+  --wood:#9b7654;
+  --wood-dark:#70543c;
+  --gold:#bd9b68;
+  --text:#514638;
+  --muted:#9b8d7b;
+  --green:#78836b;
+  --green-light:#e8eee3;
+  --pink:#d9a6a5;
+  --pink-light:#f7e9e6;
+  --border:#e9dfd0;
+  --shadow:0 8px 26px rgba(103,78,51,.07);
+  --radius:18px;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:
+    linear-gradient(rgba(250,246,238,.88),rgba(250,246,238,.90)),
+    url('hana-assets/washi-background.jpg') center top / cover fixed,
+    var(--cream);
+  color:var(--text);
+  font-family:'Kanit',sans-serif;
+  font-weight:300;
+  min-height:100vh;
+}
+
+button,input,select { font:inherit; }
+button { cursor:pointer; }
+
+.app {
+  display:grid;
+  grid-template-columns:245px minmax(0,1fr);
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  background:
+    linear-gradient(rgba(246,239,226,.80),rgba(239,229,214,.88)),
+    url('hana-assets/sidebar-wood.jpg') center / cover;
+  border-right:1px solid var(--border);
+  padding:25px 17px;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:5px 9px 25px;
+  border-bottom:1px solid #dfd2c0;
+}
+
+.brand-mark {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#f9f4e9;
+  border:1px solid #d7c3a4;
+  display:grid;
+  place-items:center;
+  color:var(--wood);
+  font-family:'Noto Serif Thai',serif;
+  font-size:25px;
+}
+
+.brand-name {
+  font-family:'Noto Serif Thai',serif;
+  font-size:21px;
+  letter-spacing:2px;
+  color:#73563d;
+  line-height:1.2;
+}
+
+.brand-sub {
+  font-size:10px;
+  color:#a18a70;
+  letter-spacing:2px;
+}
+
+.menu-label {
+  margin:25px 10px 10px;
+  font-size:10px;
+  color:#aa9a84;
+  letter-spacing:1.8px;
+}
+
+.nav {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.nav-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 13px;
+  border-radius:12px;
+  color:#776956;
+  font-size:13px;
+  text-decoration:none;
+  transition:.2s;
+  border:0;
+  background:transparent;
+  text-align:left;
+  width:100%;
+}
+
+.nav-item:hover { background:#e5d9c8; }
+
+.nav-item.active {
+  background:#7b8068;
+  color:#fffdf7;
+  box-shadow:0 5px 14px rgba(82,91,66,.15);
+}
+
+.nav-icon {
+  width:22px;
+  text-align:center;
+  font-size:17px;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  padding:18px 10px 0;
+  border-top:1px solid #dfd2c0;
+}
+
+.shop-status {
+  background:#f8f3e9;
+  border:1px solid #e3d6c3;
+  padding:13px;
+  border-radius:13px;
+}
+
+.status-line {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+}
+
+.green-dot {
+  width:7px;height:7px;
+  border-radius:50%;
+  background:#829374;
+}
+
+.shop-small {
+  font-size:10px;
+  color:#a39481;
+  margin-top:5px;
+}
+
+/* MAIN */
+.main {
+  min-width:0;
+  padding:27px 30px 35px;
+  max-width:1700px;
+  width:100%;
+  margin:auto;
+  position:relative;
+  isolation:isolate;
+}
+.main::after {
+  content:"";
+  position:fixed;
+  right:0;
+  bottom:0;
+  width:clamp(105px,15vw,205px);
+  height:clamp(105px,15vw,205px);
+  background:url('hana-assets/corner-japanese.jpg') right bottom / contain no-repeat;
+  opacity:.72;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:26px;
+  min-height:92px;
+  padding:14px 18px;
+  border-radius:16px;
+  background:linear-gradient(90deg,rgba(250,246,238,.96) 0%,rgba(250,246,238,.82) 42%,rgba(250,246,238,.28) 100%),url('hana-assets/sakura-banner.jpg') right center / auto 100% no-repeat;
+  border:1px solid rgba(225,207,180,.55);
+}
+
+.page-heading h1 {
+  font-family:'Noto Serif Thai',serif;
+  font-weight:600;
+  font-size:25px;
+  margin:0;
+  color:#68513b;
+}
+
+.page-heading p {
+  margin:4px 0 0;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.date-display {
+  background:rgba(255,253,248,.8);
+  border:1px solid var(--border);
+  padding:10px 14px;
+  border-radius:12px;
+  font-size:12px;
+  color:#806b53;
+}
+
+.icon-button {
+  width:40px;height:40px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--paper);
+  color:#947b5c;
+  font-size:17px;
+}
+
+/* STATS */
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.stat-card {
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+
+.stat-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.stat-title {
+  font-size:12px;
+  color:#9a8b79;
+}
+
+.stat-icon {
+  width:34px;height:34px;
+  display:grid;
+  place-items:center;
+  background:#f3eadc;
+  color:#9b7a55;
+  border-radius:11px;
+  font-size:16px;
+}
+
+.stat-number {
+  font-family:'Noto Serif Thai',serif;
+  font-size:25px;
+  font-weight:600;
+  margin-top:12px;
+  color:#65513d;
+  white-space:nowrap;
+}
+
+.stat-foot {
+  color:#aa9b88;
+  font-size:10px;
+  margin-top:3px;
+}
+
+/* SECTION */
+.section {
+  background:rgba(255,253,248,.82);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:21px;
+  box-shadow:var(--shadow);
+  margin-bottom:21px;
+}
+
+.section-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.section-title {
+  font-family:'Noto Serif Thai',serif;
+  font-size:18px;
+  font-weight:600;
+  color:#70563d;
+}
+
+.section-sub {
+  font-size:11px;
+  color:#a19482;
+  margin-top:3px;
+}
+
+.legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+  font-size:10px;
+  color:#928473;
+}
+
+.legend-item {
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.legend-dot {
+  width:8px;height:8px;
+  border-radius:50%;
+}
+
+/* BEDS */
+.bed-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+
+.bed-card {
+  background:#fffdf9;
+  border:1px solid #e8dece;
+  border-radius:15px;
+  padding:0 0 12px;
+  text-align:left;
+  transition:.2s;
+  min-width:0;
+  color:var(--text);
+  position:relative;
+  overflow:hidden;
+}
+
+.bed-card:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(103,78,51,.09);
+  border-color:#cbb28e;
+}
+
+.bed-photo {
+  display:block;
+  width:100%;
+  height:118px;
+  object-fit:cover;
+  margin:0 0 10px;
+  border-bottom:1px solid #e8dece;
+}
+
+.bed-card .bed-top,.bed-card .bed-service,.bed-card .bed-therapist,.bed-card .bed-time { margin-left:13px; margin-right:13px; }
+
+.bed-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+}
+
+.bed-name {
+  font-family:'Noto Serif Thai',serif;
+  font-weight:600;
+  font-size:15px;
+  color:#6d563f;
+}
+
+.bed-symbol { display:none; }
+
+.bed-service {
+  font-size:12px;
+  color:#78664f;
+  min-height:20px;
+}
+
+.bed-therapist {
+  font-size:10px;
+  color:#a19380;
+  margin-top:5px;
+  min-height:16px;
+}
+
+.bed-time {
+  font-size:11px;
+  color:#9b805e;
+  margin-top:9px;
+}
+
+.bed-status {
+  display:inline-flex;
+  align-items:center;
+  border-radius:20px;
+  padding:4px 8px;
+  font-size:9px;
+  white-space:nowrap;
+}
+
+.status-ready {
+  color:#718263;
+  background:#edf1e7;
+}
+
+.status-busy {
+  color:#a36f61;
+  background:#f7e9e4;
+}
+
+.status-clean {
+  color:#9b805e;
+  background:#f4ecdf;
+}
+
+.bed-card.ready { border-top:3px solid #aab69a; }
+.bed-card.busy { border-top:3px solid #d9a49a; }
+.bed-card.clean { border-top:3px solid #d5bd91; }
+
+/* LOWER GRID */
+.lower-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);
+  gap:20px;
+}
+
+.table-wrap { overflow-x:auto; }
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:450px;
+}
+
+th {
+  text-align:left;
+  font-size:10px;
+  font-weight:400;
+  color:#a29482;
+  padding:10px 9px;
+  border-bottom:1px solid var(--border);
+}
+
+td {
+  font-size:11px;
+  color:#74634f;
+  padding:13px 9px;
+  border-bottom:1px solid #f0e9df;
+}
+
+tr:last-child td { border-bottom:0; }
+
+.amount {
+  font-family:'Noto Serif Thai',serif;
+  font-weight:600;
+  color:#806446;
+}
+
+.payment-tag {
+  background:#edf0e7;
+  color:#778368;
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:9px;
+}
+
+.summary-box {
+  background:#f4ecdf;
+  border:1px solid #e7dac7;
+  padding:15px;
+  border-radius:14px;
+  margin-bottom:12px;
+}
+
+.summary-row {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+  color:#897963;
+  margin:9px 0;
+}
+
+.summary-row strong {
+  color:#70573e;
+  font-weight:500;
+}
+
+.summary-total {
+  border-top:1px solid #ddcfba;
+  padding-top:12px;
+  margin-top:13px;
+  font-size:13px;
+}
+
+.quick-actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+
+.quick-button {
+  background:#fffdf8;
+  border:1px solid var(--border);
+  color:#806a50;
+  border-radius:12px;
+  padding:13px 8px;
+  font-size:11px;
+  text-align:center;
+}
+
+.quick-button:hover { background:#f5ecdf; }
+
+.quick-button span {
+  display:block;
+  font-size:19px;
+  margin-bottom:5px;
+}
+
+/* FOOTER */
+.footer {
+  text-align:center;
+  color:#b0a18e;
+  font-size:10px;
+  padding:10px;
+}
+
+/* MODAL */
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:rgba(54,44,33,.38);
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.modal-backdrop.show { display:flex; }
+
+.modal {
+  width:min(480px,100%);
+  background:#fffdf8;
+  border:1px solid #e4d8c7;
+  border-radius:20px;
+  padding:23px;
+  box-shadow:0 20px 70px rgba(45,35,25,.2);
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+.modal-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.modal-title {
+  font-family:'Noto Serif Thai',serif;
+  font-size:20px;
+  color:#70563d;
+}
+
+.close-button {
+  border:0;
+  background:#f2eadf;
+  width:32px;height:32px;
+  border-radius:50%;
+  color:#806b54;
+  font-size:18px;
+}
+
+.form-group { margin-bottom:14px; }
+
+.form-group label {
+  display:block;
+  font-size:12px;
+  color:#8c7b67;
+  margin-bottom:6px;
+}
+
+.form-group select,
+.form-group input {
+  width:100%;
+  border:1px solid #e6dac9;
+  border-radius:10px;
+  padding:11px 12px;
+  background:#fffefa;
+  outline:none;
+  color:#66543f;
+  font-size:13px;
+}
+
+.form-group select:focus,
+.form-group input:focus { border-color:#b99a70; }
+
+.modal-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:19px;
+}
+
+.btn {
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  font-size:12px;
+}
+
+.btn-primary {
+  background:#7b8068;
+  color:white;
+  flex:1;
+}
+
+.btn-secondary {
+  background:#f0e8dc;
+  color:#806b53;
+}
+
+.btn-danger {
+  background:#f7e9e5;
+  color:#a36f61;
+}
+
+.empty-note {
+  font-size:11px;
+  color:#a29482;
+  text-align:center;
+  padding:12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px) {
+  .app { grid-template-columns:205px minmax(0,1fr); }
+  .main { padding:23px 20px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bed-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:760px) {
+  .app { display:block; }
+  .sidebar { background-position:center 38%; }
+  .sidebar {
+    min-height:auto;
+    padding:10px 13px;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    flex-direction:row;
+    align-items:center;
+    overflow-x:auto;
+  }
+  .brand {
+    border:0;
+    padding:0 12px 0 0;
+    flex-shrink:0;
+  }
+  .brand-mark { width:38px;height:38px;font-size:20px; }
+  .brand-name { font-size:16px; }
+  .brand-sub { font-size:8px; }
+  .menu-label,.sidebar-bottom { display:none; }
+  .nav {
+    flex-direction:row;
+    gap:5px;
+    min-width:max-content;
+  }
+  .nav-item {
+    width:auto;
+    padding:9px 11px;
+    font-size:11px;
+    white-space:nowrap;
+  }
+  .nav-icon { font-size:14px;width:auto; }
+  .main { padding:19px 13px 25px; }
+  .topbar {
+    align-items:flex-start;
+    background-size:cover, auto 100%;
+    background-position:center, right center;
+  }
+  .page-heading h1 { font-size:21px; }
+  .date-display { display:none; }
+  .welcome { padding:18px; }
+  .welcome h2 { font-size:17px; }
+  .welcome-tag { font-size:9px; }
+  .stats { gap:9px; }
+  .stat-card { padding:13px; }
+  .stat-number { font-size:21px; }
+  .stat-title { font-size:10px; }
+  .stat-icon { width:29px;height:29px;font-size:14px; }
+  .section { padding:15px; }
+  .section-title { font-size:16px; }
+  .lower-grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:420px) {
+  .bed-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .bed-card { padding:0 0 10px; }
+  .bed-photo { height:104px; }
+  .bed-name { font-size:13px; }
+  .bed-symbol { font-size:21px; }
+  .bed-service { font-size:11px; }
+  .legend { gap:8px; }
+}
+
+
+/* HANA iPad / Tablet layout */
+@media (min-width:761px) and (max-width:1100px) {
+  .app {
+    display:block;
+    min-height:100vh;
+  }
+
+  .sidebar {
+    min-height:auto;
+    padding:12px 18px;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:14px;
+    overflow-x:auto;
+    background-position:center 42%;
+  }
+
+  .brand {
+    flex:0 0 auto;
+    padding:0 14px 0 0;
+    border:0;
+    gap:9px;
+  }
+
+  .brand-mark {
+    width:42px;
+    height:42px;
+    font-size:21px;
+  }
+
+  .brand-name { font-size:18px; }
+  .brand-sub { font-size:8px; letter-spacing:1.4px; }
+
+  .menu-label,
+  .sidebar-bottom {
+    display:none;
+  }
+
+  .sidebar > .nav,
+  .sidebar > nav.nav {
+    flex:0 0 auto;
+    flex-direction:row;
+    gap:5px;
+    min-width:max-content;
+  }
+
+  .nav-item {
+    min-height:44px;
+    width:auto;
+    padding:10px 12px;
+    font-size:12px;
+    white-space:nowrap;
+  }
+
+  .nav-icon {
+    width:auto;
+    font-size:16px;
+  }
+
+  .main {
+    max-width:none;
+    padding:20px 22px 30px;
+  }
+
+  .stats {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .stat-card { padding:15px 17px; }
+
+  .bed-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .bed-photo { height:112px; }
+
+  .lower-grid {
+    grid-template-columns:minmax(0,1.25fr) minmax(250px,.9fr);
+    gap:14px;
+  }
+
+  .section { padding:18px; }
+
+  button,
+  .nav-item,
+  .quick-button,
+  .icon-button,
+  .close-button {
+    touch-action:manipulation;
+  }
+
+  .quick-button,
+  .btn {
+    min-height:46px;
+  }
+}
+
+/* iPad portrait and compact tablets */
+@media (min-width:761px) and (max-width:900px) {
+  .sidebar {
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:8px 12px;
+  }
+
+  .brand {
+    width:100%;
+    padding-bottom:8px;
+    border-bottom:1px solid rgba(223,210,192,.8);
+  }
+
+  .sidebar > .nav,
+  .sidebar > nav.nav {
+    max-width:100%;
+    overflow-x:auto;
+    padding-bottom:2px;
+  }
+
+  .main { padding:16px 16px 26px; }
+
+  .topbar {
+    min-height:78px;
+    margin-bottom:17px;
+    padding:12px 15px;
+  }
+
+  .page-heading h1 { font-size:22px; }
+
+  .bed-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
+  }
+
+  .bed-photo { height:125px; }
+
+  .lower-grid { grid-template-columns:1fr; }
+
+  .section { padding:15px; }
+}
+
+/* Touch-friendly sizing on all touch layouts */
+@media (pointer:coarse) {
+  .nav-item,
+  .quick-button,
+  .icon-button,
+  .btn,
+  .close-button {
+    min-height:44px;
+  }
+
+  .bed-card {
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  .bed-card:active,
+  .quick-button:active,
+  .nav-item:active {
+    transform:scale(.99);
+  }
+}
+
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">花</div>
+      <div>
+        <div class="brand-name">HANA</div>
+        <div class="brand-sub">MASSAGE & WELLNESS</div>
+      </div>
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+    <nav class="nav">
+      <button class="nav-item active" onclick="showPage('dashboard',this)">
+        <span class="nav-icon">⌂</span> หน้าหลัก
+      </button>
+      <button class="nav-item" onclick="showPage('beds',this)">
+        <span class="nav-icon">▤</span> จัดการเตียงนวด
+      </button>
+      <button class="nav-item" onclick="showPage('booking',this)">
+        <span class="nav-icon">▣</span> รายการจอง
+      </button>
+      <button class="nav-item" onclick="showPage('services',this)">
+        <span class="nav-icon">✿</span> รายการบริการ
+      </button>
+      <button class="nav-item" onclick="showPage('employees',this)">
+        <span class="nav-icon">♙</span> พนักงาน / หมอนวด
+      </button>
+      <button class="nav-item" onclick="showPage('sales',this)">
+        <span class="nav-icon">฿</span> ขายและคิดเงิน
+      </button>
+    </nav>
+
+    <div class="menu-label">MANAGEMENT</div>
+    <nav class="nav">
+      <button class="nav-item" onclick="showPage('reports',this)">
+        <span class="nav-icon">▥</span> รายงานยอดขาย
+      </button>
+      <button class="nav-item" onclick="showPage('closing',this)">
+        <span class="nav-icon">◷</span> ปิดยอดประจำวัน
+      </button>
+      <button class="nav-item" onclick="showPage('settings',this)">
+        <span class="nav-icon">⚙</span> ตั้งค่าระบบ
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="shop-status">
+        <div class="status-line">
+          <span class="green-dot"></span>
+          <strong>ระบบพร้อมใช้งาน</strong>
+        </div>
+        <div class="shop-small">HANA Massage & Wellness</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="page-heading">
+        <h1 id="pageTitle">หน้าหลัก</h1>
+        <p>ภาพรวมการให้บริการ</p>
+      </div>
+      <div class="top-actions">
+        <div class="date-display" id="todayDate">กำลังโหลดวันที่...</div>
+        <button class="icon-button" title="แจ้งเตือน" onclick="showNotice()">♧</button>
+      </div>
+    </header>
+
+    <div id="dashboardPage">
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">ยอดขายวันนี้</span>
+            <span class="stat-icon">฿</span>
+          </div>
+          <div class="stat-number" id="todaySales">฿ 0</div>
+          <div class="stat-foot">ยอดขายรวมประจำวัน</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">ลูกค้าวันนี้</span>
+            <span class="stat-icon">♙</span>
+          </div>
+          <div class="stat-number" id="todayCustomers">0</div>
+          <div class="stat-foot">จำนวนรายการใช้บริการ</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">เตียงที่กำลังใช้งาน</span>
+            <span class="stat-icon">▤</span>
+          </div>
+          <div class="stat-number" id="busyBeds">0 / 8</div>
+          <div class="stat-foot">สถานะเตียงนวด</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">ค่ามือพนักงาน</span>
+            <span class="stat-icon">♧</span>
+          </div>
+          <div class="stat-number" id="todayFees">฿ 0</div>
+          <div class="stat-foot">ค่ามือรวมประจำวัน</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-title">สถานะเตียงนวด</div>
+            <div class="section-sub">เลือกเตียงเพื่อดูรายละเอียดและจัดการการใช้บริการ</div>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><i class="legend-dot" style="background:#aab69a"></i> ว่าง</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#d9a49a"></i> กำลังนวด</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#d5bd91"></i> เตรียมเตียง</span>
+          </div>
+        </div>
+        <div class="bed-grid" id="bedGrid"></div>
+      </section>
+
+      <div class="lower-grid">
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-title">รายการขายล่าสุด</div>
+              <div class="section-sub">รายการใช้บริการและการชำระเงิน</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>เวลา</th>
+                  <th>บริการ</th>
+                  <th>เตียง</th>
+                  <th>ยอดชำระ</th>
+                  <th>ช่องทาง</th>
+                </tr>
+              </thead>
+              <tbody id="salesTable">
+                <tr><td colspan="5" class="empty-note">ยังไม่มีรายการขาย</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-title">สรุปประจำวัน</div>
+              <div class="section-sub">ภาพรวมการให้บริการวันนี้</div>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>จำนวนเตียงทั้งหมด</span><strong>8 เตียง</strong>
+            </div>
+            <div class="summary-row">
+              <span>เตียงว่าง</span><strong id="readyCount">8 เตียง</strong>
+            </div>
+            <div class="summary-row">
+              <span>กำลังให้บริการ</span><strong id="busyCount">0 เตียง</strong>
+            </div>
+            <div class="summary-row">
+              <span>รับเงินสด</span><strong id="cashTotal">฿ 0</strong>
+            </div>
+            <div class="summary-row">
+              <span>เงินโอน</span><strong id="transferTotal">฿ 0</strong>
+            </div>
+            <div class="summary-row summary-total">
+              <span>ยอดรวมวันนี้</span><strong id="summaryTotal">฿ 0</strong>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button class="quick-button" onclick="showPage('beds')">
+              <span>▤</span>จัดการเตียง
+            </button>
+            <button class="quick-button" onclick="showPage('sales')">
+              <span>฿</span>คิดเงิน
+            </button>
+            <button class="quick-button" onclick="showPage('employees')">
+              <span>♙</span>พนักงาน
+            </button>
+            <button class="quick-button" onclick="showPage('reports')">
+              <span>▥</span>ดูรายงาน
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="section" id="otherPage" style="display:none">
+      <div class="section-title" id="otherTitle">หน้าระบบ</div>
+      <p class="section-sub" id="otherDescription">
+        ส่วนนี้จะพัฒนาในขั้นตอนถัดไป
+      </p>
+      <div class="empty-note" style="padding:35px 10px">
+        หน้านี้ยังอยู่ระหว่างการพัฒนา
+        <br>ข้อมูลจะเชื่อมต่อกับ Google Sheets ในขั้นตอนถัดไป
+      </div>
+      <button class="btn btn-primary" onclick="showPage('dashboard')">
+        กลับหน้าหลัก
+      </button>
+    </section>
+
+    <div class="footer">
+      HANA MASSAGE & WELLNESS · Japanese Minimal Wellness
+    </div>
+  </main>
+</div>
+
+<!-- BED MODAL -->
+<div class="modal-backdrop" id="bedModal" onclick="backdropClose(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalBedTitle">รายละเอียดเตียง</div>
+      <button class="close-button" onclick="closeBedModal()">×</button>
+    </div>
+
+    <div id="bedModalContent"></div>
+  </div>
+</div>
+
+<script>
+/*
+  HANA MASSAGE POS
+  Frontend version 1.0
+
+  ขณะนี้ใช้ข้อมูลตัวอย่างสำหรับทดสอบหน้าจอ
+  ยังไม่ได้เชื่อมต่อ Google Sheets จริง
+*/
+
+const beds = [
+  {id:1,name:'เตียง 01',status:'ready',service:'',therapist:'',minutes:0},
+  {id:2,name:'เตียง 02',status:'ready',service:'',therapist:'',minutes:0},
+  {id:3,name:'เตียง 03',status:'ready',service:'',therapist:'',minutes:0},
+  {id:4,name:'เตียง 04',status:'ready',service:'',therapist:'',minutes:0},
+  {id:5,name:'เตียง 05',status:'ready',service:'',therapist:'',minutes:0},
+  {id:6,name:'เตียง 06',status:'ready',service:'',therapist:'',minutes:0},
+  {id:7,name:'เตียง 07',status:'ready',service:'',therapist:'',minutes:0},
+  {id:8,name:'เตียง 08',status:'ready',service:'',therapist:'',minutes:0}
+];
+
+const demoServices = [
+  'นวดไทย',
+  'นวดน้ำมัน',
+  'นวดเท้า',
+  'นวดคอ บ่า ไหล่',
+  'นวดประคบสมุนไพร'
+];
+
+let sales = [];
+let selectedBed = null;
+
+const money = value =>
+  '฿ ' + Number(value || 0).toLocaleString('th-TH');
+
+function renderBeds() {
+  const grid = document.getElementById('bedGrid');
+
+  grid.innerHTML = beds.map(bed => {
+    const statusText = {
+      ready:'ว่าง',
+      busy:'กำลังนวด',
+      clean:'เตรียมเตียง'
+    }[bed.status];
+
+    const statusClass = {
+      ready:'status-ready',
+      busy:'status-busy',
+      clean:'status-clean'
+    }[bed.status];
+
+    let symbol = bed.status === 'busy' ? '♨' :
+                 bed.status === 'clean' ? '✿' : '▱';
+
+    return `
+      <button class="bed-card ${bed.status}" onclick="openBed(${bed.id})">
+        <img class="bed-photo" src="hana-assets/beds/bed-${String(bed.id).padStart(2,'0')}.jpg" alt="ห้องนวดเตียง ${bed.id}" loading="lazy" onerror="this.style.display='none'">
+        <div class="bed-top">
+          <span class="bed-name">${bed.name}</span>
+          <span class="bed-status ${statusClass}">${statusText}</span>
+        </div>
+        <span class="bed-symbol">${symbol}</span>
+        <div class="bed-service">${bed.service || 'พร้อมให้บริการ'}</div>
+        <div class="bed-therapist">${bed.therapist ? 'หมอนวด: '+bed.therapist : 'ยังไม่มีผู้ใช้บริการ'}</div>
+        <div class="bed-time">${bed.status === 'busy' ? 'เวลา '+bed.minutes+' นาที' : 'HANA Wellness'}</div>
+      </button>
+    `;
+  }).join('');
+
+  updateSummary();
+}
+
+function updateSummary() {
+  const busy = beds.filter(b => b.status === 'busy').length;
+  const ready = beds.filter(b => b.status === 'ready').length;
+  const total = sales.reduce((sum,s) => sum+s.amount,0);
+  const fees = sales.reduce((sum,s) => sum+s.fee,0);
+  const cash = sales.filter(s=>s.payment==='เงินสด').reduce((sum,s)=>sum+s.amount,0);
+  const transfer = sales.filter(s=>s.payment==='โอนเงิน').reduce((sum,s)=>sum+s.amount,0);
+
+  document.getElementById('busyBeds').textContent = busy+' / '+beds.length;
+  document.getElementById('busyCount').textContent = busy+' เตียง';
+  document.getElementById('readyCount').textContent = ready+' เตียง';
+  document.getElementById('todaySales').textContent = money(total);
+  document.getElementById('todayCustomers').textContent = sales.length;
+  document.getElementById('todayFees').textContent = money(fees);
+  document.getElementById('cashTotal').textContent = money(cash);
+  document.getElementById('transferTotal').textContent = money(transfer);
+  document.getElementById('summaryTotal').textContent = money(total);
+}
+
+function openBed(id) {
+  selectedBed = beds.find(b => b.id === id);
+  if (!selectedBed) return;
+
+  document.getElementById('modalBedTitle').textContent = selectedBed.name;
+
+  const content = document.getElementById('bedModalContent');
+
+  if (selectedBed.status === 'ready') {
+    content.innerHTML = `
+      <div class="form-group">
+        <label>เลือกบริการนวด</label>
+        <select id="serviceSelect">
+          <option value="">เลือกบริการ</option>
+          ${demoServices.map(s=>`<option>${s}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ชื่อหมอนวด</label>
+        <input id="therapistInput" placeholder="กรอกชื่อหมอนวด">
+      </div>
+      <div class="form-group">
+        <label>ระยะเวลานวด</label>
+        <select id="durationSelect">
+          <option value="30">30 นาที</option>
+          <option value="60" selected>60 นาที</option>
+          <option value="90">90 นาที</option>
+          <option value="120">120 นาที</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ส่วนลด (บาท)</label>
+        <input id="discountInput" type="number" min="0" value="0">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="prepareBed()">เตรียมพร้อม</button>
+        <button class="btn btn-secondary" onclick="closeBedModal()">ปิด</button>
+      </div>
+    `;
+  } else if (selectedBed.status === 'clean') {
+    content.innerHTML = `
+      <p>เตียงนี้อยู่ระหว่างเตรียมความพร้อม</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="makeBedReady()">พร้อมให้บริการ</button>
+        <button class="btn btn-secondary" onclick="closeBedModal()">ปิด</button>
+      </div>
+    `;
+  } else {
+    content.innerHTML = `
+      <div class="summary-box">
+        <div class="summary-row"><span>บริการ</span><strong>${selectedBed.service}</strong></div>
+        <div class="summary-row"><span>หมอนวด</span><strong>${selectedBed.therapist}</strong></div>
+        <div class="summary-row"><span>เวลาเริ่มต้น</span><strong>${selectedBed.minutes} นาที</strong></div>
+      </div>
+      <div class="form-group">
+        <label>ต่อเวลา</label>
+        <select id="extendSelect">
+          <option value="30">เพิ่ม 30 นาที</option>
+          <option value="60">เพิ่ม 60 นาที</option>
+          <option value="90">เพิ่ม 90 นาที</option>
+          <option value="120">เพิ่ม 120 นาที</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="extendBed()">ต่อเวลา</button>
+        <button class="btn btn-secondary" onclick="finishBed()">เสร็จสิ้น / คิดเงิน</button>
+      </div>
+    `;
+  }
+
+  document.getElementById('bedModal').classList.add('show');
+}
+
+function prepareBed() {
+  const service = document.getElementById('serviceSelect').value;
+  const therapist = document.getElementById('therapistInput').value.trim();
+  const duration = Number(document.getElementById('durationSelect').value);
+
+  if (!service) return alert('กรุณาเลือกบริการนวด');
+  if (!therapist) return alert('กรุณากรอกชื่อหมอนวด');
+
+  const assigned = beds.find(b =>
+    b.status === 'busy' &&
+    b.therapist.trim() === therapist
+  );
+
+  if (assigned) {
+    return alert('หมอนวดคนนี้กำลังให้บริการอยู่ที่ '+assigned.name);
+  }
+
+  selectedBed.service = service;
+  selectedBed.therapist = therapist;
+  selectedBed.minutes = duration;
+  selectedBed.status = 'clean';
+
+  renderBeds();
+  closeBedModal();
+  alert('บันทึกข้อมูลเตียงแล้ว กรุณาเตรียมเตียงก่อนเริ่มนวด');
+}
+
+function makeBedReady() {
+  selectedBed.status = 'busy';
+  renderBeds();
+  closeBedModal();
+}
+
+function extendBed() {
+  const extra = Number(document.getElementById('extendSelect').value);
+  selectedBed.minutes += extra;
+  renderBeds();
+  closeBedModal();
+  alert('เพิ่มเวลาเรียบร้อย');
+}
+
+function finishBed() {
+  const bed = selectedBed;
+  if (!bed) return;
+
+  const amountText = prompt('กรุณากรอกยอดชำระ (บาท)');
+  if (amountText === null) return;
+
+  const amount = Number(amountText);
+  if (!Number.isFinite(amount) || amount < 0) {
+    alert('กรุณากรอกยอดเงินให้ถูกต้อง');
+    return;
+  }
+
+  const payment = prompt('เลือกวิธีชำระ: พิมพ์ 1 = เงินสด, 2 = โอนเงิน');
+  if (payment !== '1' && payment !== '2') {
+    alert('กรุณาเลือกวิธีชำระให้ถูกต้อง');
+    return;
+  }
+
+  const method = payment === '1' ? 'เงินสด' : 'โอนเงิน';
+
+  sales.unshift({
+    time:new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),
+    service:bed.service,
+    bed:bed.name,
+    amount:amount,
+    fee:0,
+    payment:method
+  });
+
+  bed.status = 'clean';
+  bed.service = '';
+  bed.therapist = '';
+  bed.minutes = 0;
+
+  renderBeds();
+  renderSales();
+  closeBedModal();
+  alert('บันทึกรายการตัวอย่างเรียบร้อย');
+}
+
+function renderSales() {
+  const tbody = document.getElementById('salesTable');
+
+  if (!sales.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty-note">ยังไม่มีรายการขาย</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = sales.slice(0,8).map(s => `
+    <tr>
+      <td>${s.time}</td>
+      <td>${s.service}</td>
+      <td>${s.bed}</td>
+      <td class="amount">${money(s.amount)}</td>
+      <td><span class="payment-tag">${s.payment}</span></td>
+    </tr>
+  `).join('');
+}
+
+function closeBedModal() {
+  document.getElementById('bedModal').classList.remove('show');
+}
+
+function backdropClose(event) {
+  if (event.target.id === 'bedModal') closeBedModal();
+}
+
+function showPage(page, button) {
+  const titles = {
+    dashboard:'หน้าหลัก',
+    beds:'จัดการเตียงนวด',
+    booking:'รายการจอง',
+    services:'รายการบริการ',
+    employees:'พนักงาน / หมอนวด',
+    sales:'ขายและคิดเงิน',
+    reports:'รายงานยอดขาย',
+    closing:'ปิดยอดประจำวัน',
+    settings:'ตั้งค่าระบบ'
+  };
+
+  document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+  if (button) button.classList.add('active');
+
+  const isDashboard = page === 'dashboard';
+
+  document.getElementById('dashboardPage').style.display = isDashboard ? 'block' : 'none';
+  document.getElementById('otherPage').style.display = isDashboard ? 'none' : 'block';
+
+  document.getElementById('pageTitle').textContent = titles[page] || 'หน้าระบบ';
+  document.getElementById('otherTitle').textContent = titles[page] || 'หน้าระบบ';
+
+  document.getElementById('otherDescription').textContent =
+    isDashboard ? '' :
+    'หน้านี้จะพัฒนาและเชื่อมต่อกับฐานข้อมูล HANA ในขั้นตอนถัดไป';
+
+  if (page === 'beds') {
+    document.getElementById('otherDescription').textContent =
+      'การจัดการเตียงนวดจะพัฒนาต่อจากหน้าหลัก โดยใช้ข้อมูลเตียงชุดเดียวกัน';
+  }
+}
+
+function showNotice() {
+  alert('ยังไม่มีการแจ้งเตือนใหม่');
+}
+
+function initDate() {
+  const now = new Date();
+  document.getElementById('todayDate').textContent =
+    now.toLocaleDateString('th-TH',{
+      weekday:'short',
+      year:'numeric',
+      month:'long',
+      day:'numeric'
+    });
+}
+
+initDate();
+renderBeds();
+renderSales();
+</script>
+</body>
+</html>
