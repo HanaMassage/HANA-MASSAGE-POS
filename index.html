@@ -734,6 +734,40 @@ tr:last-child td { border-bottom:0; }
 @media(max-width:760px){.employee-form-grid{grid-template-columns:1fr 1fr}.employee-form-grid .form-group:first-child{grid-column:1/-1}}
 @media(max-width:420px){.employee-form-grid{grid-template-columns:1fr}.employee-form-grid .form-group:first-child{grid-column:auto}}
 
+/* BED POPUP - TWO COLUMN / THERAPIST BOARD */
+#bedModal .modal{width:min(940px,100%);padding:24px;}
+.bed-popup-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;}
+.bed-popup-panel{background:#fbf8f1;border:1px solid #e9dfd0;border-radius:15px;padding:16px;min-width:0;}
+.bed-popup-panel-title{font-family:'Noto Serif Thai',serif;font-size:16px;color:#70563d;font-weight:600;margin:0 0 13px;}
+.bed-details-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px;}
+.bed-details-grid .form-group{margin:0;min-width:0;}
+.bed-details-grid .form-group.service-field{grid-column:1/-1;}
+.bed-details-grid input,.bed-details-grid select{min-width:0;}
+.therapist-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;}
+.therapist-card{border:1px solid #dfe6d8;background:#f0f4eb;color:#617354;border-radius:12px;min-height:83px;padding:10px 5px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;text-align:center;transition:.15s;}
+.therapist-card:hover{border-color:#8fa17d;transform:translateY(-1px);}
+.therapist-card.active{background:#e5efdf;border:1.5px solid #829873;color:#506747;}
+.therapist-card.selected{box-shadow:inset 0 0 0 2px #748b64;background:#dcebd4;}
+.therapist-card.busy,.therapist-card:disabled{background:#f2eee8;border-color:#e5ddd1;color:#a79b8a;cursor:not-allowed;opacity:.8;}
+.therapist-avatar{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#d9e5d1;color:#5f7751;font-size:14px;}
+.therapist-card.busy .therapist-avatar{background:#e9e1d7;color:#9b8b79;}
+.therapist-name{font-size:11px;line-height:1.35;overflow-wrap:anywhere;}
+.therapist-state{font-size:9px;opacity:.85;}
+.therapist-legend{font-size:10px;color:#8c7b67;margin:0 0 10px;}
+.bed-popup-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px;}
+.bed-popup-actions .btn{min-height:43px;}
+.btn-start{background:#718563;color:white;}
+.btn-cancel{background:#f4e8e3;color:#a36f61;}
+@media(max-width:680px){
+ #bedModal .modal{padding:16px;max-height:94vh;}
+ .bed-popup-grid{grid-template-columns:1fr;gap:12px;}
+ .therapist-board{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}
+ .therapist-card{min-height:76px;padding:8px 3px;}
+ .bed-popup-actions{gap:7px;}
+ .bed-popup-actions .btn{padding:10px 5px;font-size:11px;}
+}
+@media(max-width:380px){.therapist-board{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
 /* RESPONSIVE */
 @media(max-width:1100px) {
   .app { grid-template-columns:205px minmax(0,1fr); }
@@ -1099,7 +1133,7 @@ tr:last-child td { border-bottom:0; }
 <script>
 /*
   HANA MASSAGE POS
-  Frontend version 1.3
+  Frontend version 1.4
 
   ข้อมูลบริการเชื่อมต่อ Google Sheets ผ่าน Apps Script JSONP
   ส่วนเตียงและยอดขายบางส่วนยังเป็นโหมดตัวอย่าง
@@ -1202,65 +1236,78 @@ function openBed(id) {
   if (!selectedBed) return;
 
   document.getElementById('modalBedTitle').textContent = selectedBed.name;
-
   const content = document.getElementById('bedModalContent');
 
   if (selectedBed.status === 'ready') {
     content.innerHTML = `
-      <div class="form-group">
-        <label>เลือกบริการนวด</label>
-        <select id="serviceSelect" onchange="onBedServiceChange()">
-          <option value="">กำลังโหลดรายการบริการ...</option>
-        </select>
-        <div class="section-sub" id="selectedServiceInfo" style="margin-top:7px">เลือกรายการบริการเพื่อดูราคาและเวลา</div>
+      <div class="bed-popup-grid">
+        <section class="bed-popup-panel">
+          <h3 class="bed-popup-panel-title">รายละเอียดบริการ</h3>
+          <div class="bed-details-grid">
+            <div class="form-group service-field">
+              <label>รายการบริการ</label>
+              <select id="serviceSelect" onchange="onBedServiceChange()"><option value="">กำลังโหลดรายการบริการ...</option></select>
+            </div>
+            <div class="form-group">
+              <label>ระยะเวลา</label>
+              <input id="durationSelect" type="text" value="เลือกบริการก่อน" readonly>
+            </div>
+            <div class="form-group">
+              <label>ราคาบริการ</label>
+              <input id="bedServicePrice" type="text" value="-" readonly>
+            </div>
+            <div class="form-group">
+              <label>ค่ามือหมอ</label>
+              <input id="bedTherapistFee" type="text" value="-" readonly>
+            </div>
+            <div class="form-group">
+              <label>ส่วนลด (บาท)</label>
+              <input id="discountInput" type="number" min="0" step="0.01" value="0" placeholder="0">
+            </div>
+          </div>
+          <div class="section-sub" id="selectedServiceInfo" style="margin-top:12px">เลือกรายการบริการเพื่อดูราคาและเวลา</div>
+        </section>
+
+        <section class="bed-popup-panel">
+          <h3 class="bed-popup-panel-title">เลือกหมอนวด</h3>
+          <p class="therapist-legend">สีเขียว = พนักงานเปิดใช้งาน · สีเทา = กำลังให้บริการเตียงอื่น</p>
+          <input id="therapistInput" type="hidden" value="">
+          <div class="therapist-board" id="therapistBoard"><div class="empty-note" style="grid-column:1/-1">กำลังโหลดรายชื่อหมอนวด...</div></div>
+        </section>
       </div>
-      <div class="form-group">
-        <label>ชื่อหมอนวด</label>
-        <select id="therapistInput"><option value="">กำลังโหลดรายชื่อหมอนวด...</option></select>
-      </div>
-      <div class="form-group">
-        <label>ระยะเวลาตามรายการบริการ</label>
-        <input id="durationSelect" type="text" value="เลือกบริการก่อน" readonly>
-      </div>
-      <div class="form-group">
-        <label>ราคาบริการ</label>
-        <input id="bedServicePrice" type="text" value="-" readonly>
-      </div>
-      <div class="form-group">
-        <label>ค่ามือหมอ</label>
-        <input id="bedTherapistFee" type="text" value="-" readonly>
-      </div>
-      <div class="form-group">
-        <label>ส่วนลด (บาท)</label>
-        <input id="discountInput" type="number" min="0" value="0">
-      </div>
-      <div class="modal-actions">
-        <button class="btn btn-primary" onclick="prepareBed()">เตรียมพร้อม</button>
-        <button class="btn btn-secondary" onclick="closeBedModal()">ปิด</button>
+      <div class="bed-popup-actions">
+        <button class="btn btn-secondary" onclick="prepareBed()">เตรียมพร้อม</button>
+        <button class="btn btn-start" onclick="startBedDirect()">เริ่มนวด</button>
+        <button class="btn btn-cancel" onclick="cancelBedSelection()">ยกเลิก</button>
       </div>
     `;
   } else if (selectedBed.status === 'clean') {
     content.innerHTML = `
-      <p>เตียงนี้อยู่ระหว่างเตรียมความพร้อม</p>
-      <div class="modal-actions">
-        <button class="btn btn-primary" onclick="makeBedReady()">พร้อมให้บริการ</button>
-        <button class="btn btn-secondary" onclick="closeBedModal()">ปิด</button>
+      <div class="summary-box">
+        <div class="summary-row"><span>บริการ</span><strong>${escapeHtml(selectedBed.service || '-')}</strong></div>
+        <div class="summary-row"><span>หมอนวด</span><strong>${escapeHtml(selectedBed.therapist || '-')}</strong></div>
+        <div class="summary-row"><span>ระยะเวลา</span><strong>${Number(selectedBed.minutes || 0)} นาที</strong></div>
+        <div class="summary-row"><span>ราคาบริการ</span><strong>${money(selectedBed.servicePrice)}</strong></div>
+        <div class="summary-row"><span>ค่ามือหมอ</span><strong>${money(selectedBed.therapistFee)}</strong></div>
+        <div class="summary-row"><span>ส่วนลด</span><strong>${money(selectedBed.discount)}</strong></div>
+      </div>
+      <div class="bed-popup-actions" style="grid-template-columns:1fr 1fr">
+        <button class="btn btn-start" onclick="makeBedReady()">เริ่มนวด</button>
+        <button class="btn btn-cancel" onclick="cancelPreparedBed()">ยกเลิก</button>
       </div>
     `;
   } else {
     content.innerHTML = `
       <div class="summary-box">
-        <div class="summary-row"><span>บริการ</span><strong>${selectedBed.service}</strong></div>
-        <div class="summary-row"><span>หมอนวด</span><strong>${selectedBed.therapist}</strong></div>
-        <div class="summary-row"><span>เวลาเริ่มต้น</span><strong>${selectedBed.minutes} นาที</strong></div>
+        <div class="summary-row"><span>บริการ</span><strong>${escapeHtml(selectedBed.service || '-')}</strong></div>
+        <div class="summary-row"><span>หมอนวด</span><strong>${escapeHtml(selectedBed.therapist || '-')}</strong></div>
+        <div class="summary-row"><span>เวลา</span><strong>${Number(selectedBed.minutes || 0)} นาที</strong></div>
       </div>
       <div class="form-group">
         <label>ต่อเวลา</label>
         <select id="extendSelect">
-          <option value="30">เพิ่ม 30 นาที</option>
-          <option value="60">เพิ่ม 60 นาที</option>
-          <option value="90">เพิ่ม 90 นาที</option>
-          <option value="120">เพิ่ม 120 นาที</option>
+          <option value="30">เพิ่ม 30 นาที</option><option value="60">เพิ่ม 60 นาที</option>
+          <option value="90">เพิ่ม 90 นาที</option><option value="120">เพิ่ม 120 นาที</option>
         </select>
       </div>
       <div class="modal-actions">
@@ -1270,54 +1317,89 @@ function openBed(id) {
     `;
   }
 
-  if (selectedBed.status === 'ready') { populateBedServiceOptions(); populateTherapistOptions(); }
-
+  if (selectedBed.status === 'ready') {
+    populateBedServiceOptions();
+    populateTherapistOptions();
+  }
   document.getElementById('bedModal').classList.add('show');
 }
 
-async function prepareBed() {
-  const serviceId = document.getElementById('serviceSelect').value;
+function selectedTherapistData() {
+  const therapistId = document.getElementById('therapistInput')?.value || '';
+  return activeEmployees().find(x => String(x.EmployeeID) === String(therapistId));
+}
+
+function validateBedSelection() {
+  const serviceId = document.getElementById('serviceSelect')?.value || '';
   const chosenService = serviceRecords.find(x => String(x.ServiceID) === String(serviceId) && String(x.Status || 'ACTIVE').toUpperCase() === 'ACTIVE');
-  const service = chosenService ? chosenService.ServiceName : '';
-  const therapistId = document.getElementById('therapistInput').value;
-  const chosenTherapist = activeEmployees().find(x => String(x.EmployeeID) === String(therapistId));
-  const therapist = chosenTherapist ? employeeName(chosenTherapist) : '';
-  const duration = chosenService ? Number(chosenService.Duration) : 0;
+  const chosenTherapist = selectedTherapistData();
+  if (!chosenService) { alert('กรุณาเลือกรายการบริการจากฐานข้อมูล'); return null; }
+  if (!chosenTherapist) { alert('กรุณาเลือกหมอนวดจากกระดานรายชื่อ'); return null; }
 
-  if (!chosenService) return alert('กรุณาเลือกรายการบริการจากฐานข้อมูล');
-  if (!chosenTherapist) return alert('กรุณาเลือกหมอนวดจากรายชื่อพนักงาน');
+  const assigned = beds.find(b => b !== selectedBed && b.status === 'busy' && String(b.therapistId || '') === String(chosenTherapist.EmployeeID));
+  if (assigned) { alert('หมอนวดคนนี้กำลังให้บริการอยู่ที่ ' + assigned.name); return null; }
 
-  const assigned = beds.find(b =>
-    b.status === 'busy' &&
-    b.therapist.trim() === therapist
-  );
-
-  if (assigned) {
-    return alert('หมอนวดคนนี้กำลังให้บริการอยู่ที่ '+assigned.name);
+  const discount = Number(document.getElementById('discountInput')?.value || 0);
+  const price = Number(chosenService.Price || 0);
+  if (!Number.isFinite(discount) || discount < 0 || discount > price) {
+    alert('กรุณาตรวจสอบส่วนลด ส่วนลดต้องไม่เกินราคาบริการ'); return null;
   }
+  return {chosenService, chosenTherapist, discount};
+}
 
+async function applyBedSelection(nextStatus) {
+  const valid = validateBedSelection();
+  if (!valid) return false;
   if (!serviceFeesLoaded) {
     try { await loadServiceFees(); }
-    catch (error) { return alert('โหลดค่ามือกลางไม่สำเร็จ: ' + error.message); }
+    catch (error) { alert('โหลดค่ามือกลางไม่สำเร็จ: ' + error.message); return false; }
   }
-  const therapistFee = calculateServiceFee(chosenService);
-
-  selectedBed.service = service;
-  selectedBed.serviceId = chosenService.ServiceID;
-  selectedBed.servicePrice = Number(chosenService.Price || 0);
-  selectedBed.therapistFee = therapistFee;
-  selectedBed.therapistId = therapistId;
-  selectedBed.therapist = therapist;
-  selectedBed.minutes = duration;
-  selectedBed.status = 'clean';
-
+  const service = valid.chosenService;
+  const therapist = valid.chosenTherapist;
+  selectedBed.service = service.ServiceName;
+  selectedBed.serviceId = service.ServiceID;
+  selectedBed.servicePrice = Number(service.Price || 0);
+  selectedBed.therapistFee = calculateServiceFee(service);
+  selectedBed.therapistId = therapist.EmployeeID;
+  selectedBed.therapist = employeeName(therapist);
+  selectedBed.discount = valid.discount;
+  selectedBed.minutes = Number(service.Duration || 0);
+  selectedBed.status = nextStatus;
   renderBeds();
   closeBedModal();
-  alert('บันทึกข้อมูลเตียงแล้ว กรุณาเตรียมเตียงก่อนเริ่มนวด');
+  return true;
+}
+
+async function prepareBed() {
+  if (await applyBedSelection('clean')) alert('บันทึกข้อมูลแล้ว เตียงอยู่ในสถานะเตรียมพร้อม');
+}
+
+async function startBedDirect() {
+  if (await applyBedSelection('busy')) alert('เริ่มนวดเรียบร้อยแล้ว');
 }
 
 function makeBedReady() {
+  if (!selectedBed) return;
   selectedBed.status = 'busy';
+  renderBeds();
+  closeBedModal();
+}
+
+function cancelBedSelection() {
+  closeBedModal();
+}
+
+function cancelPreparedBed() {
+  if (!selectedBed) return;
+  selectedBed.status = 'ready';
+  selectedBed.service = '';
+  selectedBed.serviceId = '';
+  selectedBed.servicePrice = 0;
+  selectedBed.therapistFee = 0;
+  selectedBed.therapist = '';
+  selectedBed.therapistId = '';
+  selectedBed.discount = 0;
+  selectedBed.minutes = 0;
   renderBeds();
   closeBedModal();
 }
@@ -1366,6 +1448,8 @@ function finishBed() {
   bed.servicePrice = 0;
   bed.therapistFee = 0;
   bed.therapist = '';
+  bed.therapistId = '';
+  bed.discount = 0;
   bed.minutes = 0;
 
   renderBeds();
@@ -1681,8 +1765,31 @@ async function toggleEmployeeStatus(id, enabled){
 function populateTherapistOptions(){
   const select=document.getElementById('therapistInput');if(!select)return;
   const current=select.value;
-  select.innerHTML='<option value="">เลือกหมอนวด</option>'+activeEmployees().map(x=>`<option value="${escapeHtml(x.EmployeeID)}">${escapeHtml(employeeName(x))}</option>`).join('');
-  if(activeEmployees().some(x=>String(x.EmployeeID)===String(current)))select.value=current;
+  const employees=activeEmployees();
+  select.innerHTML='<option value="">เลือกหมอนวด</option>'+employees.map(x=>`<option value="${escapeHtml(x.EmployeeID)}">${escapeHtml(employeeName(x))}</option>`).join('');
+  if(employees.some(x=>String(x.EmployeeID)===String(current)))select.value=current;
+  renderTherapistBoard();
+}
+function renderTherapistBoard(){
+  const board=document.getElementById('therapistBoard');if(!board)return;
+  const employees=activeEmployees();
+  if(!employees.length){board.innerHTML='<div class="empty-note" style="grid-column:1/-1">ยังไม่มีหมอนวดที่เปิดใช้งาน</div>';return;}
+  const selected=document.getElementById('therapistInput')?.value||'';
+  board.innerHTML=employees.map(person=>{
+    const busyBed=beds.find(b=>b!==selectedBed&&b.status==='busy'&&String(b.therapistId||'')===String(person.EmployeeID));
+    const isSelected=String(selected)===String(person.EmployeeID);
+    const disabled=!!busyBed;
+    const cls=disabled?'busy':(isSelected?'active selected':'active');
+    const state=disabled?'กำลังนวดที่ '+busyBed.name:'กำลังทำงาน';
+    return `<button type="button" class="therapist-card ${cls}" ${disabled?'disabled':''} onclick="selectTherapist('${escapeHtml(person.EmployeeID)}')"><span class="therapist-avatar">♙</span><span class="therapist-name">${escapeHtml(employeeName(person))}</span><span class="therapist-state">${state}</span></button>`;
+  }).join('');
+}
+function selectTherapist(employeeId){
+  const person=activeEmployees().find(x=>String(x.EmployeeID)===String(employeeId));if(!person)return;
+  const busyBed=beds.find(b=>b!==selectedBed&&b.status==='busy'&&String(b.therapistId||'')===String(employeeId));
+  if(busyBed){alert('หมอนวดคนนี้กำลังให้บริการอยู่ที่ '+busyBed.name);return;}
+  const input=document.getElementById('therapistInput');if(input)input.value=employeeId;
+  renderTherapistBoard();
 }
 async function loadServiceFees(showMessage=false){
   const tbody=document.getElementById('employeeFeesTableBody');
