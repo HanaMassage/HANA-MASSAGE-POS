@@ -1402,8 +1402,9 @@ function openBed(id) {
         <div class="summary-row"><span>ราคาบริการ</span><strong>${money(Number(selectedBed.servicePrice||0)+Number(selectedBed.extensionAmount||0))}</strong></div>
         <div class="summary-row"><span>ตัวจับเวลา</span><strong class="${selectedBed.endAt && Number(selectedBed.endAt) < Date.now() ? 'bed-countdown overtime' : 'bed-countdown'}">${escapeHtml(getBedTimerText(selectedBed))}</strong></div>
       </div>
-      <div class="bed-popup-actions" style="grid-template-columns:1fr 1fr">
+      <div class="bed-popup-actions" style="grid-template-columns:1fr 1fr 1fr">
         <button class="btn btn-primary" onclick="showExtendPanel()">ต่อเวลา</button>
+        <button class="btn btn-secondary" onclick="showAddCoursePanel()">＋ เพิ่มคอร์ส</button>
         <button class="btn btn-secondary" onclick="showCheckoutPanel()">คิดเงิน</button>
       </div>
       <div id="bedSubPanel"></div>
@@ -1522,14 +1523,42 @@ function showExtendPanel(){
   panel.innerHTML=`<section class="bed-popup-panel" style="margin-top:16px"><h3 class="bed-popup-panel-title">เลือกเวลาที่ต้องการต่อ</h3>
     <div class="extend-board">${[30,60,90,120].map(m=>{const x=extensionFeeRecords[m]||{};return `<button type="button" class="extend-option" data-min="${m}" onclick="selectExtension(${m},this)"><strong>${m}</strong><span>นาที</span><span class="extend-price">${money(x.price)} · ค่ามือ ${money(x.fee)}</span></button>`;}).join('')}</div>
     <div class="bed-popup-actions" style="grid-template-columns:1fr 1fr"><button class="btn btn-secondary" onclick="showPage('extensionFees',document.querySelector('.nav-item[onclick*=\"extensionFees\"]'));closeBedModal()">ตั้งค่าค่ามือ</button><button class="btn btn-primary" onclick="confirmExtend()">ยืนยันต่อเวลา</button></div>
-    <div class="section-sub" style="margin-top:12px">เพิ่มคอร์สบริการจากฐานข้อมูล</div><div class="form-group"><select id="addCourseSelect"><option value="">เลือกคอร์สที่ต้องการเพิ่ม</option>${activeServices().map(x=>`<option value="${escapeHtml(x.ServiceID)}">${escapeHtml(x.ServiceName)} · ${money(x.Price)}</option>`).join('')}</select></div>
-    <button class="btn btn-secondary" style="width:100%" onclick="addCourseToBill()">＋ เพิ่มคอร์สในบิลนี้</button><div id="addedCourseList" class="section-sub" style="margin-top:8px"></div>
   </section>`;
-  renderAddedCourseList();
+}
+async function showAddCoursePanel(){
+  const panel=document.getElementById('bedSubPanel'); if(!panel || !selectedBed) return;
+  panel.innerHTML='<section class="bed-popup-panel" style="margin-top:16px"><div class="section-sub">กำลังดึงรายการคอร์สจาก Google Sheets...</div></section>';
+  try{
+    const result=await hanaApi('getServices');
+    serviceRecords=Array.isArray(result)?result:(result.services||result.data||[]);
+    const available=activeServices();
+    panel.innerHTML=`<section class="bed-popup-panel" style="margin-top:16px">
+      <h3 class="bed-popup-panel-title">เพิ่มคอร์สบริการ</h3>
+      <p class="section-sub">รายการด้านล่างโหลดจากฐานข้อมูล Google Sheets ล่าสุด</p>
+      <div class="form-group"><label>เลือกคอร์สที่ต้องการเพิ่ม</label><select id="addCourseSelect"><option value="">${available.length?'เลือกคอร์สบริการ':'ไม่พบคอร์สที่เปิดใช้งานในฐานข้อมูล'}</option>${available.map(x=>`<option value="${escapeHtml(x.ServiceID)}">${escapeHtml(x.ServiceName)} · ${Number(x.Duration||0)} นาที · ${money(x.Price)}</option>`).join('')}</select></div>
+      <button class="btn btn-primary" style="width:100%" onclick="addCourseToBill()" ${available.length?'':'disabled'}>＋ เพิ่มคอร์สในบิลนี้</button>
+      <div id="addedCourseList" class="section-sub" style="margin-top:10px"></div>
+    </section>`;
+    renderAddedCourseList();
+    if(!available.length) hanaToast('ไม่พบรายการบริการที่เปิดใช้งานใน Google Sheets');
+  }catch(e){panel.innerHTML=`<section class="bed-popup-panel" style="margin-top:16px"><div class="section-sub">โหลดรายการคอร์สไม่สำเร็จ: ${escapeHtml(e.message)}</div><button class="btn btn-secondary" onclick="showAddCoursePanel()">ลองโหลดอีกครั้ง</button></section>`;hanaToast('ดึงรายการคอร์สจากฐานข้อมูลไม่สำเร็จ');}
 }
 function selectExtension(minutes,button){selectedExtendMinutes=minutes;document.querySelectorAll('.extend-option').forEach(x=>x.classList.remove('selected'));button.classList.add('selected');}
 function renderAddedCourseList(){const el=document.getElementById('addedCourseList');if(!el)return;el.innerHTML=additionalServiceSelection.length?additionalServiceSelection.map((x,i)=>`<div class="summary-row"><span>${escapeHtml(x.ServiceName)} · ${money(x.Price)}</span><button class="btn btn-cancel" onclick="removeAddedCourse(${i})">ลบ</button></div>`).join(''):'ยังไม่มีคอร์สเพิ่มเติม';}
-async function addCourseToBill(){const id=document.getElementById('addCourseSelect')?.value;const item=activeServices().find(x=>String(x.ServiceID)===String(id));if(!item)return hanaToast('กรุณาเลือกคอร์สบริการ');additionalServiceSelection.push({ServiceID:item.ServiceID,ServiceName:item.ServiceName,Duration:Number(item.Duration||0),Price:Number(item.Price||0),TherapistFee:calculateServiceFee(item)});selectedBed.additionalServices=additionalServiceSelection.slice();try{await hanaApi('savePosBed',{bed:serializeBed(selectedBed),event:'ADD_COURSE'});savePosState();renderAddedCourseList();hanaToast('เพิ่มคอร์สและบันทึกลงฐานข้อมูลแล้ว');}catch(e){additionalServiceSelection.pop();selectedBed.additionalServices=additionalServiceSelection.slice();hanaToast('บันทึกคอร์สไม่สำเร็จ: '+e.message);}}
+async function addCourseToBill(){
+  const id=document.getElementById('addCourseSelect')?.value;
+  if(!id)return hanaToast('กรุณาเลือกคอร์สบริการ');
+  try{
+    const result=await hanaApi('getServices');
+    serviceRecords=Array.isArray(result)?result:(result.services||result.data||[]);
+  }catch(e){return hanaToast('ตรวจสอบรายการคอร์สจากฐานข้อมูลไม่สำเร็จ: '+e.message);}
+  const item=activeServices().find(x=>String(x.ServiceID)===String(id));
+  if(!item)return hanaToast('ไม่พบคอร์สนี้หรือคอร์สถูกปิดใช้งานในฐานข้อมูล กรุณาโหลดรายการใหม่');
+  const added={ServiceID:item.ServiceID,ServiceName:item.ServiceName,Duration:Number(item.Duration||0),Price:Number(item.Price||0),TherapistFee:calculateServiceFee(item)};
+  additionalServiceSelection.push(added);selectedBed.additionalServices=additionalServiceSelection.slice();
+  try{await hanaApi('savePosBed',{bed:serializeBed(selectedBed),event:'ADD_COURSE'});savePosState();renderAddedCourseList();hanaToast('เพิ่มคอร์สและบันทึกลงฐานข้อมูลแล้ว');}
+  catch(e){additionalServiceSelection.pop();selectedBed.additionalServices=additionalServiceSelection.slice();hanaToast('บันทึกคอร์สไม่สำเร็จ: '+e.message);}
+}
 async function removeAddedCourse(index){const removed=additionalServiceSelection.splice(index,1)[0];selectedBed.additionalServices=additionalServiceSelection.slice();try{await hanaApi('savePosBed',{bed:serializeBed(selectedBed),event:'REMOVE_COURSE'});savePosState();renderAddedCourseList();}catch(e){if(removed)additionalServiceSelection.splice(index,0,removed);selectedBed.additionalServices=additionalServiceSelection.slice();hanaToast('ลบคอร์สไม่สำเร็จ: '+e.message);}}
 async function confirmExtend(){
   if(!selectedBed || !selectedExtendMinutes) return hanaToast('กรุณาเลือกเวลาที่ต้องการต่อ');
