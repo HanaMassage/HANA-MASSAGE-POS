@@ -805,6 +805,26 @@ tr:last-child td { border-bottom:0; }
 }
 @media(max-width:380px){.therapist-board{grid-template-columns:repeat(3,minmax(0,1fr));}}
 
+
+/* HANA extension and checkout dialogs */
+.extend-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.extend-option{border:1px solid #e4d7c4;background:#fbf7ef;border-radius:15px;padding:18px 8px;text-align:center;color:#66533f;cursor:pointer;min-height:116px}
+.extend-option strong{display:block;font-size:27px;color:#6f805d;font-family:'Noto Serif Thai',serif}
+.extend-option span{display:block;font-size:12px;margin-top:7px}
+.extend-option.selected{background:#e8efdf;border:2px solid #829873}
+.extend-price{font-weight:700;font-size:17px!important;color:#a17b43!important}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.payment-choice{display:flex;gap:10px;margin:12px 0}
+.payment-choice label{flex:1;border:1px solid #e4d7c4;border-radius:12px;padding:13px;text-align:center;cursor:pointer;background:#fbf8f1}
+.payment-choice input{margin-right:7px;accent-color:#748663}
+.checkout-total{background:#f4efe5;border-radius:14px;padding:16px;margin:14px 0}
+.checkout-total .grand{font-size:30px;font-weight:800;color:#718563}
+.change-display{font-size:20px;font-weight:800;color:#718563;margin-top:8px}
+.hana-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9999;background:#414936;color:#fff;padding:12px 20px;border-radius:12px;box-shadow:0 8px 30px #0002;font-size:13px;max-width:min(92vw,520px);text-align:center}
+.settings-prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.settings-prices .form-group{margin:0}
+@media(max-width:600px){.extend-board{gap:7px}.extend-option{padding:13px 4px;min-height:100px}.extend-option strong{font-size:22px}.checkout-grid,.settings-prices{grid-template-columns:1fr 1fr}}
+
 /* RESPONSIVE */
 @media(max-width:1100px) {
   .app { grid-template-columns:205px minmax(0,1fr); }
@@ -1180,6 +1200,12 @@ tr:last-child td { border-bottom:0; }
 */
 
 const HANA_POS_STORAGE_KEY = 'HANA_POS_DASHBOARD_V14';
+function hanaToast(message){
+  let el=document.getElementById('hanaToast');
+  if(!el){el=document.createElement('div');el.id='hanaToast';el.className='hana-toast';document.body.appendChild(el);}
+  el.textContent=String(message||''); el.style.display='block';
+  clearTimeout(window.__hanaToastTimer); window.__hanaToastTimer=setTimeout(()=>{el.style.display='none';},2600);
+}
 const initialBeds = [
   {id:1,name:'เตียง 01',status:'ready',service:'',therapist:'',minutes:0},
   {id:2,name:'เตียง 02',status:'ready',service:'',therapist:'',minutes:0},
@@ -1364,20 +1390,15 @@ function openBed(id) {
       <div class="summary-box">
         <div class="summary-row"><span>บริการ</span><strong>${escapeHtml(selectedBed.service || '-')}</strong></div>
         <div class="summary-row"><span>หมอนวด</span><strong>${escapeHtml(selectedBed.therapist || '-')}</strong></div>
-        <div class="summary-row"><span>เวลาให้บริการ</span><strong>${Number(selectedBed.minutes || 0)} นาที</strong></div>
+        <div class="summary-row"><span>ระยะเวลา</span><strong>${Number(selectedBed.minutes || 0)} นาที</strong></div>
+        <div class="summary-row"><span>ราคาบริการ</span><strong>${money(Number(selectedBed.servicePrice||0)+Number(selectedBed.extensionAmount||0))}</strong></div>
         <div class="summary-row"><span>ตัวจับเวลา</span><strong class="${selectedBed.endAt && Number(selectedBed.endAt) < Date.now() ? 'bed-countdown overtime' : 'bed-countdown'}">${escapeHtml(getBedTimerText(selectedBed))}</strong></div>
       </div>
-      <div class="form-group">
-        <label>ต่อเวลา</label>
-        <select id="extendSelect">
-          <option value="30">เพิ่ม 30 นาที</option><option value="60">เพิ่ม 60 นาที</option>
-          <option value="90">เพิ่ม 90 นาที</option><option value="120">เพิ่ม 120 นาที</option>
-        </select>
+      <div class="bed-popup-actions" style="grid-template-columns:1fr 1fr">
+        <button class="btn btn-primary" onclick="showExtendPanel()">ต่อเวลา</button>
+        <button class="btn btn-secondary" onclick="showCheckoutPanel()">คิดเงิน</button>
       </div>
-      <div class="modal-actions">
-        <button class="btn btn-primary" onclick="extendBed()">ต่อเวลา</button>
-        <button class="btn btn-secondary" onclick="finishBed()">เสร็จสิ้น / คิดเงิน</button>
-      </div>
+      <div id="bedSubPanel"></div>
     `;
   }
 
@@ -1397,16 +1418,16 @@ function validateBedSelection() {
   const serviceId = document.getElementById('serviceSelect')?.value || '';
   const chosenService = serviceRecords.find(x => String(x.ServiceID) === String(serviceId) && String(x.Status || 'ACTIVE').toUpperCase() === 'ACTIVE');
   const chosenTherapist = selectedTherapistData();
-  if (!chosenService) { alert('กรุณาเลือกรายการบริการจากฐานข้อมูล'); return null; }
-  if (!chosenTherapist) { alert('กรุณาเลือกหมอนวดจากกระดานรายชื่อ'); return null; }
+  if (!chosenService) { hanaToast('กรุณาเลือกรายการบริการจากฐานข้อมูล'); return null; }
+  if (!chosenTherapist) { hanaToast('กรุณาเลือกหมอนวดจากกระดานรายชื่อ'); return null; }
 
   const assigned = beds.find(b => b !== selectedBed && b.status === 'busy' && String(b.therapistId || '') === String(chosenTherapist.EmployeeID));
-  if (assigned) { alert('หมอนวดคนนี้กำลังให้บริการอยู่ที่ ' + assigned.name); return null; }
+  if (assigned) { hanaToast('หมอนวดคนนี้กำลังให้บริการอยู่ที่ ' + assigned.name); return null; }
 
   const discount = Number(document.getElementById('discountInput')?.value || 0);
   const price = Number(chosenService.Price || 0);
   if (!Number.isFinite(discount) || discount < 0 || discount > price) {
-    alert('กรุณาตรวจสอบส่วนลด ส่วนลดต้องไม่เกินราคาบริการ'); return null;
+    hanaToast('กรุณาตรวจสอบส่วนลด ส่วนลดต้องไม่เกินราคาบริการ'); return null;
   }
   return {chosenService, chosenTherapist, discount};
 }
@@ -1416,7 +1437,7 @@ async function applyBedSelection(nextStatus) {
   if (!valid) return false;
   if (!serviceFeesLoaded) {
     try { await loadServiceFees(); }
-    catch (error) { alert('โหลดค่ามือกลางไม่สำเร็จ: ' + error.message); return false; }
+    catch (error) { hanaToast('โหลดค่ามือกลางไม่สำเร็จ: ' + error.message); return false; }
   }
   const service = valid.chosenService;
   const therapist = valid.chosenTherapist;
@@ -1442,13 +1463,9 @@ async function applyBedSelection(nextStatus) {
   return true;
 }
 
-async function prepareBed() {
-  if (await applyBedSelection('clean')) alert('บันทึกข้อมูลแล้ว เตียงอยู่ในสถานะเตรียมพร้อม');
-}
+async function prepareBed() { await applyBedSelection('clean'); }
 
-async function startBedDirect() {
-  if (await applyBedSelection('busy')) alert('เริ่มนวดเรียบร้อยแล้ว');
-}
+async function startBedDirect() { await applyBedSelection('busy'); }
 
 function makeBedReady() {
   if (!selectedBed) return;
@@ -1482,69 +1499,105 @@ function cancelPreparedBed() {
   closeBedModal();
 }
 
-function extendBed() {
-  const extra = Number(document.getElementById('extendSelect').value);
-  selectedBed.minutes += extra;
-  if (selectedBed.endAt) selectedBed.endAt = Number(selectedBed.endAt) + extra * 60000;
-  savePosState();
-  renderBeds();
-  closeBedModal();
-  alert('เพิ่มเวลาเรียบร้อย');
+let selectedExtendMinutes = 0;
+let selectedPaymentMethod = 'เงินสด';
+
+function getExtensionPrices(){
+  try { return JSON.parse(localStorage.getItem('HANA_EXTENSION_PRICES') || '{"30":0,"60":0,"90":0,"120":0}'); }
+  catch(e){ return {30:0,60:0,90:0,120:0}; }
 }
-
-function finishBed() {
-  const bed = selectedBed;
-  if (!bed) return;
-
-  const amountText = prompt('กรุณากรอกยอดชำระ (บาท)', String(bed.servicePrice || 0));
-  if (amountText === null) return;
-
-  const amount = Number(amountText);
-  if (!Number.isFinite(amount) || amount < 0) {
-    alert('กรุณากรอกยอดเงินให้ถูกต้อง');
-    return;
-  }
-
-  const payment = prompt('เลือกวิธีชำระ: พิมพ์ 1 = เงินสด, 2 = โอนเงิน');
-  if (payment !== '1' && payment !== '2') {
-    alert('กรุณาเลือกวิธีชำระให้ถูกต้อง');
-    return;
-  }
-
-  const method = payment === '1' ? 'เงินสด' : 'โอนเงิน';
-
-  sales.unshift({
-    time:new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),
-    date:new Date().toISOString(),
-    service:bed.service,
-    bed:bed.name,
-    therapist:bed.therapist || '',
-    minutes:Number(bed.minutes || 0),
-    discount:Number(bed.discount || 0),
-    amount:amount,
-    fee:Number(bed.therapistFee || 0),
-    payment:method
-  });
-  sales = sales.slice(0,100);
-
-  bed.status = 'ready';
-  bed.service = '';
-  bed.serviceId = '';
-  bed.servicePrice = 0;
-  bed.therapistFee = 0;
-  bed.therapist = '';
-  bed.therapistId = '';
-  bed.discount = 0;
-  bed.minutes = 0;
-  bed.startAt = 0;
-  bed.endAt = 0;
-
-  savePosState();
-  renderBeds();
-  renderSales();
-  closeBedModal();
-  alert('บันทึกรายการขายเรียบร้อยแล้ว');
+function showExtendPanel(){
+  const panel=document.getElementById('bedSubPanel'); if(!panel || !selectedBed) return;
+  const prices=getExtensionPrices(); selectedExtendMinutes=0;
+  panel.innerHTML=`<section class="bed-popup-panel" style="margin-top:16px">
+    <h3 class="bed-popup-panel-title">เลือกเวลาที่ต้องการต่อ</h3>
+    <div class="extend-board">${[30,60,90,120].map(m=>`<button type="button" class="extend-option" data-min="${m}" onclick="selectExtension(${m},this)"><strong>${m}</strong><span>นาที</span><span class="extend-price">${Number(prices[m]||0)>0?money(prices[m]):'ยังไม่ตั้งราคา'}</span></button>`).join('')}</div>
+    <div class="bed-popup-actions" style="grid-template-columns:1fr 1fr"><button class="btn btn-secondary" onclick="showPage('settings',document.querySelector('.nav-item[onclick*=\"settings\"]'));closeBedModal()">ตั้งค่าราคา</button><button class="btn btn-primary" onclick="confirmExtend()">ยืนยันต่อเวลา</button></div>
+    <button class="btn btn-secondary" style="width:100%;margin-top:8px" onclick="showPage('services',document.querySelector('.nav-item[onclick*=\"services\"]'));closeBedModal()">＋ เพิ่มคอร์สบริการ</button>
+  </section>`;
 }
+function selectExtension(minutes,button){
+  selectedExtendMinutes=minutes;
+  document.querySelectorAll('.extend-option').forEach(x=>x.classList.remove('selected'));
+  button.classList.add('selected');
+}
+function confirmExtend(){
+  if(!selectedBed || !selectedExtendMinutes) return hanaToast('กรุณาเลือกเวลาที่ต้องการต่อ');
+  const prices=getExtensionPrices(); const price=Number(prices[selectedExtendMinutes]||0);
+  if(price<=0) return hanaToast('กรุณาตั้งราคาต่อเวลาในเมนูตั้งค่าระบบก่อน');
+  selectedBed.minutes=Number(selectedBed.minutes||0)+selectedExtendMinutes;
+  selectedBed.extensionAmount=Number(selectedBed.extensionAmount||0)+price;
+  if(selectedBed.endAt) selectedBed.endAt=Number(selectedBed.endAt)+selectedExtendMinutes*60000;
+  savePosState(); renderBeds(); openBed(selectedBed.id);
+}
+function showCheckoutPanel(){
+  const panel=document.getElementById('bedSubPanel'); if(!panel || !selectedBed) return;
+  const gross=Number(selectedBed.servicePrice||0)+Number(selectedBed.extensionAmount||0);
+  panel.innerHTML=`<section class="bed-popup-panel" style="margin-top:16px">
+    <h3 class="bed-popup-panel-title">คิดเงิน / รับชำระ</h3>
+    <div class="checkout-grid">
+      <div class="form-group"><label>ราคาบริการและต่อเวลา</label><input value="${gross}" readonly></div>
+      <div class="form-group"><label>ส่วนลด (บาท)</label><input id="checkoutDiscount" type="number" min="0" step="1" value="${Number(selectedBed.discount||0)}" oninput="updateCheckoutTotal()"></div>
+    </div>
+    <div class="checkout-total"><div>ยอดสุทธิ</div><div class="grand" id="checkoutGrandTotal">${money(Math.max(0,gross-Number(selectedBed.discount||0)))}</div></div>
+    <div class="payment-choice">
+      <label><input type="radio" name="checkoutPayment" value="เงินสด" checked onchange="setCheckoutPayment(this.value)"> เงินสด</label>
+      <label><input type="radio" name="checkoutPayment" value="โอนเงิน" onchange="setCheckoutPayment(this.value)"> เงินโอน</label>
+    </div>
+    <div class="form-group" id="cashReceivedGroup"><label>รับเงินมา (บาท)</label><input id="cashReceived" type="number" min="0" step="1" placeholder="ใส่จำนวนเงินที่ลูกค้าจ่าย" oninput="updateCheckoutChange()"></div>
+    <div class="change-display" id="checkoutChange">เงินทอน: ฿ 0</div>
+    <div class="bed-popup-actions" style="grid-template-columns:1fr 1fr"><button class="btn btn-secondary" onclick="openBed(${selectedBed.id})">ย้อนกลับ</button><button class="btn btn-primary" onclick="completeCheckout()">ยืนยันคิดเงิน</button></div>
+    <div class="section-sub" style="margin-top:9px">กรณีเงินสดพอดี กดปุ่ม Spacebar เพื่อยืนยันคิดเงินได้</div>
+  </section>`;
+  selectedPaymentMethod='เงินสด'; updateCheckoutTotal();
+  setTimeout(()=>document.getElementById('cashReceived')?.focus(),50);
+}
+function setCheckoutPayment(method){
+  selectedPaymentMethod=method;
+  const group=document.getElementById('cashReceivedGroup');
+  const change=document.getElementById('checkoutChange');
+  if(group) group.style.display=method==='เงินสด'?'block':'none';
+  if(change) change.style.display=method==='เงินสด'?'block':'none';
+  if(method==='โอนเงิน') document.getElementById('cashReceived')?.removeAttribute('required');
+}
+function getCheckoutTotal(){
+  const gross=Number(selectedBed?.servicePrice||0)+Number(selectedBed?.extensionAmount||0);
+  const discount=Number(document.getElementById('checkoutDiscount')?.value||0);
+  return Math.max(0,gross-Math.max(0,discount));
+}
+function updateCheckoutTotal(){
+  const discount=Number(document.getElementById('checkoutDiscount')?.value||0);
+  const gross=Number(selectedBed?.servicePrice||0)+Number(selectedBed?.extensionAmount||0);
+  if(discount>gross){document.getElementById('checkoutDiscount').value=gross;}
+  const total=getCheckoutTotal(); const el=document.getElementById('checkoutGrandTotal');
+  if(el) el.textContent=money(total); updateCheckoutChange();
+}
+function updateCheckoutChange(){
+  const el=document.getElementById('checkoutChange'); if(!el) return;
+  const total=getCheckoutTotal(); const received=Number(document.getElementById('cashReceived')?.value||0);
+  el.textContent='เงินทอน: '+money(Math.max(0,received-total));
+}
+function completeCheckout(){
+  const bed=selectedBed; if(!bed) return;
+  const total=getCheckoutTotal(); const received=selectedPaymentMethod==='เงินสด'?Number(document.getElementById('cashReceived')?.value||0):total;
+  if(selectedPaymentMethod==='เงินสด' && received<total) return hanaToast('จำนวนเงินที่รับมายังไม่ครบ');
+  const discount=Number(document.getElementById('checkoutDiscount')?.value||0);
+  sales.unshift({time:new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),date:new Date().toISOString(),service:bed.service,bed:bed.name,therapist:bed.therapist||'',minutes:Number(bed.minutes||0),discount:discount,amount:total,fee:Number(bed.therapistFee||0),payment:selectedPaymentMethod,received:received,change:Math.max(0,received-total)});
+  sales=sales.slice(0,100);
+  bed.status='ready'; bed.service=''; bed.serviceId=''; bed.servicePrice=0; bed.extensionAmount=0; bed.therapistFee=0; bed.therapist=''; bed.therapistId=''; bed.discount=0; bed.minutes=0; bed.startAt=0; bed.endAt=0;
+  savePosState(); renderBeds(); renderSales(); closeBedModal(); hanaToast('คิดเงินเรียบร้อย เตียงกลับเป็นสถานะว่างแล้ว');
+}
+function finishBed(){ showCheckoutPanel(); }
+function handleCheckoutSpacebar(event){
+  if(event.code!=='Space' || event.repeat) return;
+  const modal=document.getElementById('bedModal');
+  if(!modal?.classList.contains('show') || !document.getElementById('checkoutDiscount')) return;
+  if(selectedPaymentMethod==='เงินสด'){
+    const received=Number(document.getElementById('cashReceived')?.value||0);
+    if(received===getCheckoutTotal()){event.preventDefault();completeCheckout();}
+  }
+}
+document.addEventListener('keydown',handleCheckoutSpacebar);
 
 function renderSales() {
   const tbody = document.getElementById('salesTable');
@@ -1596,8 +1649,20 @@ function showPage(page, button) {
     'การจัดการเตียงนวดจะพัฒนาต่อจากหน้าหลัก โดยใช้ข้อมูลเตียงชุดเดียวกัน';
   if (isServices) loadServices();
   if (isEmployees) { loadServices(); loadEmployees(); loadServiceFees(); }
+  if (page === 'settings') renderExtensionPriceSettings();
 }
 
+
+function renderExtensionPriceSettings(){
+  const prices=getExtensionPrices();
+  document.getElementById('otherDescription').textContent='ตั้งค่าราคาการต่อเวลาแต่ละช่วง เพื่อใช้ในหน้าคิดเงิน';
+  document.getElementById('otherPage').innerHTML=`<div class="section-title" id="otherTitle">ตั้งค่าระบบ</div><p class="section-sub">กำหนดราคาต่อเวลา 30, 60, 90 และ 120 นาที</p><section class="section"><div class="settings-prices">${[30,60,90,120].map(m=>`<div class="form-group"><label>${m} นาที (บาท)</label><input type="number" min="0" step="1" id="extensionPrice${m}" value="${Number(prices[m]||0)}" placeholder="กรอกราคา"></div>`).join('')}</div><button class="btn btn-primary" onclick="saveExtensionPriceSettings()">บันทึกราคาต่อเวลา</button><div id="extensionPriceMessage" class="service-message" role="status"></div></section><section class="section"><div class="section-title">เพิ่มคอร์สบริการ</div><p class="section-sub">เพิ่มหรือแก้ไขคอร์สบริการผ่านหน้ารายการบริการ โดยข้อมูลจะใช้ร่วมกับระบบบริการ</p><button class="btn btn-secondary" onclick="showPage('services',document.querySelector('.nav-item[onclick*=\"services\"]'))">＋ ไปที่รายการบริการ</button></section>`;
+}
+function saveExtensionPriceSettings(){
+  const prices={}; [30,60,90,120].forEach(m=>prices[m]=Math.max(0,Number(document.getElementById('extensionPrice'+m)?.value||0)));
+  localStorage.setItem('HANA_EXTENSION_PRICES',JSON.stringify(prices));
+  const msg=document.getElementById('extensionPriceMessage'); if(msg) msg.textContent='บันทึกราคาต่อเวลาเรียบร้อยแล้ว';
+}
 
 // เรียก Apps Script ผ่าน JSONP เพื่อให้ GitHub Pages อ่านข้อมูลข้ามโดเมนได้
 function hanaApi(action, data = {}) {
@@ -1693,7 +1758,7 @@ function resetServiceForm() {
 }
 function editService(serviceId) {
   const item = serviceRecords.find(x => String(x.ServiceID) === String(serviceId));
-  if (!item) return alert('ไม่พบรายการบริการนี้');
+  if (!item) return hanaToast('ไม่พบรายการบริการนี้');
   editingServiceId = item.ServiceID;
   document.getElementById('serviceNameInput').value = item.ServiceName || '';
   document.getElementById('serviceDurationInput').value = item.Duration || '';
@@ -1741,10 +1806,12 @@ async function saveService() {
     button.disabled = false; button.textContent = editingServiceId ? 'บันทึกการแก้ไข' : 'บันทึกรายการ';
   }
 }
+let pendingDeleteServiceId = '';
 async function deleteService(serviceId) {
   const item = serviceRecords.find(x => String(x.ServiceID) === String(serviceId));
   if (!item) return;
-  if (!confirm('ต้องการปิดใช้งานบริการ “' + item.ServiceName + '” ใช่หรือไม่? ข้อมูลเดิมจะยังอยู่เพื่อเก็บประวัติ')) return;
+  if (String(pendingDeleteServiceId) !== String(serviceId)) { pendingDeleteServiceId = serviceId; hanaToast('หากต้องการปิดใช้งาน “' + item.ServiceName + '” ให้กดปุ่มปิดใช้งานซ้ำอีกครั้ง'); return; }
+  pendingDeleteServiceId = '';
   try {
     await hanaApi('deleteService', {ServiceID:serviceId, serviceId:serviceId});
     await loadServices();
@@ -1875,7 +1942,7 @@ function renderTherapistBoard(){
 function selectTherapist(employeeId){
   const person=activeEmployees().find(x=>String(x.EmployeeID)===String(employeeId));if(!person)return;
   const busyBed=beds.find(b=>b!==selectedBed&&b.status==='busy'&&String(b.therapistId||'')===String(employeeId));
-  if(busyBed){alert('หมอนวดคนนี้กำลังให้บริการอยู่ที่ '+busyBed.name);return;}
+  if(busyBed){hanaToast('หมอนวดคนนี้กำลังให้บริการอยู่ที่ '+busyBed.name);return;}
   const input=document.getElementById('therapistInput');if(input)input.value=employeeId;
   renderTherapistBoard();
 }
@@ -1974,7 +2041,7 @@ function onBedServiceChange() {
 }
 
 function showNotice() {
-  alert('ยังไม่มีการแจ้งเตือนใหม่');
+  hanaToast('ยังไม่มีการแจ้งเตือนใหม่');
 }
 
 function initDate() {
