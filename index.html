@@ -1639,15 +1639,29 @@ function editEmployee(id){
 }
 async function saveEmployee(){
   const name=document.getElementById('employeeNameInput').value.trim();
-  const data={EmployeeName:name,Phone:document.getElementById('employeePhoneInput').value.trim(),EmploymentType:document.getElementById('employeeTypeInput').value,RegistrationNumber:document.getElementById('employeeRegInput').value.trim()};
+  // ส่งชื่อหลายรูปแบบเพื่อรองรับ Code.gs ทั้งรุ่นเดิมและรุ่นใหม่
+  const data={
+    EmployeeName:name,
+    employeeName:name,
+    FullName:name,
+    name:name,
+    StaffName:name,
+    Phone:document.getElementById('employeePhoneInput').value.trim(),
+    phone:document.getElementById('employeePhoneInput').value.trim(),
+    EmploymentType:document.getElementById('employeeTypeInput').value,
+    employmentType:document.getElementById('employeeTypeInput').value,
+    RegistrationNumber:document.getElementById('employeeRegInput').value.trim(),
+    registrationNumber:document.getElementById('employeeRegInput').value.trim()
+  };
   if(!name)return employeeMessage('กรุณากรอกชื่อพนักงาน / หมอนวด',true);
   const button=document.getElementById('employeeSaveButton');button.disabled=true;button.textContent='กำลังบันทึก...';
+  const isEditing=!!editingEmployeeId;
   try{
-    if(editingEmployeeId){data.EmployeeID=editingEmployeeId;await hanaApi('updateEmployee',data);}
+    if(isEditing){data.EmployeeID=editingEmployeeId;data.employeeId=editingEmployeeId;await hanaApi('updateEmployee',data);}
     else await hanaApi('addEmployee',data);
     resetEmployeeForm();await loadEmployees();employeeMessage('บันทึกข้อมูลพนักงานเรียบร้อยแล้ว');
   }catch(error){employeeMessage(error.message,true);}
-  finally{button.disabled=false;button.textContent=editingEmployeeId?'บันทึกการแก้ไข':'บันทึกพนักงาน';}
+  finally{button.disabled=false;button.textContent=isEditing?'บันทึกการแก้ไข':'บันทึกพนักงาน';}
 }
 async function disableEmployee(id){
   const item=employeeRecords.find(x=>String(x.EmployeeID)===String(id));if(!item)return;
