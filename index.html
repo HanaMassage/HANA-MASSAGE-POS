@@ -707,7 +707,7 @@ tr:last-child td { border-bottom:0; }
 @media(max-width:420px){.service-form-grid{grid-template-columns:1fr}.service-form-grid .form-group:first-child{grid-column:auto}}
 
 
-/* EMPLOYEE & INDIVIDUAL SERVICE FEE MANAGEMENT */
+/* EMPLOYEE STATUS & GLOBAL SERVICE FEE MANAGEMENT */
 .employee-form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:12px}
 .employee-form-grid .form-group{margin:0}
 .employee-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
@@ -716,11 +716,21 @@ tr:last-child td { border-bottom:0; }
 .employee-status{display:inline-block;padding:4px 9px;border-radius:20px;background:#edf1e7;color:#718263;font-size:10px}
 .employee-status.inactive{background:#f7e9e5;color:#a36f61}
 .fee-panel{margin-top:18px;border-top:1px solid var(--border);padding-top:18px}
-.fee-select-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:12px 0 16px}
-.fee-select-row .form-group{margin:0;min-width:220px;flex:1}
-.fee-table{min-width:650px}
+.fee-table{min-width:720px}
 .fee-table input,.fee-table select{width:100%;min-width:90px;padding:8px;border:1px solid var(--border);border-radius:9px;background:#fffdf8;color:var(--text)}
 .fee-help{font-size:11px;color:var(--muted);line-height:1.7;margin:6px 0 12px}
+.switch-control{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.switch-control input{position:absolute;opacity:0;width:1px;height:1px}
+.switch-track{width:42px;height:24px;border-radius:20px;background:#d8cfc2;display:inline-block;position:relative;transition:.2s;vertical-align:middle}
+.switch-track:after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0002;transition:.2s}
+.switch-control input:checked + .switch-track{background:#849174}
+.switch-control input:checked + .switch-track:after{transform:translateX(18px)}
+.switch-control input:focus-visible + .switch-track{outline:2px solid #bd9b68;outline-offset:2px}
+.switch-label{font-size:11px;color:#82745f}
+.fee-toggle-cell{min-width:112px}
+.fee-row-disabled{opacity:.55}
+.fee-row-disabled input,.fee-row-disabled select{background:#f2eee7}
+
 @media(max-width:760px){.employee-form-grid{grid-template-columns:1fr 1fr}.employee-form-grid .form-group:first-child{grid-column:1/-1}}
 @media(max-width:420px){.employee-form-grid{grid-template-columns:1fr}.employee-form-grid .form-group:first-child{grid-column:auto}}
 
@@ -1053,11 +1063,10 @@ tr:last-child td { border-bottom:0; }
       </section>
       <section class="section">
         <div class="section-title">กำหนดค่ามือหมอรายบริการ</div>
-        <div class="section-sub">ตั้งค่าค่ามือแยกตามพนักงานและรายการบริการ ไม่กระทบค่ามือมาตรฐานในหน้ารายการบริการ</div>
-        <div class="fee-select-row"><div class="form-group"><label for="feeEmployeeSelect">เลือกพนักงาน</label><select id="feeEmployeeSelect" onchange="loadEmployeeServiceFees(this.value)"><option value="">เลือกพนักงานก่อน</option></select></div><button class="btn btn-secondary" onclick="refreshFeeSettings()">↻ โหลดค่ามือใหม่</button></div>
-        <p class="fee-help">เลือกประเภทค่ามือเป็น “บาท” เพื่อกำหนดจำนวนเงินคงที่ หรือ “เปอร์เซ็นต์” เพื่อคำนวณจากราคาบริการ ระบบจะใช้ค่ามือของพนักงานคนนี้เมื่อเลือกหมอนวดในหน้าจัดการเตียง</p>
-        <div class="table-wrap"><table class="service-table fee-table"><thead><tr><th>รายการบริการ</th><th>ราคาบริการ</th><th>รูปแบบค่ามือ</th><th>ค่ามือ</th><th>ตัวอย่างค่ามือ</th></tr></thead><tbody id="employeeFeesTableBody"><tr><td colspan="5" class="empty-note">เลือกพนักงานเพื่อกำหนดค่ามือ</td></tr></tbody></table></div>
-        <div class="modal-actions"><button class="btn btn-primary" id="feeSaveButton" onclick="saveEmployeeServiceFees()" disabled>บันทึกค่ามือพนักงาน</button></div>
+        <div class="section-sub">กำหนดค่ามือกลางของแต่ละบริการ ใช้จำนวนเดียวกันกับหมอนวดทุกคน</div>
+        <div class="service-toolbar" style="margin:12px 0 8px"><p class="fee-help" style="margin:0">เปิดสวิตช์เพื่อใช้ค่ามือที่กำหนด ปิดสวิตช์เพื่อกลับไปใช้ค่ามือมาตรฐานจากหน้ารายการบริการ</p><button class="btn btn-secondary" onclick="loadServiceFees(true)">↻ โหลดค่ามือใหม่</button></div>
+        <div class="table-wrap"><table class="service-table fee-table"><thead><tr><th>รายการบริการ</th><th>ราคาบริการ</th><th>สถานะค่ามือ</th><th>รูปแบบค่ามือ</th><th>ค่ามือ</th><th>ตัวอย่างค่ามือ</th></tr></thead><tbody id="employeeFeesTableBody"><tr><td colspan="6" class="empty-note">กำลังโหลดค่ามือกลาง...</td></tr></tbody></table></div>
+        <div class="modal-actions"><button class="btn btn-primary" id="feeSaveButton" onclick="saveServiceFees()" disabled>บันทึกค่ามือทั้งหมด</button></div>
         <div id="feeMessage" class="fee-message" role="status"></div>
       </section>
     </div>
@@ -1090,7 +1099,7 @@ tr:last-child td { border-bottom:0; }
 <script>
 /*
   HANA MASSAGE POS
-  Frontend version 1.1
+  Frontend version 1.2
 
   ข้อมูลบริการเชื่อมต่อ Google Sheets ผ่าน Apps Script JSONP
   ส่วนเตียงและยอดขายบางส่วนยังเป็นโหมดตัวอย่าง
@@ -1114,8 +1123,8 @@ let editingServiceId = null;
 let selectedServiceRecord = null;
 let employeeRecords = [];
 let editingEmployeeId = null;
-let currentFeeEmployeeId = '';
-let employeeFeeRecords = [];
+let serviceFeeRecords = [];
+let serviceFeesLoaded = false;
 
 let sales = [];
 let selectedBed = null;
@@ -1287,20 +1296,11 @@ async function prepareBed() {
     return alert('หมอนวดคนนี้กำลังให้บริการอยู่ที่ '+assigned.name);
   }
 
-  let therapistFee = Number(chosenService.TherapistFee || 0);
-  try {
-    const feeResult = await hanaApi('getEmployeeServiceFees', {employeeId: therapistId, EmployeeID: therapistId});
-    const configs = normalizeRows(feeResult, ['fees','employeeServiceFees','settings','records']);
-    const config = configs.find(x => String(x.ServiceID) === String(chosenService.ServiceID));
-    if (config) {
-      const feeValue = Number(config.FeeValue || 0);
-      therapistFee = String(config.FeeType || 'AMOUNT').toUpperCase() === 'PERCENT'
-        ? Number(chosenService.Price || 0) * feeValue / 100
-        : feeValue;
-    }
-  } catch (error) {
-    return alert('โหลดค่ามือของหมอนวดไม่สำเร็จ: ' + error.message + '\nกรุณาตรวจสอบการเชื่อมต่อก่อนบันทึก');
+  if (!serviceFeesLoaded) {
+    try { await loadServiceFees(); }
+    catch (error) { return alert('โหลดค่ามือกลางไม่สำเร็จ: ' + error.message); }
   }
+  const therapistFee = calculateServiceFee(chosenService);
 
   selectedBed.service = service;
   selectedBed.serviceId = chosenService.ServiceID;
@@ -1423,7 +1423,7 @@ function showPage(page, button) {
   if (page === 'beds') document.getElementById('otherDescription').textContent =
     'การจัดการเตียงนวดจะพัฒนาต่อจากหน้าหลัก โดยใช้ข้อมูลเตียงชุดเดียวกัน';
   if (isServices) loadServices();
-  if (isEmployees) { loadServices(); loadEmployees(); }
+  if (isEmployees) { loadServices(); loadEmployees(); loadServiceFees(); }
 }
 
 
@@ -1483,6 +1483,7 @@ async function loadServices(showMessage = false) {
     serviceRecords = Array.isArray(result) ? result : (result.services || result.data || []);
     renderServices();
     populateBedServiceOptions();
+    if (serviceFeesLoaded) renderEmployeeServiceFees();
     if (showMessage) setServiceMessage('โหลดรายการบริการจาก Google Sheets แล้ว');
   } catch (error) {
     if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="empty-note">โหลดข้อมูลไม่สำเร็จ: '+escapeHtml(error.message)+'</td></tr>';
@@ -1603,7 +1604,7 @@ async function loadEmployees(showMessage=false) {
   try {
     const result=await hanaApi('getEmployees');
     employeeRecords=normalizeRows(result,['employees','Employees','staff']);
-    renderEmployees(); populateFeeEmployeeOptions(); populateTherapistOptions();
+    renderEmployees(); populateTherapistOptions();
     if(showMessage) employeeMessage('โหลดข้อมูลพนักงานจาก Google Sheets แล้ว');
   } catch(error) {
     if(tbody) tbody.innerHTML='<tr><td colspan="6" class="empty-note">โหลดข้อมูลไม่สำเร็จ: '+escapeHtml(error.message)+'</td></tr>';
@@ -1616,7 +1617,7 @@ function renderEmployees() {
   tbody.innerHTML=employeeRecords.map(item=>{
     const active=!['INACTIVE','DISABLED','ลาออก','ปิดใช้งาน','ไม่ใช้งาน'].includes(String(item.Status||'ACTIVE').toUpperCase());
     const id=escapeHtml(item.EmployeeID||'');
-    return `<tr><td>${escapeHtml(employeeName(item))}</td><td>${escapeHtml(item.Phone||'-')}</td><td>${escapeHtml(item.EmploymentType||'-')}</td><td>${escapeHtml(item.RegistrationNumber||'-')}</td><td><span class="employee-status ${active?'':'inactive'}">${active?'ใช้งาน':'ปิดใช้งาน'}</span></td><td><div class="service-action"><button class="btn btn-secondary" ${active?'':'disabled'} onclick="editEmployee('${id}')">แก้ไข</button><button class="btn btn-danger" ${active?'':'disabled'} onclick="disableEmployee('${id}')">ปิดใช้งาน</button></div></td></tr>`;
+    return `<tr><td>${escapeHtml(employeeName(item))}</td><td>${escapeHtml(item.Phone||'-')}</td><td>${escapeHtml(item.EmploymentType||'-')}</td><td>${escapeHtml(item.RegistrationNumber||'-')}</td><td><span class="employee-status ${active?'':'inactive'}">${active?'ใช้งาน':'ปิดใช้งาน'}</span></td><td><div class="service-action"><button class="btn btn-secondary" onclick="editEmployee('${id}')">แก้ไข</button><label class="switch-control" title="${active?'ปิด':'เปิด'}ใช้งานพนักงาน"><input type="checkbox" ${active?'checked':''} onchange="toggleEmployeeStatus('${id}',this.checked)"><span class="switch-track"></span><span class="switch-label">${active?'เปิด':'ปิด'}</span></label></div></td></tr>`;
   }).join('');
 }
 function resetEmployeeForm(){
@@ -1663,17 +1664,19 @@ async function saveEmployee(){
   }catch(error){employeeMessage(error.message,true);}
   finally{button.disabled=false;button.textContent=isEditing?'บันทึกการแก้ไข':'บันทึกพนักงาน';}
 }
-async function disableEmployee(id){
+async function toggleEmployeeStatus(id, enabled){
   const item=employeeRecords.find(x=>String(x.EmployeeID)===String(id));if(!item)return;
-  if(!confirm('ต้องการปิดใช้งานพนักงาน “'+employeeName(item)+'” ใช่หรือไม่? ข้อมูลเดิมและประวัติจะยังคงอยู่'))return;
-  try{await hanaApi('deleteEmployee',{EmployeeID:id,employeeId:id});await loadEmployees();employeeMessage('ปิดใช้งานพนักงานแล้ว');}
-  catch(error){employeeMessage(error.message,true);}
-}
-function populateFeeEmployeeOptions(){
-  const select=document.getElementById('feeEmployeeSelect');if(!select)return;
-  const current=select.value||currentFeeEmployeeId;
-  select.innerHTML='<option value="">เลือกพนักงานก่อน</option>'+activeEmployees().map(x=>`<option value="${escapeHtml(x.EmployeeID)}">${escapeHtml(employeeName(x))}</option>`).join('');
-  if(activeEmployees().some(x=>String(x.EmployeeID)===String(current)))select.value=current;
+  const nextStatus=enabled?'ACTIVE':'INACTIVE';
+  try{
+    await hanaApi('setEmployeeStatus',{EmployeeID:id,Status:nextStatus});
+    item.Status=nextStatus;
+    renderEmployees();
+    populateTherapistOptions();
+    employeeMessage(enabled?'เปิดใช้งานพนักงานแล้ว':'ปิดใช้งานพนักงานแล้ว');
+  }catch(error){
+    renderEmployees();
+    employeeMessage(error.message,true);
+  }
 }
 function populateTherapistOptions(){
   const select=document.getElementById('therapistInput');if(!select)return;
@@ -1681,46 +1684,73 @@ function populateTherapistOptions(){
   select.innerHTML='<option value="">เลือกหมอนวด</option>'+activeEmployees().map(x=>`<option value="${escapeHtml(x.EmployeeID)}">${escapeHtml(employeeName(x))}</option>`).join('');
   if(activeEmployees().some(x=>String(x.EmployeeID)===String(current)))select.value=current;
 }
-async function loadEmployeeServiceFees(employeeId){
-  currentFeeEmployeeId=employeeId||'';
-  const tbody=document.getElementById('employeeFeesTableBody');const save=document.getElementById('feeSaveButton');
-  if(!employeeId){tbody.innerHTML='<tr><td colspan="5" class="empty-note">เลือกพนักงานเพื่อกำหนดค่ามือ</td></tr>';save.disabled=true;employeeFeeRecords=[];return;}
-  tbody.innerHTML='<tr><td colspan="5" class="empty-note">กำลังโหลดค่ามือ...</td></tr>';save.disabled=true;
+async function loadServiceFees(showMessage=false){
+  const tbody=document.getElementById('employeeFeesTableBody');
+  const save=document.getElementById('feeSaveButton');
+  if(tbody)tbody.innerHTML='<tr><td colspan="6" class="empty-note">กำลังโหลดค่ามือกลาง...</td></tr>';
+  if(save)save.disabled=true;
   try{
-    const result=await hanaApi('getEmployeeServiceFees',{employeeId:employeeId,EmployeeID:employeeId});
-    employeeFeeRecords=normalizeRows(result,['fees','employeeServiceFees','settings','records']);
-    renderEmployeeServiceFees();save.disabled=false;feeMessage('โหลดค่ามือของพนักงานแล้ว');
-  }catch(error){tbody.innerHTML='<tr><td colspan="5" class="empty-note">โหลดค่ามือไม่สำเร็จ: '+escapeHtml(error.message)+'</td></tr>';feeMessage(error.message,true);}
+    const result=await hanaApi('getServiceFees');
+    serviceFeeRecords=normalizeRows(result,['fees','serviceFees','records']);
+    serviceFeesLoaded=true;
+    renderEmployeeServiceFees();
+    if(save)save.disabled=false;
+    if(showMessage)feeMessage('โหลดค่ามือกลางจาก Google Sheets แล้ว');
+    return serviceFeeRecords;
+  }catch(error){
+    serviceFeesLoaded=false;
+    if(tbody)tbody.innerHTML='<tr><td colspan="6" class="empty-note">โหลดค่ามือกลางไม่สำเร็จ: '+escapeHtml(error.message)+'</td></tr>';
+    feeMessage(error.message,true);
+    throw error;
+  }
+}
+function getServiceFeeConfig(serviceId){
+  return serviceFeeRecords.find(x=>String(x.ServiceID)===String(serviceId));
+}
+function calculateServiceFee(service){
+  const config=getServiceFeeConfig(service.ServiceID);
+  if(!config||String(config.Status||'ACTIVE').toUpperCase()!=='ACTIVE')return Number(service.TherapistFee||0);
+  const value=Number(config.FeeValue||0);
+  const amount=String(config.FeeType||'AMOUNT').toUpperCase()==='PERCENT'?Number(service.Price||0)*value/100:value;
+  return Math.round(amount*100)/100;
 }
 function renderEmployeeServiceFees(){
   const tbody=document.getElementById('employeeFeesTableBody');if(!tbody)return;
   const services=activeServices();
-  if(!services.length){tbody.innerHTML='<tr><td colspan="5" class="empty-note">ยังไม่มีรายการบริการที่เปิดใช้งาน กรุณาเพิ่มบริการก่อน</td></tr>';return;}
+  if(!services.length){tbody.innerHTML='<tr><td colspan="6" class="empty-note">ยังไม่มีรายการบริการที่เปิดใช้งาน กรุณาเพิ่มบริการก่อน</td></tr>';return;}
   tbody.innerHTML=services.map(service=>{
-    const config=employeeFeeRecords.find(x=>String(x.ServiceID)===String(service.ServiceID));
+    const config=getServiceFeeConfig(service.ServiceID);
+    const enabled=!config||String(config.Status||'ACTIVE').toUpperCase()==='ACTIVE';
     const type=String(config?.FeeType||'AMOUNT').toUpperCase()==='PERCENT'?'PERCENT':'AMOUNT';
-    const value=config?Number(config.FeeValue||0):0;
+    const value=config?Number(config.FeeValue||0):Number(service.TherapistFee||0);
     const example=type==='PERCENT'?Number(service.Price||0)*value/100:value;
-    return `<tr data-service-id="${escapeHtml(service.ServiceID)}"><td>${escapeHtml(service.ServiceName||'')}</td><td>${money(service.Price)}</td><td><select class="fee-type"><option value="AMOUNT" ${type==='AMOUNT'?'selected':''}>บาท</option><option value="PERCENT" ${type==='PERCENT'?'selected':''}>เปอร์เซ็นต์ (%)</option></select></td><td><input class="fee-value" type="number" min="0" step="0.01" value="${value}" oninput="updateFeeExample(this)"></td><td class="fee-example">${money(example)}</td></tr>`;
+    return `<tr data-service-id="${escapeHtml(service.ServiceID)}" class="${enabled?'':'fee-row-disabled'}"><td>${escapeHtml(service.ServiceName||'')}</td><td>${money(service.Price)}</td><td class="fee-toggle-cell"><label class="switch-control"><input class="fee-enabled" type="checkbox" ${enabled?'checked':''} onchange="toggleFeeRow(this)"><span class="switch-track"></span><span class="switch-label">${enabled?'เปิด':'ปิด'}</span></label></td><td><select class="fee-type"><option value="AMOUNT" ${type==='AMOUNT'?'selected':''}>บาท</option><option value="PERCENT" ${type==='PERCENT'?'selected':''}>เปอร์เซ็นต์ (%)</option></select></td><td><input class="fee-value" type="number" min="0" step="0.01" value="${value}" oninput="updateFeeExample(this)"></td><td class="fee-example">${money(example)}</td></tr>`;
   }).join('');
   tbody.querySelectorAll('tr').forEach(row=>row.querySelector('.fee-type').addEventListener('change',()=>updateFeeExample(row.querySelector('.fee-value'))));
+}
+function toggleFeeRow(input){
+  const row=input.closest('tr');
+  row.classList.toggle('fee-row-disabled',!input.checked);
+  row.querySelector('.switch-label').textContent=input.checked?'เปิด':'ปิด';
 }
 function updateFeeExample(input){
   const row=input.closest('tr');const service=serviceRecords.find(x=>String(x.ServiceID)===String(row.dataset.serviceId));
   const type=row.querySelector('.fee-type').value;const value=Number(input.value||0);
   row.querySelector('.fee-example').textContent=money(type==='PERCENT'?Number(service?.Price||0)*value/100:value);
 }
-async function saveEmployeeServiceFees(){
-  const employeeId=currentFeeEmployeeId;if(!employeeId)return feeMessage('กรุณาเลือกพนักงานก่อน',true);
+async function saveServiceFees(){
   const rows=[...document.querySelectorAll('#employeeFeesTableBody tr[data-service-id]')];
-  const fees=rows.map(row=>({ServiceID:row.dataset.serviceId,FeeType:row.querySelector('.fee-type').value,FeeValue:Number(row.querySelector('.fee-value').value||0)}));
+  const fees=rows.map(row=>({ServiceID:row.dataset.serviceId,Enabled:row.querySelector('.fee-enabled').checked,FeeType:row.querySelector('.fee-type').value,FeeValue:Number(row.querySelector('.fee-value').value||0)}));
   if(fees.some(x=>!Number.isFinite(x.FeeValue)||x.FeeValue<0||(x.FeeType==='PERCENT'&&x.FeeValue>100)))return feeMessage('กรุณาตรวจสอบค่ามือให้ถูกต้อง (เปอร์เซ็นต์ต้องไม่เกิน 100)',true);
   const button=document.getElementById('feeSaveButton');button.disabled=true;button.textContent='กำลังบันทึก...';
-  try{await hanaApi('saveEmployeeServiceFees',{EmployeeID:employeeId,employeeId:employeeId,fees:fees});await loadEmployeeServiceFees(employeeId);feeMessage('บันทึกค่ามือรายบริการเรียบร้อยแล้ว');}
-  catch(error){feeMessage(error.message,true);}
-  finally{button.disabled=false;button.textContent='บันทึกค่ามือพนักงาน';}
+  try{
+    await hanaApi('saveServiceFees',{fees:fees});
+    await loadServiceFees();
+    feeMessage('บันทึกค่ามือกลางรายบริการเรียบร้อยแล้ว ทุกหมอนวดใช้ค่าเดียวกัน');
+  }catch(error){feeMessage(error.message,true);}
+  finally{button.disabled=false;button.textContent='บันทึกค่ามือทั้งหมด';}
 }
-function refreshFeeSettings(){if(currentFeeEmployeeId)loadEmployeeServiceFees(currentFeeEmployeeId);else feeMessage('กรุณาเลือกพนักงานก่อน',true);}
+function refreshFeeSettings(){loadServiceFees(true).catch(()=>{});}
 
 function populateBedServiceOptions() {
   const select = document.getElementById('serviceSelect');
@@ -1743,8 +1773,9 @@ function onBedServiceChange() {
   const info = document.getElementById('selectedServiceInfo');
   if (duration) duration.value = item ? Number(item.Duration || 0) + ' นาที' : 'เลือกบริการก่อน';
   if (price) price.value = item ? money(item.Price) : '-';
-  if (fee) fee.value = item ? money(item.TherapistFee) : '-';
-  if (info) info.textContent = item ? 'ราคา ' + money(item.Price) + ' · ค่ามือหมอ ' + money(item.TherapistFee) : 'เลือกรายการบริการเพื่อดูราคาและเวลา';
+  const calculatedFee = item ? calculateServiceFee(item) : 0;
+  if (fee) fee.value = item ? money(calculatedFee) : '-';
+  if (info) info.textContent = item ? 'ราคา ' + money(item.Price) + ' · ค่ามือหมอ ' + money(calculatedFee) : 'เลือกรายการบริการเพื่อดูราคาและเวลา';
 }
 
 function showNotice() {
@@ -1767,6 +1798,7 @@ renderBeds();
 renderSales();
 loadServices();
 loadEmployees();
+loadServiceFees();
 </script>
 </body>
 </html>
