@@ -1050,6 +1050,12 @@ tr:last-child td { border-bottom:0; }
             <div class="summary-row">
               <span>เงินโอน</span><strong id="transferTotal">฿ 0</strong>
             </div>
+            <div class="summary-row">
+              <span>รายการค่ามือหมอ</span><strong id="todayTherapistFee">฿ 0</strong>
+            </div>
+            <div class="summary-row">
+              <span>ยอดเข้าร้าน</span><strong id="shopIncome">฿ 0</strong>
+            </div>
             <div class="summary-row summary-total">
               <span>ยอดรวมวันนี้</span><strong id="summaryTotal">฿ 0</strong>
             </div>
@@ -1283,6 +1289,8 @@ function updateSummary() {
   document.getElementById('todayFees').textContent = money(fees);
   document.getElementById('cashTotal').textContent = money(cash);
   document.getElementById('transferTotal').textContent = money(transfer);
+  document.getElementById('todayTherapistFee').textContent = money(fees);
+  document.getElementById('shopIncome').textContent = money(total - fees);
   document.getElementById('summaryTotal').textContent = money(total);
 }
 
@@ -1519,7 +1527,7 @@ function finishBed() {
   });
   sales = sales.slice(0,100);
 
-  bed.status = 'clean';
+  bed.status = 'ready';
   bed.service = '';
   bed.serviceId = '';
   bed.servicePrice = 0;
