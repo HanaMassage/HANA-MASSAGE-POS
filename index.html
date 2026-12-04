@@ -460,18 +460,20 @@ button { cursor:pointer; }
 }
 
 .status-busy {
-  color:#a36f61;
-  background:#f7e9e4;
+  color:#41633d;
+  background:#e3efdc;
 }
 
 .status-clean {
-  color:#9b805e;
-  background:#f4ecdf;
+  color:#98702f;
+  background:#fbf0d2;
 }
 
 .bed-card.ready { border-top:3px solid #aab69a; }
-.bed-card.busy { border-top:3px solid #d9a49a; }
-.bed-card.clean { border-top:3px solid #d5bd91; }
+.bed-card.busy { border-top:3px solid #78a66d; background:#f4faf1; }
+.bed-card.clean { border-top:3px solid #dfbd62; background:#fffbef; }
+.bed-countdown {font-variant-numeric:tabular-nums;font-weight:600;}
+.bed-countdown.overtime {color:#b45e45;}
 
 /* LOWER GRID */
 .lower-grid {
@@ -959,8 +961,8 @@ tr:last-child td { border-bottom:0; }
           </div>
           <div class="legend">
             <span class="legend-item"><i class="legend-dot" style="background:#aab69a"></i> ว่าง</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#d9a49a"></i> กำลังนวด</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#d5bd91"></i> เตรียมเตียง</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#78a66d"></i> กำลังนวด</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#dfbd62"></i> เตรียมพร้อม</span>
           </div>
         </div>
         <div class="bed-grid" id="bedGrid"></div>
@@ -978,15 +980,12 @@ tr:last-child td { border-bottom:0; }
             <table>
               <thead>
                 <tr>
-                  <th>เวลา</th>
-                  <th>บริการ</th>
-                  <th>เตียง</th>
-                  <th>ยอดชำระ</th>
-                  <th>ช่องทาง</th>
+                  <th>เวลา</th><th>บริการ</th><th>เตียง / หมอ</th>
+                  <th>ระยะเวลา</th><th>ค่ามือ</th><th>ยอดชำระ</th><th>ช่องทาง</th>
                 </tr>
               </thead>
               <tbody id="salesTable">
-                <tr><td colspan="5" class="empty-note">ยังไม่มีรายการขาย</td></tr>
+                <tr><td colspan="7" class="empty-note">ยังไม่มีรายการขาย</td></tr>
               </tbody>
             </table>
           </div>
@@ -1133,13 +1132,14 @@ tr:last-child td { border-bottom:0; }
 <script>
 /*
   HANA MASSAGE POS
-  Frontend version 1.4
+  Frontend version 1.5
 
   ข้อมูลบริการเชื่อมต่อ Google Sheets ผ่าน Apps Script JSONP
   ส่วนเตียงและยอดขายบางส่วนยังเป็นโหมดตัวอย่าง
 */
 
-const beds = [
+const HANA_POS_STORAGE_KEY = 'HANA_POS_DASHBOARD_V14';
+const initialBeds = [
   {id:1,name:'เตียง 01',status:'ready',service:'',therapist:'',minutes:0},
   {id:2,name:'เตียง 02',status:'ready',service:'',therapist:'',minutes:0},
   {id:3,name:'เตียง 03',status:'ready',service:'',therapist:'',minutes:0},
@@ -1149,6 +1149,15 @@ const beds = [
   {id:7,name:'เตียง 07',status:'ready',service:'',therapist:'',minutes:0},
   {id:8,name:'เตียง 08',status:'ready',service:'',therapist:'',minutes:0}
 ];
+function readPosState() {
+  try { return JSON.parse(localStorage.getItem(HANA_POS_STORAGE_KEY) || '{}') || {}; }
+  catch (_) { return {}; }
+}
+const savedPosState = readPosState();
+const beds = initialBeds.map(base => {
+  const saved = (savedPosState.beds || []).find(x => Number(x.id) === base.id);
+  return saved ? Object.assign({}, base, saved) : base;
+});
 
 // URL เว็บแอป Google Apps Script ของ HANA
 const HANA_API_URL = 'https://script.google.com/macros/s/AKfycbxX__aeVpQqyasGfvA91U4DuK35S9Tmsslg9bYHGKGq-LT6sXdkNHkDBEsnXxDhCs6p6w/exec';
@@ -1160,55 +1169,66 @@ let editingEmployeeId = null;
 let serviceFeeRecords = [];
 let serviceFeesLoaded = false;
 
-let sales = [];
+let sales = Array.isArray(savedPosState.sales) ? savedPosState.sales : [];
 let selectedBed = null;
+
+function savePosState() {
+  try {
+    localStorage.setItem(HANA_POS_STORAGE_KEY, JSON.stringify({beds, sales}));
+  } catch (error) {
+    console.warn('ไม่สามารถบันทึกสถานะ POS ในอุปกรณ์นี้ได้', error);
+  }
+}
+
+function formatClock(seconds) {
+  const value = Math.max(0, Math.floor(seconds));
+  const hours = Math.floor(value / 3600);
+  const minutes = Math.floor((value % 3600) / 60);
+  const secs = value % 60;
+  return [hours, minutes, secs].map(x => String(x).padStart(2, '0')).join(':');
+}
+
+function getBedTimerText(bed) {
+  if (bed.status !== 'busy' || !bed.endAt) return '';
+  const remaining = Math.ceil((Number(bed.endAt) - Date.now()) / 1000);
+  if (remaining >= 0) return 'เหลือเวลา ' + formatClock(remaining);
+  return 'เกินเวลา +' + formatClock(Math.abs(remaining));
+}
+
+function refreshBedTimers() {
+  document.querySelectorAll('[data-bed-timer]').forEach(el => {
+    const bed = beds.find(x => String(x.id) === String(el.dataset.bedTimer));
+    if (!bed) return;
+    const remaining = bed.endAt ? Math.ceil((Number(bed.endAt) - Date.now()) / 1000) : 0;
+    el.textContent = getBedTimerText(bed);
+    el.classList.toggle('overtime', remaining < 0);
+  });
+  if (document.getElementById('bedGrid')) updateSummary();
+}
 
 const money = value =>
   '฿ ' + Number(value || 0).toLocaleString('th-TH');
 
 function renderBeds() {
   const grid = document.getElementById('bedGrid');
-
   grid.innerHTML = beds.map(bed => {
-    const statusText = {
-      ready:'ว่าง',
-      busy:'กำลังนวด',
-      clean:'เตรียมเตียง'
-    }[bed.status];
-
-    const statusClass = {
-      ready:'status-ready',
-      busy:'status-busy',
-      clean:'status-clean'
-    }[bed.status];
-
-    let symbol = bed.status === 'busy' ? '♨' :
-                 bed.status === 'clean' ? '✿' : '▱';
-
+    const statusText = {ready:'ว่าง',busy:'กำลังนวด',clean:'เตรียมพร้อม'}[bed.status] || 'ว่าง';
+    const statusClass = {ready:'status-ready',busy:'status-busy',clean:'status-clean'}[bed.status] || 'status-ready';
+    const symbol = bed.status === 'busy' ? '♨' : bed.status === 'clean' ? '✿' : '▱';
+    const timer = bed.status === 'busy' ? getBedTimerText(bed) : (bed.status === 'clean' ? 'รอเริ่มนวด' : 'HANA Wellness');
     return `
       <button class="bed-card ${bed.status}" type="button" onclick="openBed(${bed.id})">
         <div class="bed-image-wrap">
-          <img
-            class="bed-photo"
-            src="hana-assets/beds/bed-${String(bed.id).padStart(2,'0')}.jpg"
-            alt="ภาพเตียงนวด ${bed.name}"
-            loading="lazy"
-            onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
-          >
+          <img class="bed-photo" src="hana-assets/beds/bed-${String(bed.id).padStart(2,'0')}.jpg" alt="ภาพเตียงนวด ${escapeHtml(bed.name)}" loading="lazy" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
           <div class="bed-photo-fallback" hidden aria-label="ไม่มีภาพเตียง">${symbol}</div>
         </div>
-        <div class="bed-top">
-          <span class="bed-name">${bed.name}</span>
-          <span class="bed-status ${statusClass}">${statusText}</span>
-        </div>
+        <div class="bed-top"><span class="bed-name">${escapeHtml(bed.name)}</span><span class="bed-status ${statusClass}">${statusText}</span></div>
         <span class="bed-symbol">${symbol}</span>
-        <div class="bed-service">${bed.service || 'พร้อมให้บริการ'}</div>
-        <div class="bed-therapist">${bed.therapist ? 'หมอนวด: '+bed.therapist : 'ยังไม่มีผู้ใช้บริการ'}</div>
-        <div class="bed-time">${bed.status === 'busy' ? 'เวลา '+bed.minutes+' นาที' : 'HANA Wellness'}</div>
-      </button>
-    `;
+        <div class="bed-service">${escapeHtml(bed.service || 'พร้อมให้บริการ')}</div>
+        <div class="bed-therapist">${bed.therapist ? 'หมอนวด: '+escapeHtml(bed.therapist) : 'ยังไม่มีผู้ใช้บริการ'}</div>
+        <div class="bed-time bed-countdown ${bed.endAt && Number(bed.endAt) < Date.now() ? 'overtime' : ''}" ${bed.status === 'busy' ? `data-bed-timer="${bed.id}"` : ''}>${timer}</div>
+      </button>`;
   }).join('');
-
   updateSummary();
 }
 
@@ -1301,7 +1321,8 @@ function openBed(id) {
       <div class="summary-box">
         <div class="summary-row"><span>บริการ</span><strong>${escapeHtml(selectedBed.service || '-')}</strong></div>
         <div class="summary-row"><span>หมอนวด</span><strong>${escapeHtml(selectedBed.therapist || '-')}</strong></div>
-        <div class="summary-row"><span>เวลา</span><strong>${Number(selectedBed.minutes || 0)} นาที</strong></div>
+        <div class="summary-row"><span>เวลาให้บริการ</span><strong>${Number(selectedBed.minutes || 0)} นาที</strong></div>
+        <div class="summary-row"><span>ตัวจับเวลา</span><strong class="${selectedBed.endAt && Number(selectedBed.endAt) < Date.now() ? 'bed-countdown overtime' : 'bed-countdown'}">${escapeHtml(getBedTimerText(selectedBed))}</strong></div>
       </div>
       <div class="form-group">
         <label>ต่อเวลา</label>
@@ -1365,6 +1386,14 @@ async function applyBedSelection(nextStatus) {
   selectedBed.discount = valid.discount;
   selectedBed.minutes = Number(service.Duration || 0);
   selectedBed.status = nextStatus;
+  if (nextStatus === 'busy') {
+    selectedBed.startAt = Date.now();
+    selectedBed.endAt = selectedBed.startAt + selectedBed.minutes * 60000;
+  } else {
+    selectedBed.startAt = 0;
+    selectedBed.endAt = 0;
+  }
+  savePosState();
   renderBeds();
   closeBedModal();
   return true;
@@ -1381,6 +1410,9 @@ async function startBedDirect() {
 function makeBedReady() {
   if (!selectedBed) return;
   selectedBed.status = 'busy';
+  selectedBed.startAt = Date.now();
+  selectedBed.endAt = selectedBed.startAt + Number(selectedBed.minutes || 0) * 60000;
+  savePosState();
   renderBeds();
   closeBedModal();
 }
@@ -1400,6 +1432,9 @@ function cancelPreparedBed() {
   selectedBed.therapistId = '';
   selectedBed.discount = 0;
   selectedBed.minutes = 0;
+  selectedBed.startAt = 0;
+  selectedBed.endAt = 0;
+  savePosState();
   renderBeds();
   closeBedModal();
 }
@@ -1407,6 +1442,8 @@ function cancelPreparedBed() {
 function extendBed() {
   const extra = Number(document.getElementById('extendSelect').value);
   selectedBed.minutes += extra;
+  if (selectedBed.endAt) selectedBed.endAt = Number(selectedBed.endAt) + extra * 60000;
+  savePosState();
   renderBeds();
   closeBedModal();
   alert('เพิ่มเวลาเรียบร้อย');
@@ -1435,12 +1472,17 @@ function finishBed() {
 
   sales.unshift({
     time:new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),
+    date:new Date().toISOString(),
     service:bed.service,
     bed:bed.name,
+    therapist:bed.therapist || '',
+    minutes:Number(bed.minutes || 0),
+    discount:Number(bed.discount || 0),
     amount:amount,
     fee:Number(bed.therapistFee || 0),
     payment:method
   });
+  sales = sales.slice(0,100);
 
   bed.status = 'clean';
   bed.service = '';
@@ -1451,28 +1493,31 @@ function finishBed() {
   bed.therapistId = '';
   bed.discount = 0;
   bed.minutes = 0;
+  bed.startAt = 0;
+  bed.endAt = 0;
 
+  savePosState();
   renderBeds();
   renderSales();
   closeBedModal();
-  alert('บันทึกรายการตัวอย่างเรียบร้อย');
+  alert('บันทึกรายการขายเรียบร้อยแล้ว');
 }
 
 function renderSales() {
   const tbody = document.getElementById('salesTable');
-
   if (!sales.length) {
-    tbody.innerHTML = '<tr><td colspan="5" class="empty-note">ยังไม่มีรายการขาย</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="empty-note">ยังไม่มีรายการขาย</td></tr>';
     return;
   }
-
   tbody.innerHTML = sales.slice(0,8).map(s => `
     <tr>
-      <td>${s.time}</td>
-      <td>${s.service}</td>
-      <td>${s.bed}</td>
+      <td>${escapeHtml(s.time || '')}</td>
+      <td>${escapeHtml(s.service || '')}</td>
+      <td>${escapeHtml(s.bed || '')}<br><small>${escapeHtml(s.therapist || '-')}</small></td>
+      <td>${Number(s.minutes || 0)} นาที</td>
+      <td>${money(s.fee)}</td>
       <td class="amount">${money(s.amount)}</td>
-      <td><span class="payment-tag">${s.payment}</span></td>
+      <td><span class="payment-tag">${escapeHtml(s.payment || '')}</span></td>
     </tr>
   `).join('');
 }
@@ -1903,6 +1948,8 @@ function initDate() {
 initDate();
 renderBeds();
 renderSales();
+refreshBedTimers();
+setInterval(refreshBedTimers, 1000);
 loadServices();
 loadEmployees();
 loadServiceFees();
