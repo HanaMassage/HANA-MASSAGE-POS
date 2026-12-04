@@ -1548,16 +1548,19 @@ function renderAddedCourseList(){const el=document.getElementById('addedCourseLi
 async function addCourseToBill(){
   const id=document.getElementById('addCourseSelect')?.value;
   if(!id)return hanaToast('กรุณาเลือกคอร์สบริการ');
+  // ดึงรายการบริการจากชีต Services ผ่าน API getServices เดิมเท่านั้น
   try{
     const result=await hanaApi('getServices');
     serviceRecords=Array.isArray(result)?result:(result.services||result.data||[]);
-  }catch(e){return hanaToast('ตรวจสอบรายการคอร์สจากฐานข้อมูลไม่สำเร็จ: '+e.message);}
+  }catch(e){return hanaToast('ดึงรายการบริการจาก Google Sheets ไม่สำเร็จ: '+e.message);}
   const item=activeServices().find(x=>String(x.ServiceID)===String(id));
-  if(!item)return hanaToast('ไม่พบคอร์สนี้หรือคอร์สถูกปิดใช้งานในฐานข้อมูล กรุณาโหลดรายการใหม่');
+  if(!item)return hanaToast('ไม่พบรายการนี้หรือรายการถูกปิดใช้งาน กรุณาโหลดรายการใหม่');
   const added={ServiceID:item.ServiceID,ServiceName:item.ServiceName,Duration:Number(item.Duration||0),Price:Number(item.Price||0),TherapistFee:calculateServiceFee(item)};
-  additionalServiceSelection.push(added);selectedBed.additionalServices=additionalServiceSelection.slice();
-  try{await hanaApi('savePosBed',{bed:serializeBed(selectedBed),event:'ADD_COURSE'});savePosState();renderAddedCourseList();hanaToast('เพิ่มคอร์สและบันทึกลงฐานข้อมูลแล้ว');}
-  catch(e){additionalServiceSelection.pop();selectedBed.additionalServices=additionalServiceSelection.slice();hanaToast('บันทึกคอร์สไม่สำเร็จ: '+e.message);}
+  additionalServiceSelection.push(added);
+  selectedBed.additionalServices=additionalServiceSelection.slice();
+  savePosState();
+  renderAddedCourseList();
+  hanaToast('เพิ่มคอร์สในบิลแล้ว');
 }
 async function removeAddedCourse(index){const removed=additionalServiceSelection.splice(index,1)[0];selectedBed.additionalServices=additionalServiceSelection.slice();try{await hanaApi('savePosBed',{bed:serializeBed(selectedBed),event:'REMOVE_COURSE'});savePosState();renderAddedCourseList();}catch(e){if(removed)additionalServiceSelection.splice(index,0,removed);selectedBed.additionalServices=additionalServiceSelection.slice();hanaToast('ลบคอร์สไม่สำเร็จ: '+e.message);}}
 async function confirmExtend(){
