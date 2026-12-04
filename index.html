@@ -470,10 +470,45 @@ button { cursor:pointer; }
 }
 
 .bed-card.ready { border-top:3px solid #aab69a; }
-.bed-card.busy { border-top:3px solid #78a66d; background:#f4faf1; }
-.bed-card.clean { border-top:3px solid #dfbd62; background:#fffbef; }
-.bed-countdown {font-variant-numeric:tabular-nums;font-weight:600;}
-.bed-countdown.overtime {color:#b45e45;}
+.bed-card.busy {
+  border:2px solid #75a96a;
+  border-top:5px solid #57934d;
+  background:#dff0d8;
+  box-shadow:inset 0 0 0 1px rgba(87,147,77,.08);
+}
+.bed-card.clean {
+  border:2px solid #e0bd55;
+  border-top:5px solid #d2a52e;
+  background:#fff0bd;
+  box-shadow:inset 0 0 0 1px rgba(210,165,46,.08);
+}
+.bed-card.busy .bed-image-wrap {border-color:#b5d2aa;}
+.bed-card.clean .bed-image-wrap {border-color:#e8d38e;}
+.bed-card.busy .bed-name {color:#315d2e;}
+.bed-card.clean .bed-name {color:#85621c;}
+.bed-card.busy .bed-service,.bed-card.busy .bed-therapist {color:#42683d;}
+.bed-card.clean .bed-service,.bed-card.clean .bed-therapist {color:#856a2d;}
+.bed-card .bed-time {
+  display:block;
+  margin:12px 10px 2px;
+  padding:10px 5px;
+  border-radius:10px;
+  text-align:center;
+  font-size:25px;
+  line-height:1.25;
+  font-weight:800;
+  letter-spacing:.3px;
+  font-variant-numeric:tabular-nums;
+  color:#765b2d;
+  background:rgba(255,255,255,.48);
+}
+.bed-card.busy .bed-time {color:#285d2b;background:rgba(255,255,255,.58);}
+.bed-card.clean .bed-time {color:#8b651b;background:rgba(255,255,255,.55);font-size:18px;}
+.bed-countdown.overtime {color:#a33f2c !important;background:rgba(255,245,240,.8) !important;}
+@media (max-width:700px) {
+  .bed-card .bed-time {font-size:21px;padding:9px 3px;}
+  .bed-card.clean .bed-time {font-size:16px;}
+}
 
 /* LOWER GRID */
 .lower-grid {
