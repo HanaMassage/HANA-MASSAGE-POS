@@ -8,22 +8,13 @@
 
 <style>
 :root{
---bg:#F7F5F0;
---paper:#FFFCF7;
---paper2:#F2EEE7;
---gold:#B69B72;
---gold2:#D8C7AA;
---gold-soft:#F1EADF;
---ink:#51483E;
---muted:#928779;
---line:#E8E0D5;
---green:#829477;
---green-soft:#EDF0E8;
---red:#B77D73;
---red-soft:#F7ECE8;
---orange:#B99A72;
---orange-soft:#F5EFE5;
---shadow:0 5px 22px rgba(86,72,53,.055);
+--bg:#f5f1e9;--paper:#fffefa;--paper2:#f8f4ec;
+--gold:#a68a64;--gold2:#d8c3a5;--gold-soft:#f2eadc;
+--ink:#383a35;--muted:#827b70;--line:#e8dfd1;
+--green:#477b60;--green-soft:#e7f0e7;
+--red:#b84f49;--red-soft:#faece9;
+--orange:#b77c36;--orange-soft:#fbf1e2;
+--shadow:0 8px 28px rgba(52,46,35,.06);
 --radius:17px
 }
 *{box-sizing:border-box}
@@ -363,66 +354,6 @@ border-right:0;border-top:1px solid var(--line);display:block
 .bed-card:hover{border-color:var(--line);box-shadow:var(--shadow)}
 .employee-pick:hover:not(:disabled){border-color:var(--line);background:#fffefa}
 }
-
-
-/* HANA Minimal Cream & Beige — visual refinement only */
-body{background:var(--bg);color:var(--ink)}
-#loginScreen{background:radial-gradient(circle at 20% 10%,#fffefa 0,#F7F5F0 52%,#EEE9E0 100%)}
-.login-card,.modal{background:var(--paper);border-color:var(--line);box-shadow:0 18px 55px rgba(86,72,53,.10)}
-.sidebar{background:#FBF9F4;border-color:var(--line)}
-.topbar{background:rgba(255,252,247,.92);border-color:var(--line)}
-.nav button{color:#756B5F}
-.nav button .ico{color:var(--gold)}
-.nav button.active{background:var(--gold-soft);color:#756044}
-.nav button:hover:not(.active){background:#F4F0E9}
-.brand-mark,.avatar,.stat-icon,.emp-avatar,.staff-detail-avatar{background:var(--gold-soft);color:#927A56;border-color:var(--gold2)}
-.btn-gold{background:linear-gradient(135deg,#C6B18D,#A98E65);color:#fff;box-shadow:0 4px 12px rgba(169,142,101,.18)}
-.btn-light{background:#FFFCF7;border-color:var(--line);color:var(--ink)}
-.btn-soft{background:var(--gold-soft);color:#796448;border-color:#E8DDCC}
-.btn-green{background:var(--green-soft);color:#65775B}
-.card,.panel,.stat,.bed-card{background:var(--paper);border-color:var(--line);box-shadow:var(--shadow)}
-.bed-card:hover{border-color:var(--gold2)}
-.tag-free{background:#EDF0E8;color:#687B60}
-.tag-ready{background:#F5EFE5;color:#8B704A;border:1px solid #E8DCC8}
-.tag-live{background:#829477;color:#fff;border:1px solid #74866A}
-.bed-card.is-live{background:#F0F3EC;border:1px solid #AAB69F;box-shadow:0 5px 18px rgba(112,133,101,.10)}
-.bed-card.is-live .bed-name,.bed-card.is-live .timer,.bed-card.is-live .timer.overdue{color:#65785C!important}
-.bed-card.is-live .progress{background:#E0E7DA}
-.bed-card.is-live .progress span{background:#829477}
-.bed-card.is-ready{background:#F8F3E9;border:1px solid #DCCBAE;box-shadow:0 5px 18px rgba(182,155,114,.10)}
-.bed-card.is-ready .bed-name{color:#806B4C}
-.timer{color:#9B825D}
-.timer.overdue{color:var(--red)!important}
-.progress{background:#EEE9E0}
-.progress span{background:linear-gradient(90deg,#D8C7AA,#A98E65)}
-.empty{background:#FFFCF7;border-color:#DED6C9}
-th{background:#F5F1EA;color:#877D70}
-th,td{border-bottom-color:#EEE8DE}
-.employee-row{background:#F8F5EF;border-color:#EEE7DC}
-.employee-pick{background:#FFFCF7;border-color:var(--line);color:var(--ink)}
-.employee-pick:hover:not(:disabled){border-color:var(--gold2);background:#F8F4EC}
-.employee-pick.selected{border-color:var(--gold);background:#F3EDE2;box-shadow:0 3px 12px rgba(169,142,101,.12)}
-.employee-pick:disabled{background:#F1EEE8;border-color:#E8E1D7}
-.staff-status-free{background:#EDF0E8;color:#687B60}
-.staff-status-busy{background:#F7ECE8;color:#A66F66}
-.staff-status-off{background:#F0EEE9;color:#81796F}
-.staff-status-card{background:var(--paper);border-color:var(--line)}
-.staff-status-card:hover{border-color:var(--gold2);background:#F8F4EC}
-.staff-current-job{background:var(--red-soft);color:#8D625B}
-.staff-current-job small{color:#9B746D}
-.close{background:#F1EDE6;color:#746A5F}
-.choice{background:var(--paper);border-color:var(--line)}
-.choice.selected{border-color:var(--gold);background:#F7F2E9}
-.toast{background:#51483E}
-.toast.error{background:#A66F66}
-.toast.success{background:#718568}
-.field input,.field select,.field textarea,.control{background:#FFFCF7;border-color:var(--line);color:var(--ink)}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(182,155,114,.14)}
-.switch.on{background:var(--green)}
-.status-dot{background:var(--green)}
-.status-off{background:#C8C1B6}
-@media(hover:none){.bed-card:hover{border-color:var(--line);box-shadow:var(--shadow)}.employee-pick:hover:not(:disabled){border-color:var(--line);background:var(--paper)}}
-
 </style>
 </head>
 
