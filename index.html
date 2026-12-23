@@ -674,6 +674,7 @@ function renderDashboard(){
 const beds=S.beds.filter(b=>b.active);
 const live=activeBookings().filter(b=>b.status==='กำลังนวด').length;
 const ready=activeBookings().filter(b=>b.status==='เตรียมไว้').length;
+const availableStaff=(S.employees||[]).filter(e=>e.active&&!employeeBusy(e.id)).length;
 const now=new Date();
 
 $('pageContent').innerHTML=`
@@ -685,7 +686,7 @@ $('pageContent').innerHTML=`
 <div class="stat"><div class="stat-top">เตียงทั้งหมด <span class="stat-icon">▦</span></div><strong>${beds.length}</strong><small>เตียงที่เปิดใช้งาน</small></div>
 <div class="stat"><div class="stat-top">กำลังนวด <span class="stat-icon">◷</span></div><strong>${live}</strong><small>กำลังให้บริการ</small></div>
 <div class="stat"><div class="stat-top">รอเริ่มนวด <span class="stat-icon">◉</span></div><strong>${ready}</strong><small>รายการเตรียมไว้</small></div>
-<div class="stat"><div class="stat-top">พนักงาน <span class="stat-icon">♙</span></div><strong>${S.employees.filter(x=>x.active).length}</strong><small>พนักงานที่พร้อมทำงาน</small></div>
+<div class="stat" role="button" tabindex="0" title="คลิกเพื่อดูสถานะพนักงาน" style="cursor:pointer" onclick="openStaffStatusModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStaffStatusModal()}"><div class="stat-top">พนักงานที่พร้อมทำงาน <span class="stat-icon">♙</span></div><strong>${availableStaff}</strong><small>พร้อมรับลูกค้า · คลิกเพื่อดูรายชื่อ</small></div>
 </div>
 <div class="grid two-col">
 <section class="panel">
