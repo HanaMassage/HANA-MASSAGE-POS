@@ -1070,6 +1070,12 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
 @media(max-width:620px){.payout-row{grid-template-columns:1fr auto;gap:8px}.payout-service{grid-column:1/-1}.payout-value-wrap{grid-column:1/-1}.payout-mode{justify-self:start}}
 
 
+/* HANA service editor */
+.service-editor{border:1px solid #e4d7b7;background:linear-gradient(145deg,#fff,#fffdf7)}
+.service-editor h3{font-size:17px;font-weight:600}
+.service-editor .field input{min-height:44px}
+.service-editor .form-actions{justify-content:flex-start}
+
 /* SERVICE ON/OFF SLIDING BAR */
 .service-switch{position:relative;display:inline-flex;width:68px;height:34px;vertical-align:middle;cursor:pointer;flex:none}
 .service-switch input{opacity:0;width:0;height:0;position:absolute}
@@ -1231,7 +1237,7 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
 
 <section id="loginScreen" class="login-screen">
   <div class="login-card">
-    <div class="logo-mark">N</div>
+    <div class="logo-mark">H</div>
     <div class="login-title">HANA Massage</div>
     <div class="login-sub">MASSAGE & REVENUE MANAGEMENT</div>
     <div class="field">
@@ -1239,7 +1245,7 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
     </div>
     <button class="btn btn-primary btn-block" id="loginBtn" onclick="login()">เข้าสู่ระบบ</button>
     <p id="loginError" class="login-error"></p>
-    <div style="font-size:11px;color:#9b9b8d;margin-top:15px">ณิชา นวดเพื่อสุขภาพ</div>
+    <div style="font-size:11px;color:#9b9b8d;margin-top:15px">HANA Massage</div>
   </div>
 </section>
 
@@ -1247,7 +1253,7 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
   <aside class="sidebar">
     <div class="side-brand">
       <strong>HANA</strong>
-      <span>SPA MANAGEMENT</span>
+      <span>MASSAGE MANAGEMENT</span>
     </div>
 
     <div class="side-label">MAIN MENU</div>
@@ -1257,11 +1263,8 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
       <button class="nav-btn" data-page="beds" onclick="showPage('beds')"><span class="nav-icon">▤</span>จัดการเตียง</button>
       <button class="nav-btn" data-page="staff" onclick="showPage('staff')"><span class="nav-icon">♙</span>พนักงาน</button>
       <button class="nav-btn" data-page="services" onclick="showPage('services')"><span class="nav-icon">✧</span>เมนูบริการ</button>
-      <button class="nav-btn" data-page="booking" onclick="showPage('booking')"><span class="nav-icon">▦</span>Booking จองคิว</button>
       <button class="nav-btn" data-page="report" onclick="showPage('report')"><span class="nav-icon">▥</span>รายงาน</button>
-      <button class="nav-btn" data-page="electricity" onclick="showPage('electricity')"><span class="nav-icon">ϟ</span>บันทึกการใช้ไฟฟ้า</button>
       <button class="nav-btn" data-page="extensionSettings" onclick="showPage('extensionSettings')"><span class="nav-icon">฿</span>ตั้งค่าค่ามือต่อเวลา</button>
-      <button class="nav-btn" data-page="staff-ccenter" onclick="showPage('staff-ccenter')"><span class="nav-icon">♙</span>ศูนย์จัดการพนักงาน</button>
     </nav>
 
     <div class="side-bottom">HANA Massage · PREMIUM CARE</div>
@@ -1271,7 +1274,7 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
     <header class="topbar">
       <div class="top-title">
         <h1 id="pageTitle">หน้าร้าน</h1>
-        <p>ระบบบริหารจัดการ ณิชา นวดเพื่อสุขภาพ</p>
+        <p>ระบบบริหารจัดการ HANA Massage</p>
       </div>
       <div class="top-right">
         <span class="date-label" id="today"></span>
@@ -3092,73 +3095,177 @@ function renderStaff(){
   renderPayoutRows();
 }
 
-/* SERVICES */
+/* SERVICES - HANA MASSAGE */
+
+let editingServiceId = null;
 
 function renderServices() {
-  document.getElementById('pageContent').innerHTML=`
+  const services = state.services || [];
+  document.getElementById('pageContent').innerHTML = `
     <div class="section-head">
-      <div><h2>เมนูบริการของร้าน</h2><p>เลื่อนสวิตช์เพื่อเปิดหรือปิดบริการที่ต้องการแสดงให้เลือกตอนรับลูกค้า</p></div>
+      <div>
+        <h2>เมนูบริการของร้าน</h2>
+        <p>เพิ่ม แก้ไขราคา ระยะเวลา และเปิดหรือปิดบริการได้</p>
+      </div>
+      <button class="btn btn-primary" onclick="newServiceForm()">+ เพิ่มบริการใหม่</button>
+    </div>
+
+    <div class="panel service-editor" id="serviceEditor">
+      <h3 id="serviceFormTitle" style="margin:0 0 16px;color:var(--green)">เพิ่มบริการใหม่</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="serviceName">ชื่อบริการ</label>
+          <input id="serviceName" maxlength="150" placeholder="เช่น นวดไทย 60 นาที">
+        </div>
+        <div class="field">
+          <label for="serviceMinutes">ระยะเวลา (นาที)</label>
+          <input id="serviceMinutes" type="number" min="1" step="1" placeholder="60">
+        </div>
+        <div class="field">
+          <label for="servicePrice">ราคาขาย (บาท)</label>
+          <input id="servicePrice" type="number" min="0" step="0.01" placeholder="300">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="saveServiceButton" onclick="saveServiceForm()">บันทึกบริการ</button>
+        <button class="btn btn-light" type="button" onclick="cancelServiceForm()">ล้าง / ยกเลิก</button>
+      </div>
     </div>
 
     <div class="panel table-wrap">
       <table>
-        <thead><tr><th>ชื่อบริการ</th><th>ระยะเวลา</th><th>ราคา</th><th>เปิด / ปิด</th></tr></thead>
+        <thead><tr><th>ชื่อบริการ</th><th>ระยะเวลา</th><th>ราคา</th><th>เปิด / ปิด</th><th>จัดการ</th></tr></thead>
         <tbody>
-          ${(state.services||[]).map(x=>{
-            const enabled=active(x.active);
+          ${services.map(service => {
+            const enabled = active(service.active);
             return `<tr>
-              <td>${escapeHTML(x.name)}</td>
-              <td>${Number(x.minutes)} นาที</td>
-              <td>${money(x.price)}</td>
+              <td><b>${escapeHTML(service.name || '')}</b></td>
+              <td>${Number(service.minutes || 0)} นาที</td>
+              <td>${money(service.price)}</td>
               <td style="white-space:nowrap">
-                <label class="service-switch" title="${enabled?'ปิดบริการ':'เปิดบริการ'}">
-                  <input type="checkbox" ${enabled?'checked':''} onchange="toggleServiceActive('${escapeHTML(x.id)}',this.checked,this)">
+                <label class="service-switch" title="${enabled ? 'ปิดบริการ' : 'เปิดบริการ'}">
+                  <input type="checkbox" ${enabled ? 'checked' : ''} onchange="toggleServiceActive('${escapeHTML(service.id)}',this.checked,this)">
                   <span class="service-switch-track"></span>
                 </label>
-                <span class="service-status ${enabled?'on':'off'}">${enabled?'เปิดใช้งาน':'ปิดใช้งาน'}</span>
+                <span class="service-status ${enabled ? 'on' : 'off'}">${enabled ? 'เปิดใช้งาน' : 'ปิดใช้งาน'}</span>
               </td>
+              <td><button class="btn btn-light staff-edit-btn" onclick="editServiceForm('${escapeHTML(service.id)}')">แก้ไข</button></td>
             </tr>`;
-          }).join('')||'<tr><td colspan="4" class="empty">ยังไม่มีบริการ</td></tr>'}
+          }).join('') || '<tr><td colspan="5" class="empty">ยังไม่มีบริการ</td></tr>'}
         </tbody>
       </table>
     </div>
-
-
   `;
 }
 
-async function toggleServiceActive(serviceId, enabled, control) {
-  const service=(state.services||[]).find(x=>String(x.id)===String(serviceId));
-  if(!service || (control && control.dataset.saving==='1')) return;
-  const previous=active(service.active);
-  const row=control?.closest('tr');
-  const statusLabel=row?.querySelector('.service-status');
+function newServiceForm() {
+  editingServiceId = null;
+  document.getElementById('serviceFormTitle').textContent = 'เพิ่มบริการใหม่';
+  document.getElementById('serviceName').value = '';
+  document.getElementById('serviceMinutes').value = '';
+  document.getElementById('servicePrice').value = '';
+  document.getElementById('saveServiceButton').textContent = 'บันทึกบริการ';
+  document.getElementById('serviceEditor').scrollIntoView({behavior:'smooth', block:'center'});
+  document.getElementById('serviceName').focus();
+}
 
-  // Optimistic UI: เปลี่ยนหน้าจอทันที แล้วค่อยยืนยันกับเซิร์ฟเวอร์
-  service.active=enabled;
-  if(control) { control.disabled=true; control.dataset.saving='1'; }
-  if(statusLabel) {
-    statusLabel.textContent=enabled?'เปิดใช้งาน':'ปิดใช้งาน';
-    statusLabel.classList.toggle('on',enabled);
-    statusLabel.classList.toggle('off',!enabled);
+function editServiceForm(serviceId) {
+  const service = (state.services || []).find(x => String(x.id) === String(serviceId));
+  if (!service) { notify('ไม่พบข้อมูลบริการ', 'error'); return; }
+
+  editingServiceId = String(service.id);
+  document.getElementById('serviceFormTitle').textContent = 'แก้ไขบริการ';
+  document.getElementById('serviceName').value = service.name || '';
+  document.getElementById('serviceMinutes').value = Number(service.minutes || 0);
+  document.getElementById('servicePrice').value = Number(service.price || 0);
+  document.getElementById('saveServiceButton').textContent = 'บันทึกการแก้ไข';
+  document.getElementById('serviceEditor').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function cancelServiceForm() {
+  editingServiceId = null;
+  document.getElementById('serviceName').value = '';
+  document.getElementById('serviceMinutes').value = '';
+  document.getElementById('servicePrice').value = '';
+  document.getElementById('serviceFormTitle').textContent = 'เพิ่มบริการใหม่';
+  document.getElementById('saveServiceButton').textContent = 'บันทึกบริการ';
+}
+
+async function saveServiceForm() {
+  const name = document.getElementById('serviceName').value.trim();
+  const minutesText = document.getElementById('serviceMinutes').value.trim();
+  const priceText = document.getElementById('servicePrice').value.trim();
+  const minutes = Number(minutesText);
+  const price = Number(priceText);
+
+  if (!name) { notify('กรุณากรอกชื่อบริการ', 'error'); return; }
+  if (!minutesText || !Number.isInteger(minutes) || minutes <= 0) {
+    notify('กรุณาระบุระยะเวลาเป็นจำนวนนาทีที่มากกว่า 0', 'error'); return;
   }
+  if (priceText === '' || !Number.isFinite(price) || price < 0) {
+    notify('กรุณาระบุราคาบริการตั้งแต่ 0 บาทขึ้นไป', 'error'); return;
+  }
+
+  const button = document.getElementById('saveServiceButton');
+  const wasEditing = !!editingServiceId;
+  const service = {name, minutes, price};
+  if (wasEditing) {
+    service.id = editingServiceId;
+    const oldService = (state.services || []).find(x => String(x.id) === String(editingServiceId));
+    if (oldService) service.active = active(oldService.active);
+  }
+
+  button.disabled = true;
+  button.textContent = 'กำลังบันทึก...';
   try {
-    const result=await api('setServiceActive',{serviceId,active:enabled});
-    if(!result.ok) throw new Error(result.error||'เปลี่ยนสถานะบริการไม่สำเร็จ');
-    lastRefreshAt=0;
-    notify(enabled?'เปิดใช้งานบริการแล้ว':'ปิดใช้งานบริการแล้ว');
-    refreshAfterAction();
-  } catch(err) {
-    service.active=previous;
-    if(control) control.checked=previous;
-    if(statusLabel) {
-      statusLabel.textContent=previous?'เปิดใช้งาน':'ปิดใช้งาน';
-      statusLabel.classList.toggle('on',previous);
-      statusLabel.classList.toggle('off',!previous);
-    }
-    notify(err.message,'error');
+    const result = await api('saveService', {service});
+    if (!result || !result.ok) throw new Error(result?.error || 'บันทึกบริการไม่สำเร็จ');
+
+    editingServiceId = null;
+    lastRefreshAt = 0;
+    await refresh(true);
+    renderServices();
+    notify(wasEditing ? 'แก้ไขบริการเรียบร้อยแล้ว' : 'เพิ่มบริการเรียบร้อยแล้ว');
+  } catch (err) {
+    notify(err.message || 'บันทึกบริการไม่สำเร็จ', 'error');
   } finally {
-    if(control) { control.disabled=false; delete control.dataset.saving; }
+    button.disabled = false;
+    if (button.isConnected) button.textContent = editingServiceId ? 'บันทึกการแก้ไข' : 'บันทึกบริการ';
+  }
+}
+
+async function toggleServiceActive(serviceId, enabled, control) {
+  const service = (state.services || []).find(x => String(x.id) === String(serviceId));
+  if (!service || (control && control.dataset.saving === '1')) return;
+
+  const previous = active(service.active);
+  const row = control?.closest('tr');
+  const statusLabel = row?.querySelector('.service-status');
+  service.active = enabled;
+  if (control) { control.disabled = true; control.dataset.saving = '1'; }
+  if (statusLabel) {
+    statusLabel.textContent = enabled ? 'เปิดใช้งาน' : 'ปิดใช้งาน';
+    statusLabel.classList.toggle('on', enabled);
+    statusLabel.classList.toggle('off', !enabled);
+  }
+
+  try {
+    const result = await api('setServiceActive', {serviceId, active:enabled});
+    if (!result || !result.ok) throw new Error(result?.error || 'เปลี่ยนสถานะบริการไม่สำเร็จ');
+    lastRefreshAt = 0;
+    notify(enabled ? 'เปิดใช้งานบริการแล้ว' : 'ปิดใช้งานบริการแล้ว');
+    refreshAfterAction();
+  } catch (err) {
+    service.active = previous;
+    if (control) control.checked = previous;
+    if (statusLabel) {
+      statusLabel.textContent = previous ? 'เปิดใช้งาน' : 'ปิดใช้งาน';
+      statusLabel.classList.toggle('on', previous);
+      statusLabel.classList.toggle('off', !previous);
+    }
+    notify(err.message || 'เปลี่ยนสถานะบริการไม่สำเร็จ', 'error');
+  } finally {
+    if (control) { control.disabled = false; delete control.dataset.saving; }
   }
 }
 
