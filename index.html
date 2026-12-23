@@ -89,17 +89,54 @@ button{cursor:pointer}
 .bed-head{display:flex;justify-content:space-between;align-items:center}
 .bed-name{font-size:16px;font-weight:750}
 .tag{font-size:11px;padding:5px 9px;border-radius:20px;font-weight:700}
-.tag-free{background:#edf5ef;color:#428263}
-.tag-ready{background:var(--orange-soft);color:#a97732}
-.tag-live{background:#e4efe5;color:#3f7658}
+
+/* สถานะเตียงว่าง */
+.tag-free{
+background:#edf5ef;
+color:#428263;
+}
+
+/* สถานะเตรียมไว้ - เหลืองทอง */
+.tag-ready{
+background:#F4C75E;
+color:#493000;
+border:1px solid #D9A62D;
+font-weight:800;
+}
+
+/* สถานะกำลังนวด - เขียวเข้ม */
+.tag-live{
+background:#168653;
+color:#fff;
+border:1px solid #0D6B40;
+font-weight:800;
+}
+
 .bed-info{color:var(--muted);font-size:12px;line-height:1.6}
 .timer{font-variant-numeric:tabular-nums;font-size:27px;font-weight:750;letter-spacing:1px;color:#9b7943}
 .timer-label{font-size:10px;color:var(--muted);letter-spacing:1px}
 .timer.overdue{color:var(--green)!important}
-.bed-card.is-live{background:#edf5ed;border:1px solid #b9d2bd;box-shadow:0 5px 18px rgba(67,117,82,.08)}
-.bed-card.is-live .timer,.bed-card.is-live .timer.overdue{color:#397b50!important}
-.bed-card.is-live .progress{background:#dce9dc}
-.bed-card.is-live .progress span{background:#6b9b76}
+
+/* การ์ดเตียงกำลังนวด */
+.bed-card.is-live{
+background:#E2F3E8;
+border:2px solid #168653;
+box-shadow:0 5px 20px rgba(22,134,83,.16);
+}
+.bed-card.is-live .bed-name{color:#126B42}
+.bed-card.is-live .timer,
+.bed-card.is-live .timer.overdue{color:#087443!important}
+.bed-card.is-live .progress{background:#C7E5D1}
+.bed-card.is-live .progress span{background:#168653}
+
+/* การ์ดเตียงเตรียมไว้ */
+.bed-card.is-ready{
+background:#FFF8E5;
+border:2px solid #E5B83F;
+box-shadow:0 5px 18px rgba(229,184,63,.13);
+}
+.bed-card.is-ready .bed-name{color:#805B0A}
+
 .bed-actions{display:flex;gap:7px;margin-top:auto}
 .bed-actions .btn{flex:1;padding:8px 9px;font-size:12px}
 .progress{height:5px;background:#f0eee9;border-radius:9px;overflow:hidden}
@@ -292,7 +329,6 @@ const API_URL='https://script.google.com/macros/s/AKfycbzkrUYV_SZEpU4BEeRii2pGtc
 const $=id=>document.getElementById(id);
 const money=n=>(Number(n)||0).toLocaleString('th-TH',{maximumFractionDigits:2})+' ฿';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
 let S={beds:[],employees:[],services:[],servicePayouts:{},activeBookings:[]};
 let page='dashboard',selectedBed=null,selectedBooking=null,checkout=null;
 let timer=null,poll=null,toastTimer=null,reportPeriod='day';
@@ -321,7 +357,6 @@ el.className='toast '+type;
 clearTimeout(toastTimer);
 toastTimer=setTimeout(()=>el.classList.add('hidden'),3500);
 }
-
 function busy(btn,on,label){
 if(!btn)return;
 if(on){
@@ -368,27 +403,19 @@ if(!silent)renderPage();
 else if(page==='floor'||page==='dashboard')renderPage();
 }catch(e){if(!silent)toast(e.message,'error')}
 }
-
 function startLoops(){
 clearInterval(timer);
 clearInterval(poll);
 timer=setInterval(updateTimers,1000);
 poll=setInterval(()=>refreshAll(true),12000);
 }
-
 function showPage(p){
 page=p;
 document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
-const names={
-dashboard:'ภาพรวมร้าน',floor:'หน้าร้าน / เตียง',
-services:'จัดการบริการ',staff:'จัดการพนักงาน',
-beds:'จัดการเตียง',payout:'ตั้งค่าค่ามือพนักงาน',
-report:'รายงานรายได้'
-};
+const names={dashboard:'ภาพรวมร้าน',floor:'หน้าร้าน / เตียง',services:'จัดการบริการ',staff:'จัดการพนักงาน',beds:'จัดการเตียง',payout:'ตั้งค่าค่ามือพนักงาน',report:'รายงานรายได้'};
 $('topTitle').textContent=names[p]||'HANA Massage';
 renderPage();
 }
-
 function renderPage(){
 if(page==='dashboard')renderDashboard();
 else if(page==='floor')renderFloor();
@@ -398,24 +425,13 @@ else if(page==='beds')renderBeds();
 else if(page==='payout')renderPayout();
 else if(page==='report')renderReport();
 }
-
 function activeBookings(){return S.activeBookings||[]}
 function bookingForBed(id){return activeBookings().find(b=>String(b.bedId)===String(id))}
-
-/* Check employees currently assigned to active or prepared bookings */
 function employeeBusy(employeeId){
-return activeBookings().find(b=>
-String(b.employeeId)===String(employeeId)&&
-['กำลังนวด','เตรียมไว้'].includes(b.status)
-);
+return activeBookings().find(b=>String(b.employeeId)===String(employeeId)&&['กำลังนวด','เตรียมไว้'].includes(b.status));
 }
 function availableEmployee(employeeId){return !employeeBusy(employeeId)}
-
-function dt(v){
-if(!v)return null;
-const d=new Date(v);
-return isNaN(d)?null:d;
-}
+function dt(v){if(!v)return null;const d=new Date(v);return isNaN(d)?null:d}
 function remaining(b){
 const end=dt(b.endTime);
 if(end)return end.getTime()-Date.now();
@@ -428,7 +444,6 @@ const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
 return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
 }
 function timerText(ms){return ms<0?'+'+clock(ms):clock(ms)}
-
 function updateTimers(){
 document.querySelectorAll('[data-timer-id]').forEach(el=>{
 const b=activeBookings().find(x=>String(x.id)===el.dataset.timerId);
@@ -452,11 +467,12 @@ function bedCard(b){
 const job=bookingForBed(b.id);
 const status=job?.status||'ว่าง';
 const cls=status==='กำลังนวด'?'tag-live':status==='เตรียมไว้'?'tag-ready':'tag-free';
+const cardCls=status==='กำลังนวด'?'is-live':status==='เตรียมไว้'?'is-ready':'';
 let details='พร้อมรับลูกค้า';
 if(job){
 details=`${esc(job.customerName||'ลูกค้าทั่วไป')} · ${esc(job.serviceName||'-')}<br>หมอนวด: ${esc(job.employeeName||'-')} · ${Number(job.minutes||0)} นาที`;
 }
-return `<article class="bed-card ${status==='กำลังนวด'?'is-live':''}">
+return `<article class="bed-card ${cardCls}">
 <div class="bed-head">
 <div class="bed-name">${esc(b.name)}</div>
 <span class="tag ${cls}">${status==='กำลังนวด'?'กำลังนวด':status==='เตรียมไว้'?'เตรียมไว้':'ว่าง'}</span>
@@ -497,7 +513,6 @@ $('pageContent').innerHTML=`
 <div class="bed-grid">${beds.map(bedCard).join('')||'<div class="empty">ยังไม่มีเตียง กรุณาเพิ่มเตียงในเมนูจัดการเตียง</div>'}</div>`;
 updateTimers();
 }
-
 function renderDashboard(){
 const beds=S.beds.filter(b=>b.active);
 const live=activeBookings().filter(b=>b.status==='กำลังนวด').length;
@@ -546,94 +561,47 @@ ${footer?`<div class="modal-foot">${footer}</div>`:''}
 }
 function closeModal(){$('modalRoot').innerHTML=''}
 
-/* Open therapist selection popup without replacing the customer form */
 function openEmployeePicker(){
 const input=$('jobEmployee');
 if(!input)return;
-
 closeEmployeePicker();
-
 const employees=S.employees.filter(e=>e.active);
 const cards=employees.map(e=>{
 const busyJob=employeeBusy(e.id);
 const busy=!!busyJob;
 const selected=String(input.value)===String(e.id);
-
 return `
-<button type="button"
-class="employee-pick ${selected?'selected':''}"
-data-employee-id="${esc(e.id)}"
-${busy?'disabled':''}>
+<button type="button" class="employee-pick ${selected?'selected':''}" data-employee-id="${esc(e.id)}" ${busy?'disabled':''}>
 <span class="emp-avatar">${esc((e.name||'?').charAt(0))}</span>
 <strong>${esc(e.name)}</strong>
 <small>${busy?'ไม่ว่าง · '+esc(busyJob.bedName||'มีงานอยู่'):'พร้อมรับงาน'}</small>
 </button>`;
 }).join('');
-
 const overlay=document.createElement('div');
 overlay.id='employeePickerOverlay';
 overlay.className='modal-backdrop';
 overlay.style.zIndex='70';
-
 overlay.innerHTML=`
 <section class="modal employee-picker-modal">
-<div class="modal-head">
-<div>
-<h3>เลือกหมอนวด</h3>
-<p>เลือกหมอนวดที่พร้อมรับงาน</p>
-</div>
-<button type="button" class="close" data-close-picker>×</button>
-</div>
-
-<div class="employee-picker-note">
-หมอนวดที่กำลังนวดหรือมีรายการเตรียมไว้ จะไม่สามารถเลือกได้
-</div>
-
-<div class="employee-picker">
-${cards||'<div class="empty">ไม่มีรายชื่อพนักงาน</div>'}
-</div>
-
-<div class="modal-foot">
-<button type="button" class="btn btn-light" data-close-picker>ปิด</button>
-</div>
+<div class="modal-head"><div><h3>เลือกหมอนวด</h3><p>เลือกหมอนวดที่พร้อมรับงาน</p></div><button type="button" class="close" data-close-picker>×</button></div>
+<div class="employee-picker-note">หมอนวดที่กำลังนวดหรือมีรายการเตรียมไว้ จะไม่สามารถเลือกได้</div>
+<div class="employee-picker">${cards||'<div class="empty">ไม่มีรายชื่อพนักงาน</div>'}</div>
+<div class="modal-foot"><button type="button" class="btn btn-light" data-close-picker>ปิด</button></div>
 </section>`;
-
-overlay.addEventListener('click',event=>{
-if(event.target===overlay)closeEmployeePicker();
-});
-
-overlay.querySelectorAll('[data-close-picker]').forEach(btn=>{
-btn.addEventListener('click',closeEmployeePicker);
-});
-
-overlay.querySelectorAll('[data-employee-id]').forEach(btn=>{
-btn.addEventListener('click',()=>{
-selectEmployeeFromPopup(btn.dataset.employeeId);
-});
-});
-
+overlay.addEventListener('click',event=>{if(event.target===overlay)closeEmployeePicker()});
+overlay.querySelectorAll('[data-close-picker]').forEach(btn=>btn.addEventListener('click',closeEmployeePicker));
+overlay.querySelectorAll('[data-employee-id]').forEach(btn=>btn.addEventListener('click',()=>selectEmployeeFromPopup(btn.dataset.employeeId)));
 $('modalRoot').appendChild(overlay);
 }
-
-function closeEmployeePicker(){
-$('employeePickerOverlay')?.remove();
-}
-
+function closeEmployeePicker(){$('employeePickerOverlay')?.remove()}
 function selectEmployeeFromPopup(id){
-if(!availableEmployee(id)){
-toast('หมอนวดท่านนี้มีรายการงานอยู่แล้ว กรุณาเลือกคนอื่น','error');
-return;
-}
-
+if(!availableEmployee(id)){toast('หมอนวดท่านนี้มีรายการงานอยู่แล้ว กรุณาเลือกคนอื่น','error');return}
 const emp=S.employees.find(e=>String(e.id)===String(id));
 const input=$('jobEmployee');
 if(!input)return;
-
 input.value=id;
-
 const name=$('jobEmployeeName');
 if(name)name.textContent=emp?.name||'เลือกหมอนวด';
-
 closeEmployeePicker();
 }
 
@@ -641,84 +609,45 @@ function openNewJob(bedId,mode){
 selectedBed=S.beds.find(b=>String(b.id)===String(bedId));
 const employees=S.employees.filter(e=>e.active);
 const services=S.services.filter(s=>s.active);
-
 if(!selectedBed)return;
-
-if(!employees.length||!services.length){
-toast('กรุณาเพิ่มพนักงานและบริการก่อนเริ่มนวด','error');
-return;
-}
-
+if(!employees.length||!services.length){toast('กรุณาเพิ่มพนักงานและบริการก่อนเริ่มนวด','error');return}
 const freeEmployees=employees.filter(e=>availableEmployee(e.id));
-
-if(!freeEmployees.length){
-toast('ขณะนี้หมอนวดทุกคนมีงานอยู่ กรุณารอจนกว่าจะว่าง','error');
-return;
-}
-
+if(!freeEmployees.length){toast('ขณะนี้หมอนวดทุกคนมีงานอยู่ กรุณารอจนกว่าจะว่าง','error');return}
 const firstAvailable=freeEmployees[0];
-
 const body=`
 <div class="form-grid">
 <div class="field"><label>เตียง</label><input value="${esc(selectedBed.name)}" disabled></div>
 <div class="field"><label>ประเภทลูกค้า</label><select id="jobCustomerType"><option>ลูกค้าทั่วไป</option><option>ลูกค้าประจำ</option><option>ลูกค้าต่างชาติ</option></select></div>
 <div class="field full"><label>ชื่อลูกค้า (ไม่กรอกได้)</label><input id="jobCustomer" placeholder="ลูกค้าทั่วไป"></div>
-<div class="field full"><label>บริการ</label>
-<select id="jobService" onchange="updateJobPrice()">
-${services.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${s.minutes} นาที · ${money(s.price)}</option>`).join('')}
-</select></div>
+<div class="field full"><label>บริการ</label><select id="jobService" onchange="updateJobPrice()">${services.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${s.minutes} นาที · ${money(s.price)}</option>`).join('')}</select></div>
 </div>
-
 <div class="divider"></div>
-
 <div class="field full">
 <label>หมอนวด</label>
-<button type="button" class="control"
-onclick="openEmployeePicker()"
-style="text-align:left;display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:45px">
-<span id="jobEmployeeName">${esc(firstAvailable.name)}</span>
-<span style="color:var(--gold);font-weight:700">เลือกหมอนวด ⌄</span>
+<button type="button" class="control" onclick="openEmployeePicker()" style="text-align:left;display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:45px">
+<span id="jobEmployeeName">${esc(firstAvailable.name)}</span><span style="color:var(--gold);font-weight:700">เลือกหมอนวด ⌄</span>
 </button>
 <input type="hidden" id="jobEmployee" value="${esc(firstAvailable.id)}">
 <div class="small">กดเพื่อเลือกหมอนวด · เลือกได้เฉพาะคนที่ว่าง</div>
 </div>
-
 <div class="form-grid" style="margin-top:14px">
 <div class="field"><label>ราคา (บาท)</label><input id="jobPrice" type="number" min="0"></div>
 <div class="field"><label>ส่วนลด (บาท)</label><input id="jobDiscount" type="number" min="0" value="0"></div>
 </div>
-
 <div class="small">${mode==='start'?'ยืนยันแล้วระบบจะเริ่มจับเวลาทันที':'บันทึกเป็นรายการเตรียมไว้ โดยยังไม่เริ่มจับเวลา'}</div>`;
-
-modal(
-mode==='start'?'เริ่มนวดรับลูกค้า':'เตรียมรายการลูกค้า',
-`${selectedBed.name} · เลือกบริการและหมอนวด`,
-body,
-`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button>
-<button id="jobSaveBtn" class="btn btn-gold" onclick="saveNewJob('${mode}')">${mode==='start'?'เริ่มนวด':'บันทึกเตรียมไว้'}</button>`,
-true
-);
-
+modal(mode==='start'?'เริ่มนวดรับลูกค้า':'เตรียมรายการลูกค้า',`${selectedBed.name} · เลือกบริการและหมอนวด`,body,
+`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button id="jobSaveBtn" class="btn btn-gold" onclick="saveNewJob('${mode}')">${mode==='start'?'เริ่มนวด':'บันทึกเตรียมไว้'}</button>`,true);
 updateJobPrice();
 }
-
 function updateJobPrice(){
 const s=S.services.find(x=>String(x.id)===$('jobService')?.value);
 if(s&&$('jobPrice'))$('jobPrice').value=s.price;
 }
-
 async function saveNewJob(mode){
 const btn=$('jobSaveBtn');
 const employeeId=$('jobEmployee')?.value;
-
 if(!employeeId){toast('กรุณาเลือกหมอนวด','error');return}
-
-if(!availableEmployee(employeeId)){
-toast('หมอนวดท่านนี้มีงานอยู่แล้ว กรุณาเลือกคนอื่น','error');
-await refreshAll(true);
-return;
-}
-
+if(!availableEmployee(employeeId)){toast('หมอนวดท่านนี้มีงานอยู่แล้ว กรุณาเลือกคนอื่น','error');await refreshAll(true);return}
 const booking={
 bedId:selectedBed.id,
 customerType:$('jobCustomerType').value,
@@ -728,20 +657,12 @@ serviceId:$('jobService').value,
 price:Number($('jobPrice').value),
 discount:Number($('jobDiscount').value||0)
 };
-
-if(booking.discount>booking.price){
-toast('ส่วนลดต้องไม่เกินราคาบริการ','error');
-return;
-}
-
+if(booking.discount>booking.price){toast('ส่วนลดต้องไม่เกินราคาบริการ','error');return}
 busy(btn,true,'กำลังบันทึก...');
-
 try{
 const r=await api(mode==='start'?'startBooking':'prepareBooking',{booking});
 if(!r.ok)throw Error(r.error||'บันทึกรายการไม่สำเร็จ');
-
-closeModal();
-toast(mode==='start'?'เริ่มนวดแล้ว ระบบเริ่มจับเวลา':'บันทึกเตรียมรายการแล้ว');
+closeModal();toast(mode==='start'?'เริ่มนวดแล้ว ระบบเริ่มจับเวลา':'บันทึกเตรียมรายการแล้ว');
 await refreshAll(true);
 }catch(e){toast(e.message,'error')}
 finally{busy(btn,false)}
@@ -756,29 +677,22 @@ modal('รายการเตรียมไว้',`${b.bedName} · ${b.custo
 <p class="muted">เมื่อตกลงเริ่มนวด ระบบจะบันทึกเวลาเริ่มต้นและเริ่มนับถอยหลังทันที</p>`,
 `<button class="btn btn-light" onclick="cancelPrepared()">ยกเลิกรายการ</button><button class="btn btn-gold" id="startPreparedBtn" onclick="startPrepared()">เริ่มนวด</button>`);
 }
-
 async function startPrepared(){
 if(!selectedBooking)return;
-const btn=$('startPreparedBtn');
-busy(btn,true,'กำลังเริ่ม...');
+const btn=$('startPreparedBtn');busy(btn,true,'กำลังเริ่ม...');
 try{
 const r=await api('startPreparedBooking',{bookingId:selectedBooking.id});
 if(!r.ok)throw Error(r.error||'เริ่มนวดไม่สำเร็จ');
-closeModal();
-toast('เริ่มนวดแล้ว ระบบเริ่มจับเวลา');
-await refreshAll(true);
+closeModal();toast('เริ่มนวดแล้ว ระบบเริ่มจับเวลา');await refreshAll(true);
 }catch(e){toast(e.message,'error')}
 finally{busy(btn,false)}
 }
-
 async function cancelPrepared(){
 if(!selectedBooking)return;
 try{
 const r=await api('cancelPreparedBooking',{bookingId:selectedBooking.id});
 if(!r.ok)throw Error(r.error||'ยกเลิกไม่สำเร็จ');
-closeModal();
-toast('ยกเลิกรายการแล้ว');
-await refreshAll(true);
+closeModal();toast('ยกเลิกรายการแล้ว');await refreshAll(true);
 }catch(e){toast(e.message,'error')}
 }
 
@@ -788,7 +702,6 @@ if(!b){toast('ไม่พบรายการนวด','error');return}
 selectedBooking=b;
 const extras=b.extras||[];
 const available=S.employees.filter(e=>e.active&&availableEmployee(e.id));
-
 modal('กำลังให้บริการ',`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
 `<div class="stat" style="margin-bottom:14px">
 <div class="stat-top" data-timer-label>${remaining(b)<0?'เวลาเกินกำหนด':'เวลาคงเหลือ'}</div>
@@ -799,37 +712,26 @@ modal('กำลังให้บริการ',`${b.bedName} · ${b.customer
 <div class="form-grid" style="margin-top:12px">
 <div class="field"><label>ส่วนลด (บาท)</label><input id="jobDiscountEdit" type="number" min="0" value="${Number(b.discount||0)}"></div>
 <div class="field"><label>เพิ่มบริการ</label><select id="extraService"><option value="">เลือกบริการเพิ่ม</option>${S.services.filter(s=>s.active).map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${s.minutes} นาที</option>`).join('')}</select></div>
-<div class="field"><label>หมอนวดสำหรับบริการเพิ่ม</label>
-<select id="extraEmployee"><option value="">เลือกหมอนวดที่ว่าง</option>${available.map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select>
-</div>
+<div class="field"><label>หมอนวดสำหรับบริการเพิ่ม</label><select id="extraEmployee"><option value="">เลือกหมอนวดที่ว่าง</option>${available.map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select></div>
 <div class="field"><label>ต่อเวลา</label><select id="extendMinutes"><option value="">ไม่ต่อเวลา</option><option value="30">30 นาที</option><option value="60">60 นาที</option><option value="90">90 นาที</option><option value="120">120 นาที</option></select></div>
 </div>`,
-`<button class="btn btn-light" onclick="saveDiscount()">บันทึกส่วนลด</button>
-<button class="btn btn-soft" onclick="addExtra()">เพิ่มบริการ / ต่อเวลา</button>
-<button class="btn btn-gold" onclick="openCheckout()">จบงาน / รับชำระ</button>`,
-true);
+`<button class="btn btn-light" onclick="saveDiscount()">บันทึกส่วนลด</button><button class="btn btn-soft" onclick="addExtra()">เพิ่มบริการ / ต่อเวลา</button><button class="btn btn-gold" onclick="openCheckout()">จบงาน / รับชำระ</button>`,true);
 updateTimers();
 }
-
 async function saveDiscount(){
 const d=Number($('jobDiscountEdit').value||0);
 try{
 const r=await api('setBookingDiscount',{bookingId:selectedBooking.id,discount:d});
 if(!r.ok)throw Error(r.error||'บันทึกส่วนลดไม่สำเร็จ');
-closeModal();
-toast('บันทึกส่วนลดแล้ว');
-await refreshAll(true);
+closeModal();toast('บันทึกส่วนลดแล้ว');await refreshAll(true);
 }catch(e){toast(e.message,'error')}
 }
-
 async function addExtra(){
 const serviceId=$('extraService').value;
 const minutes=Number($('extendMinutes').value||0);
 const employeeId=$('extraEmployee').value;
-
 if(!serviceId&&!minutes){toast('เลือกบริการเพิ่มหรือต่อเวลาก่อน','error');return}
 if(serviceId&&!employeeId){toast('กรุณาเลือกหมอนวดสำหรับบริการเพิ่ม','error');return}
-
 try{
 if(serviceId){
 let r=await api('addBookingExtra',{extra:{bookingId:selectedBooking.id,kind:'service',serviceId,employeeId}});
@@ -841,20 +743,16 @@ const price=Number((r.rates||{})[String(minutes)]||0);
 const x=await api('addBookingExtra',{extra:{bookingId:selectedBooking.id,kind:'extend',minutes,price,employeeId}});
 if(!x.ok)throw Error(x.error||'ต่อเวลาไม่สำเร็จ');
 }
-closeModal();
-toast('อัปเดตรายการแล้ว');
-await refreshAll(true);
+closeModal();toast('อัปเดตรายการแล้ว');await refreshAll(true);
 }catch(e){toast(e.message,'error')}
 }
 
 function openCheckout(){
-const b=selectedBooking;
-if(!b)return;
+const b=selectedBooking;if(!b)return;
 const extras=b.extras||[];
 const gross=Number(b.price)+extras.reduce((s,x)=>s+Number(x.price||0),0);
 const net=Math.max(0,gross-Number(b.discount||0));
 checkout={booking:b,gross,net};
-
 modal('รับชำระเงิน',`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
 `<div class="stat"><div class="stat-top">ยอดชำระสุทธิ</div><strong>${money(net)}</strong><small>ยอดก่อนลด ${money(gross)} · ส่วนลด ${money(b.discount)}</small></div>
 <div class="field"><label>วิธีชำระเงิน</label><select id="paymentMethod" onchange="toggleCash()"><option value="เงินสด">เงินสด</option><option value="โอนเงิน">โอนเงิน</option></select></div>
@@ -862,34 +760,24 @@ modal('รับชำระเงิน',`${b.bedName} · ${b.customerName||'�
 <div class="employee-row"><span>เงินทอน</span><b id="changeValue">0 ฿</b></div>`,
 `<button class="btn btn-light" onclick="openActive('${esc(b.bedId)}')">ย้อนกลับ</button><button class="btn btn-gold" id="checkoutBtn" onclick="confirmCheckout()">ยืนยันรับชำระ</button>`);
 }
-
 function toggleCash(){
-$('cashField').classList.toggle('hidden',$('paymentMethod').value!=='เงินสด');
-calcChange();
+$('cashField').classList.toggle('hidden',$('paymentMethod').value!=='เงินสด');calcChange();
 }
 function calcChange(){
 if(!checkout)return;
 const rec=Number($('cashReceived')?.value||0);
 $('changeValue').textContent=money(Math.max(0,rec-checkout.net));
 }
-
 async function confirmCheckout(){
 const btn=$('checkoutBtn');
 const method=$('paymentMethod').value;
 const received=method==='เงินสด'?Number($('cashReceived').value||0):checkout.net;
-
-if(method==='เงินสด'&&received<checkout.net){
-toast('จำนวนเงินที่รับยังไม่ครบยอดชำระ','error');
-return;
-}
-
+if(method==='เงินสด'&&received<checkout.net){toast('จำนวนเงินที่รับยังไม่ครบยอดชำระ','error');return}
 busy(btn,true);
 try{
 const r=await api('finishBooking',{bookingId:checkout.booking.id,paymentMethod:method,cashReceived:received});
 if(!r.ok)throw Error(r.error||'รับชำระไม่สำเร็จ');
-closeModal();
-toast('รับชำระเรียบร้อย เงินทอน '+money(r.changeAmount||0));
-await refreshAll(true);
+closeModal();toast('รับชำระเรียบร้อย เงินทอน '+money(r.changeAmount||0));await refreshAll(true);
 }catch(e){toast(e.message,'error')}
 finally{busy(btn,false)}
 }
@@ -898,46 +786,30 @@ function renderServices(){
 const rows=S.services||[];
 $('pageContent').innerHTML=`
 <div class="page-head"><div><h1>รายการบริการ</h1><p>จัดการสถานะบริการและตรวจสอบราคา / ระยะเวลา</p></div><button class="btn btn-light" onclick="refreshAll()">↻ รีเฟรช</button></div>
-<div class="panel">
-<div class="panel-head"><div><h3>บริการทั้งหมด</h3><p>รายการบริการที่ใช้ในหน้ารับลูกค้าและคิดเงิน</p></div><span class="small">${rows.length} รายการ</span></div>
+<div class="panel"><div class="panel-head"><div><h3>บริการทั้งหมด</h3><p>รายการบริการที่ใช้ในหน้ารับลูกค้าและคิดเงิน</p></div><span class="small">${rows.length} รายการ</span></div>
 <div class="table-wrap"><table><thead><tr><th>ชื่อบริการ</th><th>หมวดหมู่</th><th>เวลา</th><th>ราคา</th><th>สถานะ</th><th>เปิด / ปิด</th></tr></thead>
 <tbody>${rows.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.category||'-')}</td><td>${Number(s.minutes)} นาที</td><td class="service-price">${money(s.price)}</td><td>${s.active?'เปิดใช้งาน':'ปิดใช้งาน'}</td><td><button class="switch ${s.active?'on':''}" onclick="toggleService('${esc(s.id)}',${!s.active})"></button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">ยังไม่มีบริการในฐานข้อมูล</td></tr>'}</tbody></table></div>
-<div class="small" style="margin-top:12px">หมายเหตุ: การเพิ่มหรือแก้ไขบริการให้จัดการผ่านฐานข้อมูลบริการที่เชื่อมต่อกับระบบ</div>
-</div>`;
+<div class="small" style="margin-top:12px">หมายเหตุ: การเพิ่มหรือแก้ไขบริการให้จัดการผ่านฐานข้อมูลบริการที่เชื่อมต่อกับระบบ</div></div>`;
 }
-
 async function toggleService(id,active){
 try{
 const r=await api('setServiceActive',{serviceId:id,active});
 if(!r.ok)throw Error(r.error||'เปลี่ยนสถานะไม่สำเร็จ');
-toast('อัปเดตสถานะบริการแล้ว');
-await refreshAll(true);
+toast('อัปเดตสถานะบริการแล้ว');await refreshAll(true);
 }catch(e){toast(e.message,'error')}
 }
-
 function renderStaff(){
 const list=S.employees||[];
 $('pageContent').innerHTML=`
 <div class="page-head"><div><h1>พนักงาน</h1><p>จัดการรายชื่อหมอนวดและสถานะการทำงาน</p></div><button class="btn btn-gold" onclick="openAddEmployee()">＋ เพิ่มพนักงาน</button></div>
-<div class="panel">
-<div class="panel-head"><div><h3>รายชื่อพนักงาน</h3><p>พนักงานที่ปิดใช้งานจะไม่ปรากฏในหน้ารับลูกค้า</p></div><span class="small">${list.length} คน</span></div>
-<div class="employee-list">${list.map(e=>`
-<div class="employee-row"><div><strong>${esc(e.name)}</strong><small>${esc(e.type||'พนักงาน')} · ${esc(e.phone||'ไม่ระบุเบอร์โทร')}</small></div>
-<div class="inline-actions"><span class="small">${e.active?'ทำงาน':'ปิดใช้งาน'}</span><button class="switch ${e.active?'on':''}" onclick="toggleEmployee('${esc(e.id)}',${!e.active})"></button></div></div>`).join('')||'<div class="empty">ยังไม่มีพนักงาน</div>'}</div>
-</div>`;
+<div class="panel"><div class="panel-head"><div><h3>รายชื่อพนักงาน</h3><p>พนักงานที่ปิดใช้งานจะไม่ปรากฏในหน้ารับลูกค้า</p></div><span class="small">${list.length} คน</span></div>
+<div class="employee-list">${list.map(e=>`<div class="employee-row"><div><strong>${esc(e.name)}</strong><small>${esc(e.type||'พนักงาน')} · ${esc(e.phone||'ไม่ระบุเบอร์โทร')}</small></div><div class="inline-actions"><span class="small">${e.active?'ทำงาน':'ปิดใช้งาน'}</span><button class="switch ${e.active?'on':''}" onclick="toggleEmployee('${esc(e.id)}',${!e.active})"></button></div></div>`).join('')||'<div class="empty">ยังไม่มีพนักงาน</div>'}</div></div>`;
 }
-
 function openAddEmployee(){
 modal('เพิ่มพนักงาน','กรอกข้อมูลพนักงานใหม่',
-`<div class="form-grid">
-<div class="field"><label>ชื่อพนักงาน</label><input id="empName" placeholder="ชื่อ - นามสกุล"></div>
-<div class="field"><label>เบอร์โทรศัพท์</label><input id="empPhone" placeholder="เบอร์โทร"></div>
-<div class="field"><label>ประเภท</label><select id="empType"><option>ประจำ</option><option>พาร์ตไทม์</option><option>พาร์ตเนอร์</option></select></div>
-<div class="field"><label>เลขทะเบียน (ถ้ามี)</label><input id="empReg"></div>
-</div>`,
+`<div class="form-grid"><div class="field"><label>ชื่อพนักงาน</label><input id="empName" placeholder="ชื่อ - นามสกุล"></div><div class="field"><label>เบอร์โทรศัพท์</label><input id="empPhone" placeholder="เบอร์โทร"></div><div class="field"><label>ประเภท</label><select id="empType"><option>ประจำ</option><option>พาร์ตไทม์</option><option>พาร์ตเนอร์</option></select></div><div class="field"><label>เลขทะเบียน (ถ้ามี)</label><input id="empReg"></div></div>`,
 `<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold" id="empSave" onclick="saveEmployee()">บันทึกพนักงาน</button>`);
 }
-
 async function saveEmployee(){
 const name=$('empName').value.trim();
 if(!name){toast('กรุณากรอกชื่อพนักงาน','error');return}
@@ -949,7 +821,6 @@ closeModal();toast('เพิ่มพนักงานแล้ว');await ref
 }catch(e){toast(e.message,'error')}
 finally{busy(btn,false)}
 }
-
 async function toggleEmployee(id,active){
 try{
 const r=await api('setEmployeeActive',{employeeId:id,active});
@@ -957,23 +828,17 @@ if(!r.ok)throw Error(r.error||'เปลี่ยนสถานะไม่ส�
 toast('อัปเดตพนักงานแล้ว');await refreshAll(true);
 }catch(e){toast(e.message,'error')}
 }
-
 function renderBeds(){
 const list=S.beds||[];
 $('pageContent').innerHTML=`
 <div class="page-head"><div><h1>จัดการเตียง</h1><p>เพิ่มและลบเตียงหรือห้องบริการ</p></div><button class="btn btn-gold" onclick="openAddBed()">＋ เพิ่มเตียง</button></div>
-<div class="panel"><div class="employee-list">${list.map(b=>`
-<div class="employee-row"><div><strong>${esc(b.name)}</strong><small>${esc(b.area||'ห้องหลัก')} · ${esc(b.status||'ว่าง')}</small></div>
-<button class="btn btn-danger" onclick="deleteBed('${esc(b.id)}')" ${bookingForBed(b.id)?'disabled':''}>ลบเตียง</button></div>`).join('')||'<div class="empty">ยังไม่มีเตียง</div>'}</div></div>`;
+<div class="panel"><div class="employee-list">${list.map(b=>`<div class="employee-row"><div><strong>${esc(b.name)}</strong><small>${esc(b.area||'ห้องหลัก')} · ${esc(b.status||'ว่าง')}</small></div><button class="btn btn-danger" onclick="deleteBed('${esc(b.id)}')" ${bookingForBed(b.id)?'disabled':''}>ลบเตียง</button></div>`).join('')||'<div class="empty">ยังไม่มีเตียง</div>'}</div></div>`;
 }
-
 function openAddBed(){
 modal('เพิ่มเตียง / ห้อง','ตั้งชื่อพื้นที่ให้บริการ',
-`<div class="form-grid"><div class="field"><label>ชื่อเตียง / ห้อง</label><input id="bedName" placeholder="เช่น เตียง 7"></div>
-<div class="field"><label>พื้นที่</label><select id="bedArea"><option>ห้องหลัก</option><option>Aroma</option><option>VIP</option></select></div></div>`,
+`<div class="form-grid"><div class="field"><label>ชื่อเตียง / ห้อง</label><input id="bedName" placeholder="เช่น เตียง 7"></div><div class="field"><label>พื้นที่</label><select id="bedArea"><option>ห้องหลัก</option><option>Aroma</option><option>VIP</option></select></div></div>`,
 `<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold" id="bedSave" onclick="saveBed()">บันทึก</button>`);
 }
-
 async function saveBed(){
 const name=$('bedName').value.trim();
 if(!name){toast('กรุณากรอกชื่อเตียง','error');return}
@@ -985,7 +850,6 @@ closeModal();toast('เพิ่มเตียงแล้ว');await refreshAl
 }catch(e){toast(e.message,'error')}
 finally{busy(btn,false)}
 }
-
 async function deleteBed(id){
 if(!confirm('ยืนยันลบเตียงนี้?'))return;
 try{
@@ -994,29 +858,18 @@ if(!r.ok)throw Error(r.error||'ลบเตียงไม่สำเร็จ'
 toast('ลบเตียงแล้ว');await refreshAll(true);
 }catch(e){toast(e.message,'error')}
 }
-
 function renderPayout(){
 const list=S.services||[];
 $('pageContent').innerHTML=`
 <div class="page-head"><div><h1>ค่ามือพนักงาน</h1><p>กำหนดค่ามือมาตรฐานแยกตามบริการ</p></div><button class="btn btn-gold" onclick="savePayouts()">บันทึกค่ามือทั้งหมด</button></div>
-<div class="panel">
-<div class="panel-head"><div><h3>ค่ามือรายบริการ</h3><p>ระบบบันทึกค่ามือเป็นจำนวนเงิน ณ วันที่ปิดงาน</p></div></div>
+<div class="panel"><div class="panel-head"><div><h3>ค่ามือรายบริการ</h3><p>ระบบบันทึกค่ามือเป็นจำนวนเงิน ณ วันที่ปิดงาน</p></div></div>
 <div class="table-wrap"><table><thead><tr><th>บริการ</th><th>ราคา</th><th>ค่ามือพนักงาน (บาท)</th></tr></thead>
-<tbody>${list.map(s=>`<tr><td><b>${esc(s.name)}</b><div class="small">${s.minutes} นาที</div></td><td>${money(s.price)}</td><td><input class="control" style="max-width:150px" type="number" min="0" data-payout="${esc(s.id)}" value="${Number(S.servicePayouts?.[s.id]||0)}"></td></tr>`).join('')||'<tr><td colspan="3">ยังไม่มีบริการ</td></tr>'}</tbody></table></div>
-</div>
-<div class="panel">
-<div class="panel-head"><div><h3>ค่ามือเมื่อต่อเวลา</h3><p>กำหนดค่ามือเมื่อเพิ่มเวลาการนวด</p></div></div>
-<div class="form-grid">
-<div class="field"><label>30 นาที</label><input id="ext30" type="number" min="0" value="50"></div>
-<div class="field"><label>60 นาที</label><input id="ext60" type="number" min="0" value="100"></div>
-<div class="field"><label>90 นาที</label><input id="ext90" type="number" min="0" value="150"></div>
-<div class="field"><label>120 นาที</label><input id="ext120" type="number" min="0" value="200"></div>
-</div>
-<button class="btn btn-soft" style="margin-top:10px" onclick="saveExtension()">บันทึกค่ามือต่อเวลา</button>
-</div>`;
+<tbody>${list.map(s=>`<tr><td><b>${esc(s.name)}</b><div class="small">${s.minutes} นาที</div></td><td>${money(s.price)}</td><td><input class="control" style="max-width:150px" type="number" min="0" data-payout="${esc(s.id)}" value="${Number(S.servicePayouts?.[s.id]||0)}"></td></tr>`).join('')||'<tr><td colspan="3">ยังไม่มีบริการ</td></tr>'}</tbody></table></div></div>
+<div class="panel"><div class="panel-head"><div><h3>ค่ามือเมื่อต่อเวลา</h3><p>กำหนดค่ามือเมื่อเพิ่มเวลาการนวด</p></div></div>
+<div class="form-grid"><div class="field"><label>30 นาที</label><input id="ext30" type="number" min="0" value="50"></div><div class="field"><label>60 นาที</label><input id="ext60" type="number" min="0" value="100"></div><div class="field"><label>90 นาที</label><input id="ext90" type="number" min="0" value="150"></div><div class="field"><label>120 นาที</label><input id="ext120" type="number" min="0" value="200"></div></div>
+<button class="btn btn-soft" style="margin-top:10px" onclick="saveExtension()">บันทึกค่ามือต่อเวลา</button></div>`;
 loadExtension();
 }
-
 async function savePayouts(){
 const obj={};
 document.querySelectorAll('[data-payout]').forEach(i=>obj[i.dataset.payout]=Number(i.value||0));
@@ -1026,16 +879,12 @@ if(!r.ok)throw Error(r.error||'บันทึกค่ามือไม่ส�
 S.servicePayouts=obj;toast('บันทึกค่ามือเรียบร้อย');
 }catch(e){toast(e.message,'error')}
 }
-
 async function loadExtension(){
 try{
 const r=await api('getExtensionSettings');
-if(r.ok)['30','60','90','120'].forEach(k=>{
-if($('ext'+k))$('ext'+k).value=Number(r.rates?.[k]||0);
-});
+if(r.ok)['30','60','90','120'].forEach(k=>{if($('ext'+k))$('ext'+k).value=Number(r.rates?.[k]||0)});
 }catch(e){}
 }
-
 async function saveExtension(){
 const rates={30:Number($('ext30').value||0),60:Number($('ext60').value||0),90:Number($('ext90').value||0),120:Number($('ext120').value||0)};
 try{
@@ -1049,30 +898,20 @@ async function renderReport(){
 const p=$('pageContent');
 p.innerHTML=`
 <div class="page-head"><div><h1>รายงานรายได้</h1><p>ตรวจสอบยอดรับชำระ ส่วนลด และค่ามือพนักงาน</p></div></div>
-<div class="panel">
-<div class="form-grid">
-<div class="field"><label>ช่วงรายงาน</label><select id="reportPeriod" onchange="loadReport()">
-<option value="day" ${reportPeriod==='day'?'selected':''}>รายวัน</option>
-<option value="month" ${reportPeriod==='month'?'selected':''}>รายเดือน</option>
-<option value="year" ${reportPeriod==='year'?'selected':''}>รายปี</option>
-</select></div>
+<div class="panel"><div class="form-grid">
+<div class="field"><label>ช่วงรายงาน</label><select id="reportPeriod" onchange="loadReport()"><option value="day" ${reportPeriod==='day'?'selected':''}>รายวัน</option><option value="month" ${reportPeriod==='month'?'selected':''}>รายเดือน</option><option value="year" ${reportPeriod==='year'?'selected':''}>รายปี</option></select></div>
 <div class="field"><label>วันที่อ้างอิง</label><input id="reportDate" type="date" value="${esc(reportDate)}" onchange="loadReport()"></div>
-</div>
-<div id="reportResult" class="muted">กำลังโหลดรายงาน...</div>
-</div>`;
+</div><div id="reportResult" class="muted">กำลังโหลดรายงาน...</div></div>`;
 await loadReport();
 }
-
 async function loadReport(){
 reportPeriod=$('reportPeriod').value;
 reportDate=$('reportDate').value;
 const box=$('reportResult');
 box.textContent='กำลังโหลดรายงาน...';
-
 try{
 const r=await api('report',{period:reportPeriod,dateKey:reportDate});
 if(!r.ok)throw Error(r.error||'โหลดรายงานไม่สำเร็จ');
-
 box.innerHTML=`
 <div class="grid stats" style="margin-top:15px">
 <div class="stat"><div class="stat-top">ยอดรับสุทธิ</div><strong>${money(r.total)}</strong></div>
@@ -1087,11 +926,8 @@ box.innerHTML=`
 <div class="panel" style="box-shadow:none;margin:14px 0 0;padding:0;border:0">
 <div class="panel-head"><div><h3>รายละเอียดการชำระ</h3><p>${esc(r.label||'')}</p></div></div>
 <div class="table-wrap"><table><thead><tr><th>เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>พนักงาน</th><th>ยอดสุทธิ</th><th>วิธีชำระ</th></tr></thead>
-<tbody>${(r.details||[]).map(x=>`<tr><td>${x.paidAt?new Date(x.paidAt).toLocaleString('th-TH'):'-'}</td><td>${esc(x.customerName)}</td><td>${esc(x.serviceName)}</td><td>${esc(x.employeeName)}</td><td><b>${money(x.net)}</b></td><td>${esc(x.paymentMethod)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">ไม่มีรายการในช่วงนี้</td></tr>'}</tbody></table></div>
-</div>`;
-}catch(e){
-box.innerHTML=`<div class="empty" style="color:var(--red)">${esc(e.message)}</div>`;
-}
+<tbody>${(r.details||[]).map(x=>`<tr><td>${x.paidAt?new Date(x.paidAt).toLocaleString('th-TH'):'-'}</td><td>${esc(x.customerName)}</td><td>${esc(x.serviceName)}</td><td>${esc(x.employeeName)}</td><td><b>${money(x.net)}</b></td><td>${esc(x.paymentMethod)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">ไม่มีรายการในช่วงนี้</td></tr>'}</tbody></table></div></div>`;
+}catch(e){box.innerHTML=`<div class="empty" style="color:var(--red)">${esc(e.message)}</div>`}
 }
 
 /* Restore session */
