@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="th">
 <head>
@@ -19,22 +18,48 @@
 --radius:17px
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Thai",Tahoma,sans-serif;font-size:14px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font-family:Inter,"Noto Sans Thai",Tahoma,sans-serif;
+font-size:14px;-webkit-tap-highlight-color:transparent;
+overscroll-behavior-y:contain
+}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer}
+input,select,textarea{font-size:16px}
+button{cursor:pointer;touch-action:manipulation}
 .hidden{display:none!important}
 .muted{color:var(--muted)}
 .small{font-size:12px;color:var(--muted)}
-#loginScreen{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 20% 10%,#fff 0,#f7f4ed 45%,#f0ece3 100%)}
-.login-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:26px;padding:36px;box-shadow:0 24px 70px #5b4a2b18;text-align:center}
-.brand-mark{width:58px;height:58px;margin:0 auto 14px;border:1px solid var(--gold2);border-radius:18px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:30px}
+#loginScreen{
+min-height:100vh;display:grid;place-items:center;padding:22px;
+background:radial-gradient(circle at 20% 10%,#fff 0,#f7f4ed 45%,#f0ece3 100%)
+}
+.login-card{
+width:min(420px,100%);background:#fff;border:1px solid var(--line);
+border-radius:26px;padding:36px;box-shadow:0 24px 70px #5b4a2b18;text-align:center
+}
+.brand-mark{
+width:58px;height:58px;margin:0 auto 14px;border:1px solid var(--gold2);
+border-radius:18px;display:grid;place-items:center;color:var(--gold);
+font-family:Georgia,serif;font-size:30px
+}
 .login-card h1{font:500 26px Georgia,serif;letter-spacing:.5px;margin:0}
 .login-card p{color:var(--muted);margin:8px 0 26px}
 .field{display:grid;gap:7px;margin:12px 0}
 .field label{font-size:12px;font-weight:650;color:#6f6b63}
-.field input,.field select,.field textarea,.control{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b9975b18}
-.btn{border:1px solid transparent;border-radius:11px;padding:10px 15px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+.field input,.field select,.field textarea,.control{
+width:100%;border:1px solid var(--line);border-radius:11px;
+padding:11px 12px;background:#fff;color:var(--ink);outline:none
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+border-color:var(--gold);box-shadow:0 0 0 3px #b9975b18
+}
+.btn{
+border:1px solid transparent;border-radius:11px;padding:11px 16px;
+font-weight:650;display:inline-flex;align-items:center;justify-content:center;
+gap:8px;transition:.15s;min-height:42px;touch-action:manipulation
+}
 .btn:disabled{opacity:.55;cursor:wait}
 .btn-gold{background:linear-gradient(135deg,#c8ad7c,#a8874d);color:#fff;box-shadow:0 5px 14px #a8874d25}
 .btn-light{background:#fff;border-color:var(--line);color:#555}
@@ -42,24 +67,41 @@ button{cursor:pointer}
 .btn-danger{background:var(--red-soft);color:var(--red);border-color:#f0d7d4}
 .btn-green{background:var(--green-soft);color:var(--green)}
 .btn-block{width:100%}
-
 #app{min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:244px;background:#fff;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;z-index:20}
+.sidebar{
+position:fixed;inset:0 auto 0 0;width:244px;background:#fff;
+border-right:1px solid var(--line);padding:22px 15px;
+display:flex;flex-direction:column;z-index:20
+}
 .brand{display:flex;align-items:center;gap:12px;padding:2px 10px 25px}
 .brand .brand-mark{width:42px;height:42px;margin:0;border-radius:13px;font-size:23px}
 .brand strong{display:block;font:500 20px Georgia,serif;letter-spacing:.3px}
 .brand small{color:var(--muted);font-size:10px;letter-spacing:1.4px}
 .nav-label{padding:10px 12px 7px;color:#aaa398;font-size:10px;font-weight:700;letter-spacing:1.3px}
 .nav{display:grid;gap:5px}
-.nav button{border:0;background:transparent;color:#6f6b63;text-align:left;padding:12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:600}
+.nav button{
+border:0;background:transparent;color:#6f6b63;text-align:left;
+padding:12px;border-radius:11px;display:flex;align-items:center;gap:12px;
+font-weight:600;min-height:46px
+}
 .nav button .ico{width:21px;text-align:center;color:#a18b62;font-size:17px}
 .nav button.active{background:var(--gold-soft);color:#7e6335}
 .nav button:hover:not(.active){background:#faf9f6}
-.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:16px 9px 0;display:flex;align-items:center;justify-content:space-between}
+.sidebar-foot{
+margin-top:auto;border-top:1px solid var(--line);padding:16px 9px 0;
+display:flex;align-items:center;justify-content:space-between
+}
 .user-pill{display:flex;align-items:center;gap:9px}
-.avatar{width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:#927548;display:grid;place-items:center;font-weight:700}
+.avatar{
+width:32px;height:32px;border-radius:50%;background:var(--gold-soft);
+color:#927548;display:grid;place-items:center;font-weight:700
+}
 .main{margin-left:244px;min-height:100vh}
-.topbar{height:72px;background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:10}
+.topbar{
+height:72px;background:#ffffffd9;backdrop-filter:blur(12px);
+border-bottom:1px solid var(--line);display:flex;align-items:center;
+justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:10
+}
 .topbar h2{font-size:17px;margin:0;font-weight:700}
 .topbar-right{display:flex;align-items:center;gap:12px}
 .live-dot{width:7px;height:7px;background:#55a47e;border-radius:50%;display:inline-block;margin-right:6px}
@@ -82,27 +124,21 @@ button{cursor:pointer}
 .panel-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
 .two-col{grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr)}
 .three-col{grid-template-columns:repeat(3,minmax(0,1fr))}
-
 .bed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-
-/* พื้นที่เลื่อนเฉพาะรายการเตียงบนหน้า Dashboard */
 .dashboard-bed-scroll{
-max-height:560px;
-overflow-y:auto;
-overflow-x:hidden;
-padding:2px 6px 8px 2px;
-scrollbar-width:thin;
-scrollbar-color:var(--gold2) transparent;
-overscroll-behavior:contain;
+max-height:560px;overflow-y:auto;overflow-x:hidden;padding:2px 6px 8px 2px;
+scrollbar-width:thin;scrollbar-color:var(--gold2) transparent;
+overscroll-behavior:contain;-webkit-overflow-scrolling:touch
 }
 .dashboard-bed-scroll::-webkit-scrollbar{width:6px}
 .dashboard-bed-scroll::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:10px}
 .dashboard-bed-scroll::-webkit-scrollbar-track{background:transparent}
-.dashboard-bed-scroll .bed-grid{
-grid-template-columns:repeat(2,minmax(0,1fr));
+.dashboard-bed-scroll .bed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bed-card{
+background:#fffefa;border:1px solid var(--line);border-radius:16px;
+padding:16px;min-height:170px;display:flex;flex-direction:column;
+gap:10px;transition:.15s
 }
-
-.bed-card{background:#fffefa;border:1px solid var(--line);border-radius:16px;padding:16px;min-height:170px;display:flex;flex-direction:column;gap:10px;transition:.15s}
 .bed-card:hover{border-color:#d6c49f;box-shadow:var(--shadow)}
 .bed-head{display:flex;justify-content:space-between;align-items:center}
 .bed-name{font-size:16px;font-weight:750}
@@ -126,8 +162,7 @@ grid-template-columns:repeat(2,minmax(0,1fr));
 .progress{height:5px;background:#f0eee9;border-radius:9px;overflow:hidden}
 .progress span{height:100%;display:block;background:linear-gradient(90deg,#d4c096,#a8874d);border-radius:9px}
 .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #ded8cb;border-radius:14px;background:#fff}
-
-.table-wrap{overflow:auto}
+.table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;min-width:560px}
 th,td{text-align:left;padding:12px 11px;border-bottom:1px solid #f0ede7;vertical-align:middle}
 th{font-size:11px;color:#928c80;background:#fbfaf7;font-weight:700;white-space:nowrap}
@@ -142,16 +177,23 @@ tbody tr:last-child td{border-bottom:0}
 .form-grid .full{grid-column:1/-1}
 .divider{height:1px;background:var(--line);margin:16px 0}
 .employee-list{display:grid;gap:9px}
-.employee-row{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#fbfaf7;border:1px solid #f0ede7;border-radius:12px}
+.employee-row{
+display:flex;justify-content:space-between;align-items:center;
+padding:11px 12px;background:#fbfaf7;border:1px solid #f0ede7;border-radius:12px
+}
 .employee-row strong{font-size:13px}
 .employee-row small{display:block;color:var(--muted);margin-top:3px}
 .switch{width:38px;height:22px;border-radius:20px;border:0;background:#d6d2ca;position:relative}
 .switch:after{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.15s}
 .switch.on{background:#b99a65}
 .switch.on:after{left:19px}
-
 .employee-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
-.employee-pick{min-width:0;min-height:88px;padding:13px 7px;border:1px solid var(--line);border-radius:13px;background:#fffefa;color:var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.15s}
+.employee-pick{
+min-width:0;min-height:88px;padding:13px 7px;border:1px solid var(--line);
+border-radius:13px;background:#fffefa;color:var(--ink);text-align:center;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+transition:.15s
+}
 .employee-pick:hover:not(:disabled){border-color:var(--gold);background:#fbf7ef}
 .employee-pick.selected{border:2px solid var(--gold);background:#f5eddf;box-shadow:0 3px 12px #a8874d18}
 .employee-pick:disabled{opacity:.48;cursor:not-allowed;background:#f1efeb;border-color:#e6e2da}
@@ -167,37 +209,82 @@ tbody tr:last-child td{border-bottom:0}
 .employee-picker-modal .employee-pick{min-height:100px}
 .employee-picker-modal .modal-head{margin-bottom:14px}
 .employee-picker-modal .modal-foot{border-top:1px solid var(--line);padding-top:14px}
-
-.modal-backdrop{position:fixed;inset:0;background:#24221f70;z-index:50;display:grid;place-items:center;padding:16px}
-.modal{width:min(590px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 80px #0003}
+.modal-backdrop{
+position:fixed;inset:0;background:#24221f70;z-index:50;
+display:grid;place-items:center;padding:16px;
+overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain
+}
+.modal{
+width:min(590px,100%);max-height:92vh;max-height:calc(100dvh - 32px);
+overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 80px #0003
+}
 .modal.wide{width:min(820px,100%)}
 .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
 .modal-head h3{margin:0;font-size:18px}
 .modal-head p{margin:4px 0;color:var(--muted);font-size:12px}
-.close{border:0;background:#f5f3ee;border-radius:9px;width:32px;height:32px;font-size:19px;color:#777}
+.close{border:0;background:#f5f3ee;border-radius:9px;width:42px;height:42px;font-size:19px;color:#777;flex-shrink:0}
 .modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .choice{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;text-align:left}
 .choice.selected{border-color:var(--gold);background:#fbf7ef}
 .choice strong{display:block}
 .choice small{color:var(--muted)}
-.toast{position:fixed;bottom:22px;right:22px;z-index:100;background:#30312f;color:#fff;padding:13px 17px;border-radius:12px;box-shadow:0 10px 35px #0002;max-width:min(420px,calc(100vw - 40px));font-size:13px}
+.toast{
+position:fixed;bottom:22px;right:22px;z-index:100;background:#30312f;color:#fff;
+padding:13px 17px;border-radius:12px;box-shadow:0 10px 35px #0002;
+max-width:min(420px,calc(100vw - 40px));font-size:13px
+}
 .toast.error{background:#9e4945}
 .toast.success{background:#39795d}
 .loading{opacity:.7;pointer-events:none}
 .search{max-width:260px}
 
-@media(max-width:1050px){
-.sidebar{width:210px}.main{margin-left:210px}.content{padding:22px}
-.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}
+/* iPad Portrait */
+@media(min-width:721px) and (max-width:900px){
+.sidebar{
+width:100%;height:66px;inset:auto 0 0;padding:5px 12px;
+border-right:0;border-top:1px solid var(--line);display:block
 }
+.brand,.nav-label,.sidebar-foot{display:none}
+.nav{display:flex;justify-content:space-around;gap:4px}
+.nav button{
+flex:1;justify-content:center;flex-direction:column;gap:3px;
+padding:5px 2px;font-size:11px;min-height:52px
+}
+.nav button .ico{font-size:19px}
+.main{margin-left:0;padding-bottom:75px}
+.content{padding:22px 20px 30px}
+.topbar{padding:0 20px}
+.two-col{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dashboard-bed-scroll{max-height:460px}
+.modal{width:min(680px,100%)}
+}
+
+/* iPad Landscape */
+@media(min-width:901px) and (max-width:1200px){
+.sidebar{width:200px}
+.main{margin-left:200px}
+.content{padding:22px}
+.two-col{grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr)}
+.bed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dashboard-bed-scroll{max-height:520px}
+}
+
+/* Mobile */
 @media(max-width:720px){
-.sidebar{width:100%;height:62px;inset:auto 0 0;padding:5px 8px;border-right:0;border-top:1px solid var(--line);display:block}
+.sidebar{
+width:100%;height:calc(62px + env(safe-area-inset-bottom));
+inset:auto 0 0;padding:5px 8px max(5px,env(safe-area-inset-bottom));
+border-right:0;border-top:1px solid var(--line);display:block
+}
 .brand,.nav-label,.sidebar-foot{display:none}
 .nav{display:flex;justify-content:space-around;gap:2px}
 .nav button{flex:1;justify-content:center;flex-direction:column;gap:2px;padding:5px 2px;font-size:9px}
 .nav button .ico{font-size:17px}
-.main{margin:0;padding-bottom:62px}
+.main{margin:0;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 .topbar{height:58px;padding:0 16px}
 .content{padding:18px 14px 28px}
 .page-head{flex-direction:column}
@@ -229,6 +316,11 @@ tbody tr:last-child td{border-bottom:0}
 .employee-picker-modal .employee-pick{min-height:78px;padding:7px 2px}
 .employee-picker-modal .employee-pick strong{font-size:10px}
 .employee-picker-modal .employee-pick small{font-size:9px}
+}
+
+@media(hover:none){
+.bed-card:hover{border-color:var(--line);box-shadow:var(--shadow)}
+.employee-pick:hover:not(:disabled){border-color:var(--line);background:#fffefa}
 }
 </style>
 </head>
@@ -285,7 +377,6 @@ tbody tr:last-child td{border-bottom:0}
 
 <div id="modalRoot"></div>
 <div id="toast" class="toast hidden"></div>
-
 <script>
 'use strict';
 
@@ -298,10 +389,14 @@ let page='dashboard',selectedBed=null,selectedBooking=null,checkout=null;
 let timer=null,poll=null,toastTimer=null,reportPeriod='day';
 let reportDate=new Date().toLocaleDateString('en-CA');
 
+let refreshPromise=null;
+let lastRefreshTime=0;
+
 async function api(action,data={}){
 const token=sessionStorage.getItem('hana_token')||'';
 const res=await fetch(API_URL,{
-method:'POST',cache:'no-store',
+method:'POST',
+cache:'no-store',
 headers:{'Content-Type':'text/plain;charset=utf-8'},
 body:JSON.stringify({action,token,...data})
 });
@@ -321,9 +416,11 @@ el.className='toast '+type;
 clearTimeout(toastTimer);
 toastTimer=setTimeout(()=>el.classList.add('hidden'),3500);
 }
+
 function busy(btn,on,label){
 if(!btn)return;
 if(on){
+if(btn.disabled)return;
 btn.dataset.old=btn.textContent;
 btn.disabled=true;
 btn.textContent=label||'กำลังดำเนินการ...';
@@ -359,20 +456,69 @@ location.reload();
 }
 
 async function refreshAll(silent=false){
+
+if(refreshPromise)return refreshPromise;
+
+refreshPromise=(async()=>{
 try{
 const r=await api('init');
 if(!r.ok)throw Error(r.error||'โหลดข้อมูลไม่สำเร็จ');
+
 S={...S,...r};
-if(!silent)renderPage();
-else if(page==='floor'||page==='dashboard')renderPage();
-}catch(e){if(!silent)toast(e.message,'error')}
+lastRefreshTime=Date.now();
+
+if(!silent){
+renderPage();
+}else if(page==='floor'||page==='dashboard'){
+
+const scrollBox=document.querySelector('.dashboard-bed-scroll');
+const oldScroll=scrollBox?.scrollTop||0;
+
+renderPage();
+
+const newScroll=document.querySelector('.dashboard-bed-scroll');
+if(newScroll)newScroll.scrollTop=oldScroll;
 }
+
+return r;
+
+}catch(e){
+if(!silent)toast(e.message,'error');
+throw e;
+}
+})();
+
+try{
+return await refreshPromise;
+}finally{
+refreshPromise=null;
+}
+}
+
 function startLoops(){
 clearInterval(timer);
 clearInterval(poll);
-timer=setInterval(updateTimers,1000);
-poll=setInterval(()=>refreshAll(true),12000);
+
+timer=setInterval(()=>{
+if(document.visibilityState==='visible')updateTimers();
+},1000);
+
+poll=setInterval(()=>{
+if(document.visibilityState!=='visible')return;
+if(document.querySelector('.modal-backdrop'))return;
+refreshAll(true).catch(()=>{});
+},20000);
 }
+
+document.addEventListener('visibilitychange',()=>{
+if(document.visibilityState==='visible'){
+if(!lastRefreshTime||Date.now()-lastRefreshTime>5000){
+refreshAll(true).catch(()=>{});
+}
+updateTimers();
+}
+});
+
 function showPage(p){
 page=p;
 document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
@@ -380,6 +526,7 @@ const names={dashboard:'ภาพรวมร้าน',floor:'หน้าร�
 $('topTitle').textContent=names[p]||'HANA Massage';
 renderPage();
 }
+
 function renderPage(){
 if(page==='dashboard')renderDashboard();
 else if(page==='floor')renderFloor();
@@ -389,6 +536,7 @@ else if(page==='beds')renderBeds();
 else if(page==='payout')renderPayout();
 else if(page==='report')renderReport();
 }
+
 function activeBookings(){return S.activeBookings||[]}
 function bookingForBed(id){return activeBookings().find(b=>String(b.bedId)===String(id))}
 function employeeBusy(employeeId){
@@ -408,20 +556,32 @@ const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
 return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
 }
 function timerText(ms){return ms<0?'+'+clock(ms):clock(ms)}
+
 function updateTimers(){
+const bookings=activeBookings();
+const bookingMap=new Map(bookings.map(b=>[String(b.id),b]));
+const now=Date.now();
+
 document.querySelectorAll('[data-timer-id]').forEach(el=>{
-const b=activeBookings().find(x=>String(x.id)===el.dataset.timerId);
+const b=bookingMap.get(el.dataset.timerId);
 if(!b)return;
-const ms=remaining(b),over=ms<0;
+
+const end=dt(b.endTime);
+const start=dt(b.startTime);
+const ms=end?end.getTime()-now:
+(start?start.getTime()+Number(b.minutes||0)*60000-now:0);
+
+const over=ms<0;
 el.textContent=timerText(ms);
 el.classList.toggle('overdue',over);
+
 const label=el.parentElement?.querySelector('[data-timer-label]');
 if(label)label.textContent=over?'เวลาเกินกำหนด':'เวลาคงเหลือ';
+
 const bar=document.querySelector('[data-progress-id="'+CSS.escape(String(b.id))+'"]');
 if(bar){
-const start=dt(b.startTime);
 const total=Math.max(1,Number(b.minutes||1)*60000);
-const elapsed=start?Date.now()-start.getTime():0;
+const elapsed=start?now-start.getTime():0;
 bar.style.width=Math.min(100,Math.max(0,elapsed/total*100))+'%';
 }
 });
@@ -483,6 +643,7 @@ const beds=S.beds.filter(b=>b.active);
 const live=activeBookings().filter(b=>b.status==='กำลังนวด').length;
 const ready=activeBookings().filter(b=>b.status==='เตรียมไว้').length;
 const now=new Date();
+
 $('pageContent').innerHTML=`
 <div class="page-head">
 <div><h1>ยินดีต้อนรับสู่ HANA Massage</h1><p>${now.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ภาพรวมการดำเนินงานของร้าน</p></div>
@@ -500,14 +661,12 @@ $('pageContent').innerHTML=`
 <div><h3>สถานะเตียง</h3><p>ดูภาพรวมการให้บริการในขณะนี้</p></div>
 <button class="btn btn-light" onclick="showPage('floor')">ดูทั้งหมด</button>
 </div>
-
 <div class="dashboard-bed-scroll">
 <div class="bed-grid">
 ${beds.map(bedCard).join('')||'<div class="empty">ยังไม่มีข้อมูลเตียง</div>'}
 </div>
 </div>
 </section>
-
 <section class="panel">
 <div class="panel-head"><div><h3>รายการที่กำลังให้บริการ</h3><p>รายการนวดที่ยังไม่ปิดงาน</p></div></div>
 ${activeBookings().map(b=>`
@@ -539,11 +698,13 @@ function openEmployeePicker(){
 const input=$('jobEmployee');
 if(!input)return;
 closeEmployeePicker();
+
 const employees=S.employees.filter(e=>e.active);
 const cards=employees.map(e=>{
 const busyJob=employeeBusy(e.id);
 const busy=!!busyJob;
 const selected=String(input.value)===String(e.id);
+
 return `
 <button type="button" class="employee-pick ${selected?'selected':''}" data-employee-id="${esc(e.id)}" ${busy?'disabled':''}>
 <span class="emp-avatar">${esc((e.name||'?').charAt(0))}</span>
@@ -551,10 +712,12 @@ return `
 <small>${busy?'ไม่ว่าง · '+esc(busyJob.bedName||'มีงานอยู่'):'พร้อมรับงาน'}</small>
 </button>`;
 }).join('');
+
 const overlay=document.createElement('div');
 overlay.id='employeePickerOverlay';
 overlay.className='modal-backdrop';
 overlay.style.zIndex='70';
+
 overlay.innerHTML=`
 <section class="modal employee-picker-modal">
 <div class="modal-head"><div><h3>เลือกหมอนวด</h3><p>เลือกหมอนวดที่พร้อมรับงาน</p></div><button type="button" class="close" data-close-picker>×</button></div>
@@ -562,20 +725,39 @@ overlay.innerHTML=`
 <div class="employee-picker">${cards||'<div class="empty">ไม่มีรายชื่อพนักงาน</div>'}</div>
 <div class="modal-foot"><button type="button" class="btn btn-light" data-close-picker>ปิด</button></div>
 </section>`;
-overlay.addEventListener('click',event=>{if(event.target===overlay)closeEmployeePicker()});
-overlay.querySelectorAll('[data-close-picker]').forEach(btn=>btn.addEventListener('click',closeEmployeePicker));
-overlay.querySelectorAll('[data-employee-id]').forEach(btn=>btn.addEventListener('click',()=>selectEmployeeFromPopup(btn.dataset.employeeId)));
+
+overlay.addEventListener('click',event=>{
+if(event.target===overlay)closeEmployeePicker();
+});
+
+overlay.querySelectorAll('[data-close-picker]').forEach(btn=>{
+btn.addEventListener('click',closeEmployeePicker);
+});
+
+overlay.querySelectorAll('[data-employee-id]').forEach(btn=>{
+btn.addEventListener('click',()=>selectEmployeeFromPopup(btn.dataset.employeeId));
+});
+
 $('modalRoot').appendChild(overlay);
 }
+
 function closeEmployeePicker(){$('employeePickerOverlay')?.remove()}
+
 function selectEmployeeFromPopup(id){
-if(!availableEmployee(id)){toast('หมอนวดท่านนี้มีรายการงานอยู่แล้ว กรุณาเลือกคนอื่น','error');return}
+if(!availableEmployee(id)){
+toast('หมอนวดท่านนี้มีรายการงานอยู่แล้ว กรุณาเลือกคนอื่น','error');
+return;
+}
+
 const emp=S.employees.find(e=>String(e.id)===String(id));
 const input=$('jobEmployee');
 if(!input)return;
+
 input.value=id;
+
 const name=$('jobEmployeeName');
 if(name)name.textContent=emp?.name||'เลือกหมอนวด';
+
 closeEmployeePicker();
 }
 
@@ -583,11 +765,23 @@ function openNewJob(bedId,mode){
 selectedBed=S.beds.find(b=>String(b.id)===String(bedId));
 const employees=S.employees.filter(e=>e.active);
 const services=S.services.filter(s=>s.active);
+
 if(!selectedBed)return;
-if(!employees.length||!services.length){toast('กรุณาเพิ่มพนักงานและบริการก่อนเริ่มนวด','error');return}
+
+if(!employees.length||!services.length){
+toast('กรุณาเพิ่มพนักงานและบริการก่อนเริ่มนวด','error');
+return;
+}
+
 const freeEmployees=employees.filter(e=>availableEmployee(e.id));
-if(!freeEmployees.length){toast('ขณะนี้หมอนวดทุกคนมีงานอยู่ กรุณารอจนกว่าจะว่าง','error');return}
+
+if(!freeEmployees.length){
+toast('ขณะนี้หมอนวดทุกคนมีงานอยู่ กรุณารอจนกว่าจะว่าง','error');
+return;
+}
+
 const firstAvailable=freeEmployees[0];
+
 const body=`
 <div class="form-grid">
 <div class="field"><label>เตียง</label><input value="${esc(selectedBed.name)}" disabled></div>
@@ -609,19 +803,38 @@ const body=`
 <div class="field"><label>ส่วนลด (บาท)</label><input id="jobDiscount" type="number" min="0" value="0"></div>
 </div>
 <div class="small">${mode==='start'?'ยืนยันแล้วระบบจะเริ่มจับเวลาทันที':'บันทึกเป็นรายการเตรียมไว้ โดยยังไม่เริ่มจับเวลา'}</div>`;
-modal(mode==='start'?'เริ่มนวดรับลูกค้า':'เตรียมรายการลูกค้า',`${selectedBed.name} · เลือกบริการและหมอนวด`,body,
-`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button id="jobSaveBtn" class="btn btn-gold" onclick="saveNewJob('${mode}')">${mode==='start'?'เริ่มนวด':'บันทึกเตรียมไว้'}</button>`,true);
+
+modal(mode==='start'?'เริ่มนวดรับลูกค้า':'เตรียมรายการลูกค้า',
+`${selectedBed.name} · เลือกบริการและหมอนวด`,
+body,
+`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button id="jobSaveBtn" class="btn btn-gold" onclick="saveNewJob('${mode}')">${mode==='start'?'เริ่มนวด':'บันทึกเตรียมไว้'}</button>`,
+true);
+
 updateJobPrice();
 }
+
 function updateJobPrice(){
 const s=S.services.find(x=>String(x.id)===$('jobService')?.value);
 if(s&&$('jobPrice'))$('jobPrice').value=s.price;
 }
+
 async function saveNewJob(mode){
 const btn=$('jobSaveBtn');
+if(btn?.disabled)return;
+
 const employeeId=$('jobEmployee')?.value;
-if(!employeeId){toast('กรุณาเลือกหมอนวด','error');return}
-if(!availableEmployee(employeeId)){toast('หมอนวดท่านนี้มีงานอยู่แล้ว กรุณาเลือกคนอื่น','error');await refreshAll(true);return}
+
+if(!employeeId){
+toast('กรุณาเลือกหมอนวด','error');
+return;
+}
+
+if(!availableEmployee(employeeId)){
+toast('หมอนวดท่านนี้มีงานอยู่แล้ว กรุณาเลือกคนอื่น','error');
+await refreshAll(true);
+return;
+}
+
 const booking={
 bedId:selectedBed.id,
 customerType:$('jobCustomerType').value,
@@ -631,51 +844,93 @@ serviceId:$('jobService').value,
 price:Number($('jobPrice').value),
 discount:Number($('jobDiscount').value||0)
 };
-if(booking.discount>booking.price){toast('ส่วนลดต้องไม่เกินราคาบริการ','error');return}
+
+if(booking.discount>booking.price){
+toast('ส่วนลดต้องไม่เกินราคาบริการ','error');
+return;
+}
+
 busy(btn,true,'กำลังบันทึก...');
+
 try{
 const r=await api(mode==='start'?'startBooking':'prepareBooking',{booking});
 if(!r.ok)throw Error(r.error||'บันทึกรายการไม่สำเร็จ');
-closeModal();toast(mode==='start'?'เริ่มนวดแล้ว ระบบเริ่มจับเวลา':'บันทึกเตรียมรายการแล้ว');
+
+closeModal();
+toast(mode==='start'?'เริ่มนวดแล้ว ระบบเริ่มจับเวลา':'บันทึกเตรียมรายการแล้ว');
 await refreshAll(true);
-}catch(e){toast(e.message,'error')}
-finally{busy(btn,false)}
+
+}catch(e){
+toast(e.message,'error');
+}finally{
+busy(btn,false);
+}
 }
 
 function openPrepared(bedId){
 const b=bookingForBed(bedId);
-if(!b){toast('ไม่พบรายการเตรียมไว้ กรุณารีเฟรช','error');return}
+
+if(!b){
+toast('ไม่พบรายการเตรียมไว้ กรุณารีเฟรช','error');
+return;
+}
+
 selectedBooking=b;
-modal('รายการเตรียมไว้',`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
+
+modal('รายการเตรียมไว้',
+`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
 `<div class="employee-row"><div><strong>${esc(b.serviceName)}</strong><small>${Number(b.minutes)} นาที · ${esc(b.employeeName)}</small></div><b>${money(b.price)}</b></div>
 <p class="muted">เมื่อตกลงเริ่มนวด ระบบจะบันทึกเวลาเริ่มต้นและเริ่มนับถอยหลังทันที</p>`,
 `<button class="btn btn-light" onclick="cancelPrepared()">ยกเลิกรายการ</button><button class="btn btn-gold" id="startPreparedBtn" onclick="startPrepared()">เริ่มนวด</button>`);
 }
+
 async function startPrepared(){
 if(!selectedBooking)return;
-const btn=$('startPreparedBtn');busy(btn,true,'กำลังเริ่ม...');
+const btn=$('startPreparedBtn');
+if(btn?.disabled)return;
+
+busy(btn,true,'กำลังเริ่ม...');
+
 try{
 const r=await api('startPreparedBooking',{bookingId:selectedBooking.id});
 if(!r.ok)throw Error(r.error||'เริ่มนวดไม่สำเร็จ');
-closeModal();toast('เริ่มนวดแล้ว ระบบเริ่มจับเวลา');await refreshAll(true);
-}catch(e){toast(e.message,'error')}
-finally{busy(btn,false)}
+
+closeModal();
+toast('เริ่มนวดแล้ว ระบบเริ่มจับเวลา');
+await refreshAll(true);
+
+}catch(e){
+toast(e.message,'error');
+}finally{
+busy(btn,false);
 }
+}
+
 async function cancelPrepared(){
 if(!selectedBooking)return;
+
 try{
 const r=await api('cancelPreparedBooking',{bookingId:selectedBooking.id});
 if(!r.ok)throw Error(r.error||'ยกเลิกไม่สำเร็จ');
-closeModal();toast('ยกเลิกรายการแล้ว');await refreshAll(true);
-}catch(e){toast(e.message,'error')}
+
+closeModal();
+toast('ยกเลิกรายการแล้ว');
+await refreshAll(true);
+
+}catch(e){
+toast(e.message,'error');
+}
 }
 
-/* ปรับปรุง: อนุญาตหมอนวดเจ้าของงานเดิม และหมอนวดคนอื่นที่ว่าง */
+/* อนุญาตหมอนวดเจ้าของงานเดิม และหมอนวดคนอื่นที่ว่าง */
 function openActive(bedId){
 const b=bookingForBed(bedId);
-if(!b){toast('ไม่พบรายการนวด','error');return}
-selectedBooking=b;
+if(!b){
+toast('ไม่พบรายการนวด','error');
+return;
+}
 
+selectedBooking=b;
 const extras=b.extras||[];
 
 const available=S.employees.filter(e=>{
@@ -684,7 +939,8 @@ const busyJob=employeeBusy(e.id);
 return !busyJob||String(busyJob.id)===String(b.id);
 });
 
-modal('กำลังให้บริการ',`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
+modal('กำลังให้บริการ',
+`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
 `<div class="stat" style="margin-bottom:14px">
 <div class="stat-top" data-timer-label>${remaining(b)<0?'เวลาเกินกำหนด':'เวลาคงเหลือ'}</div>
 <strong class="timer ${remaining(b)<0?'overdue':''}" data-timer-id="${esc(b.id)}">${timerText(remaining(b))}</strong>
@@ -704,7 +960,6 @@ modal('กำลังให้บริการ',`${b.bedName} · ${b.customer
 <label>ส่วนลด (บาท)</label>
 <input id="jobDiscountEdit" type="number" min="0" value="${Number(b.discount||0)}">
 </div>
-
 <div class="field">
 <label>เพิ่มบริการ</label>
 <select id="extraService">
@@ -712,18 +967,13 @@ modal('กำลังให้บริการ',`${b.bedName} · ${b.customer
 ${S.services.filter(s=>s.active).map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${s.minutes} นาที</option>`).join('')}
 </select>
 </div>
-
 <div class="field">
 <label>หมอนวดสำหรับบริการเพิ่ม</label>
 <select id="extraEmployee">
-${available.map(e=>`
-<option value="${esc(e.id)}" ${String(e.id)===String(b.employeeId)?'selected':''}>
-${esc(e.name)}${String(e.id)===String(b.employeeId)?' (หมอนวดคนเดิม)':' (ว่าง)'}
-</option>`).join('')}
+${available.map(e=>`<option value="${esc(e.id)}" ${String(e.id)===String(b.employeeId)?'selected':''}>${esc(e.name)}${String(e.id)===String(b.employeeId)?' (หมอนวดคนเดิม)':' (ว่าง)'}</option>`).join('')}
 </select>
 <div class="small">เลือกหมอนวดคนเดิม หรือเปลี่ยนเป็นหมอนวดคนอื่นที่ว่างได้</div>
 </div>
-
 <div class="field">
 <label>ต่อเวลา</label>
 <select id="extendMinutes">
@@ -735,10 +985,10 @@ ${esc(e.name)}${String(e.id)===String(b.employeeId)?' (หมอนวดคน�
 </select>
 </div>
 </div>`,
-
 `<button class="btn btn-light" onclick="saveDiscount()">บันทึกส่วนลด</button>
 <button class="btn btn-soft" onclick="addExtra()">เพิ่มบริการ / ต่อเวลา</button>
-<button class="btn btn-gold" onclick="openCheckout()">จบงาน / รับชำระ</button>`,true);
+<button class="btn btn-gold" onclick="openCheckout()">จบงาน / รับชำระ</button>`,
+true);
 
 updateTimers();
 }
@@ -748,11 +998,16 @@ const d=Number($('jobDiscountEdit').value||0);
 try{
 const r=await api('setBookingDiscount',{bookingId:selectedBooking.id,discount:d});
 if(!r.ok)throw Error(r.error||'บันทึกส่วนลดไม่สำเร็จ');
-closeModal();toast('บันทึกส่วนลดแล้ว');await refreshAll(true);
-}catch(e){toast(e.message,'error')}
+
+closeModal();
+toast('บันทึกส่วนลดแล้ว');
+await refreshAll(true);
+
+}catch(e){
+toast(e.message,'error');
+}
 }
 
-/* ปรับปรุง: ตรวจสอบหมอนวดก่อนเพิ่มบริการและต่อเวลา */
 async function addExtra(){
 if(!selectedBooking){
 toast('ไม่พบรายการนวด กรุณาปิดแล้วเปิดรายการใหม่','error');
@@ -817,7 +1072,7 @@ toast(e.message,'error');
 }
 }
 
-/* รับชำระเงิน: กด Spacebar เพื่อใส่ยอดสุทธิอัตโนมัติ */
+/* รับชำระเงิน: Spacebar ใส่ยอดสุทธิ */
 function openCheckout(){
 const b=selectedBooking;
 if(!b)return;
@@ -828,7 +1083,8 @@ const net=Math.max(0,gross-Number(b.discount||0));
 
 checkout={booking:b,gross,net};
 
-modal('รับชำระเงิน',`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
+modal('รับชำระเงิน',
+`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
 `<div class="stat">
 <div class="stat-top">ยอดชำระสุทธิ</div>
 <strong>${money(net)}</strong>
@@ -845,14 +1101,7 @@ modal('รับชำระเงิน',`${b.bedName} · ${b.customerName||'�
 
 <div class="field" id="cashField">
 <label>รับเงินสด</label>
-<input
-id="cashReceived"
-type="number"
-min="0"
-oninput="calcChange()"
-onkeydown="cashShortcut(event)"
-placeholder="กรอกจำนวนเงิน หรือกด Spacebar"
->
+<input id="cashReceived" type="number" min="0" oninput="calcChange()" onkeydown="cashShortcut(event)" placeholder="กรอกจำนวนเงิน หรือกด Spacebar">
 <div class="small">กด Spacebar เพื่อรับเงินพอดีอัตโนมัติ</div>
 </div>
 
@@ -860,25 +1109,20 @@ placeholder="กรอกจำนวนเงิน หรือกด Spacebar
 <span>เงินทอน</span>
 <b id="changeValue">0 ฿</b>
 </div>`,
-
 `<button class="btn btn-light" onclick="openActive('${esc(b.bedId)}')">ย้อนกลับ</button>
 <button class="btn btn-gold" id="checkoutBtn" onclick="confirmCheckout()">ยืนยันรับชำระ</button>`);
 
-setTimeout(()=>{
-$('cashReceived')?.focus();
-},100);
+setTimeout(()=>$('cashReceived')?.focus(),100);
 }
 
 function cashShortcut(event){
 if(event.code==='Space'||event.key===' '){
 event.preventDefault();
-
 if(!checkout)return;
 if($('paymentMethod').value!=='เงินสด')return;
 
 const input=$('cashReceived');
 input.value=checkout.net;
-
 calcChange();
 input.select();
 }
@@ -888,23 +1132,45 @@ function toggleCash(){
 $('cashField').classList.toggle('hidden',$('paymentMethod').value!=='เงินสด');
 calcChange();
 }
+
 function calcChange(){
 if(!checkout)return;
 const rec=Number($('cashReceived')?.value||0);
 $('changeValue').textContent=money(Math.max(0,rec-checkout.net));
 }
+
 async function confirmCheckout(){
 const btn=$('checkoutBtn');
+if(btn?.disabled)return;
+
 const method=$('paymentMethod').value;
 const received=method==='เงินสด'?Number($('cashReceived').value||0):checkout.net;
-if(method==='เงินสด'&&received<checkout.net){toast('จำนวนเงินที่รับยังไม่ครบยอดชำระ','error');return}
+
+if(method==='เงินสด'&&received<checkout.net){
+toast('จำนวนเงินที่รับยังไม่ครบยอดชำระ','error');
+return;
+}
+
 busy(btn,true);
+
 try{
-const r=await api('finishBooking',{bookingId:checkout.booking.id,paymentMethod:method,cashReceived:received});
+const r=await api('finishBooking',{
+bookingId:checkout.booking.id,
+paymentMethod:method,
+cashReceived:received
+});
+
 if(!r.ok)throw Error(r.error||'รับชำระไม่สำเร็จ');
-closeModal();toast('รับชำระเรียบร้อย เงินทอน '+money(r.changeAmount||0));await refreshAll(true);
-}catch(e){toast(e.message,'error')}
-finally{busy(btn,false)}
+
+closeModal();
+toast('รับชำระเรียบร้อย เงินทอน '+money(r.changeAmount||0));
+await refreshAll(true);
+
+}catch(e){
+toast(e.message,'error');
+}finally{
+busy(btn,false);
+}
 }
 
 function renderServices(){
@@ -916,13 +1182,16 @@ $('pageContent').innerHTML=`
 <tbody>${rows.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.category||'-')}</td><td>${Number(s.minutes)} นาที</td><td class="service-price">${money(s.price)}</td><td>${s.active?'เปิดใช้งาน':'ปิดใช้งาน'}</td><td><button class="switch ${s.active?'on':''}" onclick="toggleService('${esc(s.id)}',${!s.active})"></button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">ยังไม่มีบริการในฐานข้อมูล</td></tr>'}</tbody></table></div>
 <div class="small" style="margin-top:12px">หมายเหตุ: การเพิ่มหรือแก้ไขบริการให้จัดการผ่านฐานข้อมูลบริการที่เชื่อมต่อกับระบบ</div></div>`;
 }
+
 async function toggleService(id,active){
 try{
 const r=await api('setServiceActive',{serviceId:id,active});
 if(!r.ok)throw Error(r.error||'เปลี่ยนสถานะไม่สำเร็จ');
-toast('อัปเดตสถานะบริการแล้ว');await refreshAll(true);
+toast('อัปเดตสถานะบริการแล้ว');
+await refreshAll(true);
 }catch(e){toast(e.message,'error')}
 }
+
 function renderStaff(){
 const list=S.employees||[];
 $('pageContent').innerHTML=`
@@ -930,59 +1199,99 @@ $('pageContent').innerHTML=`
 <div class="panel"><div class="panel-head"><div><h3>รายชื่อพนักงาน</h3><p>พนักงานที่ปิดใช้งานจะไม่ปรากฏในหน้ารับลูกค้า</p></div><span class="small">${list.length} คน</span></div>
 <div class="employee-list">${list.map(e=>`<div class="employee-row"><div><strong>${esc(e.name)}</strong><small>${esc(e.type||'พนักงาน')} · ${esc(e.phone||'ไม่ระบุเบอร์โทร')}</small></div><div class="inline-actions"><span class="small">${e.active?'ทำงาน':'ปิดใช้งาน'}</span><button class="switch ${e.active?'on':''}" onclick="toggleEmployee('${esc(e.id)}',${!e.active})"></button></div></div>`).join('')||'<div class="empty">ยังไม่มีพนักงาน</div>'}</div></div>`;
 }
+
 function openAddEmployee(){
 modal('เพิ่มพนักงาน','กรอกข้อมูลพนักงานใหม่',
 `<div class="form-grid"><div class="field"><label>ชื่อพนักงาน</label><input id="empName" placeholder="ชื่อ - นามสกุล"></div><div class="field"><label>เบอร์โทรศัพท์</label><input id="empPhone" placeholder="เบอร์โทร"></div><div class="field"><label>ประเภท</label><select id="empType"><option>ประจำ</option><option>พาร์ตไทม์</option><option>พาร์ตเนอร์</option></select></div><div class="field"><label>เลขทะเบียน (ถ้ามี)</label><input id="empReg"></div></div>`,
 `<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold" id="empSave" onclick="saveEmployee()">บันทึกพนักงาน</button>`);
 }
+
 async function saveEmployee(){
 const name=$('empName').value.trim();
 if(!name){toast('กรุณากรอกชื่อพนักงาน','error');return}
-const btn=$('empSave');busy(btn,true);
+
+const btn=$('empSave');
+if(btn?.disabled)return;
+busy(btn,true);
+
 try{
-const r=await api('saveEmployee',{employee:{name,phone:$('empPhone').value.trim(),type:$('empType').value,registrationNo:$('empReg').value.trim()}});
-if(!r.ok)throw Error(r.error||'บันทึกไม่สำเร็จ');
-closeModal();toast('เพิ่มพนักงานแล้ว');await refreshAll(true);
-}catch(e){toast(e.message,'error')}
-finally{busy(btn,false)}
+const r=await api('saveEmployee',{
+employee:{
+name,
+phone:$('empPhone').value.trim(),
+type:$('empType').value,
+registrationNo:$('empReg').value.trim()
 }
+});
+
+if(!r.ok)throw Error(r.error||'บันทึกไม่สำเร็จ');
+
+closeModal();
+toast('เพิ่มพนักงานแล้ว');
+await refreshAll(true);
+
+}catch(e){
+toast(e.message,'error');
+}finally{
+busy(btn,false);
+}
+}
+
 async function toggleEmployee(id,active){
 try{
 const r=await api('setEmployeeActive',{employeeId:id,active});
 if(!r.ok)throw Error(r.error||'เปลี่ยนสถานะไม่สำเร็จ');
-toast('อัปเดตพนักงานแล้ว');await refreshAll(true);
+toast('อัปเดตพนักงานแล้ว');
+await refreshAll(true);
 }catch(e){toast(e.message,'error')}
 }
+
 function renderBeds(){
 const list=S.beds||[];
 $('pageContent').innerHTML=`
 <div class="page-head"><div><h1>จัดการเตียง</h1><p>เพิ่มและลบเตียงหรือห้องบริการ</p></div><button class="btn btn-gold" onclick="openAddBed()">＋ เพิ่มเตียง</button></div>
 <div class="panel"><div class="employee-list">${list.map(b=>`<div class="employee-row"><div><strong>${esc(b.name)}</strong><small>${esc(b.area||'ห้องหลัก')} · ${esc(b.status||'ว่าง')}</small></div><button class="btn btn-danger" onclick="deleteBed('${esc(b.id)}')" ${bookingForBed(b.id)?'disabled':''}>ลบเตียง</button></div>`).join('')||'<div class="empty">ยังไม่มีเตียง</div>'}</div></div>`;
 }
+
 function openAddBed(){
 modal('เพิ่มเตียง / ห้อง','ตั้งชื่อพื้นที่ให้บริการ',
 `<div class="form-grid"><div class="field"><label>ชื่อเตียง / ห้อง</label><input id="bedName" placeholder="เช่น เตียง 7"></div><div class="field"><label>พื้นที่</label><select id="bedArea"><option>ห้องหลัก</option><option>Aroma</option><option>VIP</option></select></div></div>`,
 `<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold" id="bedSave" onclick="saveBed()">บันทึก</button>`);
 }
+
 async function saveBed(){
 const name=$('bedName').value.trim();
 if(!name){toast('กรุณากรอกชื่อเตียง','error');return}
-const btn=$('bedSave');busy(btn,true);
+
+const btn=$('bedSave');
+if(btn?.disabled)return;
+busy(btn,true);
+
 try{
 const r=await api('saveBed',{bed:{name,area:$('bedArea').value}});
 if(!r.ok)throw Error(r.error||'บันทึกเตียงไม่สำเร็จ');
-closeModal();toast('เพิ่มเตียงแล้ว');await refreshAll(true);
-}catch(e){toast(e.message,'error')}
-finally{busy(btn,false)}
+
+closeModal();
+toast('เพิ่มเตียงแล้ว');
+await refreshAll(true);
+
+}catch(e){
+toast(e.message,'error');
+}finally{
+busy(btn,false);
 }
+}
+
 async function deleteBed(id){
 if(!confirm('ยืนยันลบเตียงนี้?'))return;
 try{
 const r=await api('deleteBed',{bedId:id});
 if(!r.ok)throw Error(r.error||'ลบเตียงไม่สำเร็จ');
-toast('ลบเตียงแล้ว');await refreshAll(true);
+toast('ลบเตียงแล้ว');
+await refreshAll(true);
 }catch(e){toast(e.message,'error')}
 }
+
 function renderPayout(){
 const list=S.services||[];
 $('pageContent').innerHTML=`
@@ -993,25 +1302,39 @@ $('pageContent').innerHTML=`
 <div class="panel"><div class="panel-head"><div><h3>ค่ามือเมื่อต่อเวลา</h3><p>กำหนดค่ามือเมื่อเพิ่มเวลาการนวด</p></div></div>
 <div class="form-grid"><div class="field"><label>30 นาที</label><input id="ext30" type="number" min="0" value="50"></div><div class="field"><label>60 นาที</label><input id="ext60" type="number" min="0" value="100"></div><div class="field"><label>90 นาที</label><input id="ext90" type="number" min="0" value="150"></div><div class="field"><label>120 นาที</label><input id="ext120" type="number" min="0" value="200"></div></div>
 <button class="btn btn-soft" style="margin-top:10px" onclick="saveExtension()">บันทึกค่ามือต่อเวลา</button></div>`;
+
 loadExtension();
 }
+
 async function savePayouts(){
 const obj={};
 document.querySelectorAll('[data-payout]').forEach(i=>obj[i.dataset.payout]=Number(i.value||0));
+
 try{
 const r=await api('saveServicePayouts',{servicePayouts:obj});
 if(!r.ok)throw Error(r.error||'บันทึกค่ามือไม่สำเร็จ');
-S.servicePayouts=obj;toast('บันทึกค่ามือเรียบร้อย');
+S.servicePayouts=obj;
+toast('บันทึกค่ามือเรียบร้อย');
 }catch(e){toast(e.message,'error')}
 }
+
 async function loadExtension(){
 try{
 const r=await api('getExtensionSettings');
-if(r.ok)['30','60','90','120'].forEach(k=>{if($('ext'+k))$('ext'+k).value=Number(r.rates?.[k]||0)});
+if(r.ok)['30','60','90','120'].forEach(k=>{
+if($('ext'+k))$('ext'+k).value=Number(r.rates?.[k]||0);
+});
 }catch(e){}
 }
+
 async function saveExtension(){
-const rates={30:Number($('ext30').value||0),60:Number($('ext60').value||0),90:Number($('ext90').value||0),120:Number($('ext120').value||0)};
+const rates={
+30:Number($('ext30').value||0),
+60:Number($('ext60').value||0),
+90:Number($('ext90').value||0),
+120:Number($('ext120').value||0)
+};
+
 try{
 const r=await api('saveExtensionSettings',{rates});
 if(!r.ok)throw Error(r.error||'บันทึกไม่สำเร็จ');
@@ -1021,22 +1344,28 @@ toast('บันทึกค่ามือต่อเวลาแล้ว');
 
 async function renderReport(){
 const p=$('pageContent');
+
 p.innerHTML=`
 <div class="page-head"><div><h1>รายงานรายได้</h1><p>ตรวจสอบยอดรับชำระ ส่วนลด และค่ามือพนักงาน</p></div></div>
 <div class="panel"><div class="form-grid">
 <div class="field"><label>ช่วงรายงาน</label><select id="reportPeriod" onchange="loadReport()"><option value="day" ${reportPeriod==='day'?'selected':''}>รายวัน</option><option value="month" ${reportPeriod==='month'?'selected':''}>รายเดือน</option><option value="year" ${reportPeriod==='year'?'selected':''}>รายปี</option></select></div>
 <div class="field"><label>วันที่อ้างอิง</label><input id="reportDate" type="date" value="${esc(reportDate)}" onchange="loadReport()"></div>
 </div><div id="reportResult" class="muted">กำลังโหลดรายงาน...</div></div>`;
+
 await loadReport();
 }
+
 async function loadReport(){
 reportPeriod=$('reportPeriod').value;
 reportDate=$('reportDate').value;
+
 const box=$('reportResult');
 box.textContent='กำลังโหลดรายงาน...';
+
 try{
 const r=await api('report',{period:reportPeriod,dateKey:reportDate});
 if(!r.ok)throw Error(r.error||'โหลดรายงานไม่สำเร็จ');
+
 box.innerHTML=`
 <div class="grid stats" style="margin-top:15px">
 <div class="stat"><div class="stat-top">ยอดรับสุทธิ</div><strong>${money(r.total)}</strong></div>
@@ -1052,23 +1381,35 @@ box.innerHTML=`
 <div class="panel-head"><div><h3>รายละเอียดการชำระ</h3><p>${esc(r.label||'')}</p></div></div>
 <div class="table-wrap"><table><thead><tr><th>เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>พนักงาน</th><th>ยอดสุทธิ</th><th>วิธีชำระ</th></tr></thead>
 <tbody>${(r.details||[]).map(x=>`<tr><td>${x.paidAt?new Date(x.paidAt).toLocaleString('th-TH'):'-'}</td><td>${esc(x.customerName)}</td><td>${esc(x.serviceName)}</td><td>${esc(x.employeeName)}</td><td><b>${money(x.net)}</b></td><td>${esc(x.paymentMethod)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">ไม่มีรายการในช่วงนี้</td></tr>'}</tbody></table></div></div>`;
-}catch(e){box.innerHTML=`<div class="empty" style="color:var(--red)">${esc(e.message)}</div>`}
+
+}catch(e){
+box.innerHTML=`<div class="empty" style="color:var(--red)">${esc(e.message)}</div>`;
+}
 }
 
 /* Restore session */
 (async function boot(){
+
 if(sessionStorage.getItem('hana_token')){
+
 try{
+
 $('loginScreen').classList.add('hidden');
 $('app').classList.remove('hidden');
+
 await refreshAll();
 showPage('dashboard');
 startLoops();
+
 }catch(e){
+
 $('app').classList.add('hidden');
 $('loginScreen').classList.remove('hidden');
+
 }
+
 }
+
 })();
 </script>
 </body>
