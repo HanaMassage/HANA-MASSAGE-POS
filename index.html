@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#173f32">
-<title>NICHA SPA | Management</title>
+<title>HANA Massage | Management</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
@@ -641,7 +641,7 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
 }
 
 /* =========================================
-   NICHA SPA - PREMIUM COLOR REFRESH
+   HANA Massage - PREMIUM COLOR REFRESH
    ========================================= */
 
 .stats .stat-card {
@@ -1053,7 +1053,7 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
   .bed-grid { grid-template-columns:1fr; }
 }
 
-/* NICHA SPA - STAFF SERVICE PAYOUT EDITOR */
+/* HANA Massage - STAFF SERVICE PAYOUT EDITOR */
 .payout-help{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 14px}
 .payout-list{display:grid;gap:10px}
 .payout-row{display:grid;grid-template-columns:minmax(0,1.5fr) auto minmax(110px,.7fr);gap:10px;align-items:center;padding:12px;border:1px solid var(--border);border-radius:12px;background:#fff}
@@ -1085,7 +1085,7 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
 .service-status.on{color:#23845d}.service-status.off{color:#9a6a36}
 
 @media(max-width:700px){.sidebar nav{overflow-x:auto;gap:2px}.nav-btn{min-width:58px}}
-/* NICHA SPA: เลื่อนเมนูด้านซ้ายขึ้น-ลง */
+/* HANA Massage: เลื่อนเมนูด้านซ้ายขึ้น-ลง */
 .sidebar {
   height:100vh;
   height:100dvh;
@@ -1232,7 +1232,7 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
 <section id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="logo-mark">N</div>
-    <div class="login-title">NICHA SPA</div>
+    <div class="login-title">HANA Massage</div>
     <div class="login-sub">MASSAGE & REVENUE MANAGEMENT</div>
     <div class="field">
       <input id="pin" type="password" placeholder="กรอกรหัสผู้ดูแล">
@@ -1246,7 +1246,7 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
 <div id="app" class="app hidden">
   <aside class="sidebar">
     <div class="side-brand">
-      <strong>NICHA</strong>
+      <strong>HANA</strong>
       <span>SPA MANAGEMENT</span>
     </div>
 
@@ -1264,7 +1264,7 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
       <button class="nav-btn" data-page="staff-ccenter" onclick="showPage('staff-ccenter')"><span class="nav-icon">♙</span>ศูนย์จัดการพนักงาน</button>
     </nav>
 
-    <div class="side-bottom">NICHA SPA · PREMIUM CARE</div>
+    <div class="side-bottom">HANA Massage · PREMIUM CARE</div>
   </aside>
 
   <main class="main">
@@ -1518,7 +1518,7 @@ td { padding:13px;border-bottom:1px solid var(--border);font-size:13px; }
 <div id="toast" class="toast hidden"></div>
 
 <script>
-const API_URL='https://script.google.com/macros/s/AKfycbyYu1ndQ7ruRw980iyVuR5mOYTXM5RvisY_Yy9e3aZlQ54Urn7kcRq9h1_mICsweJuXkg/exec';
+const API_URL='https://script.google.com/macros/s/AKfycbzkrUYV_SZEpU4BEeRii2pGtctZiYwiO1Ae7oKZ8FaPyNHH3B8h385v_I59nDm1Rg/exec';
 
 let state={
   beds:[],
@@ -1537,7 +1537,7 @@ let pendingDeleteBed=null;
 
 
 async function api(action,data={}) {
-  const token=sessionStorage.getItem('nicha_token')||'';
+  const token=sessionStorage.getItem('hana_token')||'';
 
   const response=await fetch(API_URL,{
     method:'POST',
@@ -1570,7 +1570,7 @@ async function login() {
 
     if(!result.ok) throw new Error(result.error||'เข้าสู่ระบบไม่สำเร็จ');
 
-    sessionStorage.setItem('nicha_token',result.token);
+    sessionStorage.setItem('hana_token',result.token);
 
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('app').classList.remove('hidden');
@@ -1593,7 +1593,7 @@ async function logout() {
     console.warn(err);
   }
 
-  sessionStorage.removeItem('nicha_token');
+  sessionStorage.removeItem('hana_token');
   document.getElementById('app').classList.add('hidden');
   document.getElementById('loginScreen').classList.remove('hidden');
   document.getElementById('pin').value='';
@@ -1727,7 +1727,7 @@ async function saveExtensionSettings(){
   catch(e){notify(e.message,'error');} finally {btn.disabled=false;btn.textContent='บันทึกการตั้งค่า';}
 }
 
-// เปิด NICHA CRM Staff Center ภายในหน้า NICHA SPA Management
+// เปิด HANA Massage Staff Center ภายในหน้า HANA Massage Management
 function renderStaffCenter() {
   const container=document.getElementById('pageContent');
   const staffCenterUrl='https://jifenii11-cell.github.io/nicha-crm/staff-center.html';
@@ -1736,7 +1736,7 @@ function renderStaffCenter() {
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
       <div>
         <h2 style="margin:0;color:var(--green)">ศูนย์จัดการพนักงาน</h2>
-        <p style="margin:4px 0 0;color:var(--muted)">NICHA CRM · Staff Management Center</p>
+        <p style="margin:4px 0 0;color:var(--muted)">HANA Massage · Staff Management Center</p>
       </div>
       <button class="btn btn-light" type="button" onclick="window.open('${staffCenterUrl}','_blank','noopener')">
         เปิดในหน้าต่างใหม่ ↗
@@ -1745,7 +1745,7 @@ function renderStaffCenter() {
     <div style="height:calc(100vh - 190px);min-height:650px;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)">
       <iframe
         src="${staffCenterUrl}"
-        title="NICHA CRM Staff Center"
+        title="HANA Massage Staff Center"
         style="display:block;width:100%;height:100%;border:0;background:#fff"
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin">
@@ -1839,7 +1839,7 @@ function exportElectricityExcel(){
   const headers=['วัน/เดือน/ปี ค.ศ.','มิเตอร์','หน่วยละ','จำนวนที่ใช้','ผลรวม'];
   const lines=[headers,...(electricityCache.readings||[]).map(r=>[electricityDateLabel(r.readingDate),r.meterValue,r.unitPrice,r.unitsUsed,r.amount])];
   const csv='\ufeff'+lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='NICHA-SPA-Electricity-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url);
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='HANA-Massage-Electricity-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url);
 }
 
 function renderBooking() {
@@ -1847,8 +1847,8 @@ function renderBooking() {
   container.innerHTML=`
     <div style="background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)">
       <iframe
-        src="NICHA-SPA-BOOKING.html"
-        title="NICHA SPA Booking Calendar"
+        src="HANA-Massage-BOOKING.html"
+        title="HANA Massage Booking Calendar"
         style="display:block;width:100%;height:calc(100vh - 125px);min-height:760px;border:0;background:#f4f5f1"
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -1955,7 +1955,7 @@ function renderDashboard() {
 
   document.getElementById('pageContent').innerHTML=`
     <div class="welcome">
-      <h2>Welcome to NICHA SPA</h2>
+      <h2>Welcome to HANA Massage</h2>
       <p>บริหารจัดการร้านนวดของคุณอย่างสวยงามและเป็นระบบ</p>
     </div>
 
@@ -3271,7 +3271,7 @@ async function renderReport() {
   });
 })();
 
-/* AUTO REFRESH ทุกหน้าของระบบ NICHA SPA */
+/* AUTO REFRESH ทุกหน้าของระบบ HANA Massage */
 // ตรวจข้อมูลจาก Apps Script ทุก 2 วินาที โดยไม่รีโหลดทั้งหน้าเว็บ
 // วาดเฉพาะหน้าปัจจุบันเมื่อข้อมูลเปลี่ยน และไม่รบกวนขณะเปิด Popup/กำลังกรอกข้อมูล
 let liveShopSyncBusy=false;
@@ -3293,7 +3293,7 @@ function isUserEditing() {
   );
 }
 async function syncShopLive() {
-  if(liveShopSyncBusy || document.hidden || !sessionStorage.getItem('nicha_token')) return;
+  if(liveShopSyncBusy || document.hidden || !sessionStorage.getItem('hana_token')) return;
   if(backgroundRefreshPromise || isUserEditing()) return;
 
   // ไม่อัปเดตทับหน้าต่าง Popup ที่ผู้ใช้กำลังใช้งาน
@@ -3340,7 +3340,7 @@ window.addEventListener('focus',()=>syncShopLive());
 
 // รองรับสัญญาณจากหน้า Booking ที่ฝังอยู่ใน iframe (หากมีการส่ง postMessage)
 window.addEventListener('message',event=>{
-  if(event.data && event.data.type==='NICHA_BOOKING_PREPARED') {
+  if(event.data && event.data.type==='HANA_BOOKING_PREPARED') {
     refreshAfterAction();
   }
 });
