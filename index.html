@@ -1209,11 +1209,52 @@ busy(btn,false);
 function renderServices(){
 const rows=S.services||[];
 $('pageContent').innerHTML=`
-<div class="page-head"><div><h1>รายการบริการ</h1><p>จัดการสถานะบริการและตรวจสอบราคา / ระยะเวลา</p></div><button class="btn btn-light" onclick="refreshAll()">↻ รีเฟรช</button></div>
-<div class="panel"><div class="panel-head"><div><h3>บริการทั้งหมด</h3><p>รายการบริการที่ใช้ในหน้ารับลูกค้าและคิดเงิน</p></div><span class="small">${rows.length} รายการ</span></div>
-<div class="table-wrap"><table><thead><tr><th>ชื่อบริการ</th><th>หมวดหมู่</th><th>เวลา</th><th>ราคา</th><th>สถานะ</th><th>เปิด / ปิด</th></tr></thead>
-<tbody>${rows.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.category||'-')}</td><td>${Number(s.minutes)} นาที</td><td class="service-price">${money(s.price)}</td><td>${s.active?'เปิดใช้งาน':'ปิดใช้งาน'}</td><td><button class="switch ${s.active?'on':''}" onclick="toggleService('${esc(s.id)}',${!s.active})"></button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">ยังไม่มีบริการในฐานข้อมูล</td></tr>'}</tbody></table></div>
-<div class="small" style="margin-top:12px">หมายเหตุ: การเพิ่มหรือแก้ไขบริการให้จัดการผ่านฐานข้อมูลบริการที่เชื่อมต่อกับระบบ</div></div>`;
+<div class="page-head"><div><h1>จัดการรายการบริการ</h1><p>เพิ่ม แก้ไข ลบ และเปิด–ปิดบริการที่ใช้ในหน้ารับลูกค้า</p></div><div class="actions"><button class="btn btn-light" onclick="refreshAll()">↻ รีเฟรช</button><button class="btn btn-gold" onclick="openServiceForm()">＋ เพิ่มบริการ</button></div></div>
+<div class="panel"><div class="panel-head"><div><h3>บริการทั้งหมด</h3><p>ข้อมูลจะบันทึกลง Google Sheets ทันที</p></div><span class="small">${rows.length} รายการ</span></div>
+<div class="table-wrap"><table><thead><tr><th>ชื่อบริการ</th><th>หมวดหมู่</th><th>เวลา</th><th>ราคา</th><th>สถานะ</th><th>เปิด / ปิด</th><th>จัดการ</th></tr></thead>
+<tbody>${rows.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.category||'-')}</td><td>${Number(s.minutes)} นาที</td><td class="service-price">${money(s.price)}</td><td>${s.active?'เปิดใช้งาน':'ปิดใช้งาน'}</td><td><button class="switch ${s.active?'on':''}" title="${s.active?'ปิดบริการ':'เปิดบริการ'}" onclick="toggleService('${esc(s.id)}',${!s.active})"></button></td><td><div class="inline-actions"><button class="btn btn-soft" onclick="openServiceForm('${esc(s.id)}')">แก้ไข</button><button class="btn btn-danger" onclick="deleteService('${esc(s.id)}')">ลบ</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="muted">ยังไม่มีบริการ กด “เพิ่มบริการ” เพื่อเริ่มต้น</td></tr>'}</tbody></table></div>
+<div class="small" style="margin-top:12px">การลบบริการจะไม่ลบประวัติการนวดหรือรายการรับเงินเก่าที่บันทึกไปแล้ว</div></div>`;
+}
+
+function openServiceForm(id=''){
+const service=(S.services||[]).find(x=>String(x.id)===String(id));
+const editing=!!service;
+const body=`<div class="form-grid">
+<div class="field full"><label>ชื่อบริการ *</label><input id="serviceName" maxlength="120" placeholder="เช่น นวดไทยเพื่อสุขภาพ" value="${esc(service?.name||'')}"></div>
+<div class="field"><label>หมวดหมู่</label><input id="serviceCategory" maxlength="80" placeholder="เช่น นวดไทย / นวดน้ำมัน" value="${esc(service?.category||'')}"></div>
+<div class="field"><label>ระยะเวลา (นาที) *</label><input id="serviceMinutes" type="number" min="1" step="1" value="${Number(service?.minutes||60)}"></div>
+<div class="field"><label>ราคา (บาท) *</label><input id="servicePrice" type="number" min="0" step="1" value="${Number(service?.price||0)}"></div>
+<div class="field"><label>สถานะ</label><select id="serviceActive"><option value="true" ${!service||service.active?'selected':''}>เปิดใช้งาน</option><option value="false" ${service&&!service.active?'selected':''}>ปิดใช้งาน</option></select></div>
+</div>`;
+modal(editing?'แก้ไขบริการ':'เพิ่มบริการ','กรอกข้อมูลบริการของร้าน',body,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold" id="saveServiceBtn" onclick="saveService('${esc(service?.id||'')}')">บันทึกบริการ</button>`);
+}
+
+async function saveService(id=''){
+const name=$('serviceName')?.value.trim()||'';
+const category=$('serviceCategory')?.value.trim()||'';
+const minutes=Number($('serviceMinutes')?.value);
+const price=Number($('servicePrice')?.value);
+const active=$('serviceActive')?.value==='true';
+if(!name){toast('กรุณากรอกชื่อบริการ','error');return;}
+if(!Number.isInteger(minutes)||minutes<1){toast('ระยะเวลาต้องเป็นตัวเลขตั้งแต่ 1 นาทีขึ้นไป','error');return;}
+if(!Number.isFinite(price)||price<0){toast('กรุณาระบุราคาให้ถูกต้อง','error');return;}
+const btn=$('saveServiceBtn');busy(btn,true,'กำลังบันทึก...');
+try{
+const r=await api('saveService',{service:{id,name,category,minutes,price,active}});
+if(!r.ok)throw Error(r.error||'บันทึกบริการไม่สำเร็จ');
+closeModal();toast(id?'แก้ไขบริการเรียบร้อย':'เพิ่มบริการเรียบร้อย');await refreshAll(true);
+}catch(e){toast(e.message,'error');}finally{busy(btn,false);}
+}
+
+async function deleteService(id){
+const service=(S.services||[]).find(x=>String(x.id)===String(id));
+if(!service)return;
+if(!confirm('ยืนยันลบบริการ “'+service.name+'” ?\nประวัติการนวดและรายการรับเงินเดิมจะยังคงอยู่'))return;
+try{
+const r=await api('deleteService',{serviceId:id});
+if(!r.ok)throw Error(r.error||'ลบบริการไม่สำเร็จ');
+toast('ลบบริการเรียบร้อย');await refreshAll(true);
+}catch(e){toast(e.message,'error');}
 }
 
 async function toggleService(id,active){
