@@ -240,6 +240,31 @@ max-width:min(420px,calc(100vw - 40px));font-size:13px
 .loading{opacity:.7;pointer-events:none}
 .search{max-width:260px}
 
+/* Staff status popup */
+.staff-click-row{cursor:pointer;transition:.15s}
+.staff-click-row:hover{border-color:var(--gold2);background:#faf7f0}
+.staff-status{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;border-radius:30px;font-size:11px;font-weight:750;white-space:nowrap}
+.staff-status-free{background:#e5f2e9;color:#28764d}
+.staff-status-busy{background:#fae9e7;color:#a63e38}
+.staff-status-off{background:#efede9;color:#77736b}
+.staff-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.staff-status-card{min-width:0;min-height:142px;padding:12px 9px;border:1px solid var(--line);border-radius:14px;background:#fffefa;text-align:left;display:flex;flex-direction:column;gap:7px;color:var(--ink)}
+.staff-status-card:hover{border-color:var(--gold);background:#fbf7ef}
+.staff-card-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.staff-status-card strong{font-size:13px;overflow-wrap:anywhere}
+.staff-status-card small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.staff-status-card .staff-job-summary{line-height:1.4}
+.staff-detail-card{text-align:center;padding:8px 0}
+.staff-detail-avatar{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);color:#947849;font-size:25px;font-weight:750}
+.staff-detail-card h3{margin:0;font-size:19px}
+.staff-detail-card>p{margin:5px 0 12px;color:var(--muted);font-size:12px}
+.staff-detail-line{display:flex;justify-content:space-between;gap:12px;text-align:left;padding:13px 2px;border-bottom:1px solid var(--line);font-size:12px}
+.staff-detail-line span{color:var(--muted)}
+.staff-detail-line strong{text-align:right;overflow-wrap:anywhere}
+.staff-call{margin:12px auto;min-width:150px;text-decoration:none}
+.staff-current-job{margin-top:12px;padding:12px;border-radius:12px;background:var(--red-soft);display:grid;gap:5px;text-align:left;font-size:12px;color:#8d423d}
+.staff-current-job small{color:#9b625d}
+
 /* iPad Portrait */
 @media(min-width:721px) and (max-width:900px){
 .sidebar{
@@ -275,6 +300,13 @@ padding:5px 2px;font-size:11px;min-height:52px
 
 /* Mobile */
 @media(max-width:720px){
+.staff-status-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.staff-status-card{min-height:130px;padding:9px 7px}
+.staff-status-card strong{font-size:11px}
+.staff-status-card .staff-status{font-size:9px;padding:4px 7px}
+.staff-click-row{gap:8px;padding:10px}
+.staff-click-row .inline-actions{gap:5px}
+.staff-click-row .staff-status{font-size:9px;padding:4px 7px}
 .sidebar{
 width:100%;height:calc(62px + env(safe-area-inset-bottom));
 inset:auto 0 0;padding:5px 8px max(5px,env(safe-area-inset-bottom));
@@ -1195,9 +1227,63 @@ await refreshAll(true);
 function renderStaff(){
 const list=S.employees||[];
 $('pageContent').innerHTML=`
-<div class="page-head"><div><h1>พนักงาน</h1><p>จัดการรายชื่อหมอนวดและสถานะการทำงาน</p></div><button class="btn btn-gold" onclick="openAddEmployee()">＋ เพิ่มพนักงาน</button></div>
-<div class="panel"><div class="panel-head"><div><h3>รายชื่อพนักงาน</h3><p>พนักงานที่ปิดใช้งานจะไม่ปรากฏในหน้ารับลูกค้า</p></div><span class="small">${list.length} คน</span></div>
-<div class="employee-list">${list.map(e=>`<div class="employee-row"><div><strong>${esc(e.name)}</strong><small>${esc(e.type||'พนักงาน')} · ${esc(e.phone||'ไม่ระบุเบอร์โทร')}</small></div><div class="inline-actions"><span class="small">${e.active?'ทำงาน':'ปิดใช้งาน'}</span><button class="switch ${e.active?'on':''}" onclick="toggleEmployee('${esc(e.id)}',${!e.active})"></button></div></div>`).join('')||'<div class="empty">ยังไม่มีพนักงาน</div>'}</div></div>`;
+<div class="page-head"><div><h1>พนักงาน</h1><p>แตะรายชื่อพนักงานเพื่อดูเบอร์โทรและสถานะว่าง / ไม่ว่าง</p></div><div class="actions"><button class="btn btn-light" onclick="openStaffStatusModal()">ดูสถานะหมอนวด</button><button class="btn btn-gold" onclick="openAddEmployee()">＋ เพิ่มพนักงาน</button></div></div>
+<div class="panel"><div class="panel-head"><div><h3>รายชื่อพนักงาน</h3><p>แตะที่แถวรายชื่อเพื่อดูรายละเอียดและงานที่กำลังรับผิดชอบ</p></div><span class="small">${list.length} คน</span></div>
+<div class="employee-list">${list.map(e=>{
+const job=employeeBusy(e.id);
+const status=!e.active?'ปิดใช้งาน':job?'ไม่ว่าง':'ว่าง';
+const statusClass=!e.active?'staff-status-off':job?'staff-status-busy':'staff-status-free';
+return `<div class="employee-row staff-click-row" role="button" tabindex="0" onclick="openStaffDetail('${esc(e.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStaffDetail('${esc(e.id)}')}">
+<div><strong>${esc(e.name)}</strong><small>${esc(e.type||'พนักงาน')} · ${esc(e.phone||'ไม่ระบุเบอร์โทร')}</small></div>
+<div class="inline-actions"><span class="staff-status ${statusClass}">${status}</span><button class="switch ${e.active?'on':''}" title="${e.active?'ปิดใช้งาน':'เปิดใช้งาน'}" onclick="event.stopPropagation();toggleEmployee('${esc(e.id)}',${!e.active})"></button></div>
+</div>`;
+}).join('')||'<div class="empty">ยังไม่มีพนักงาน</div>'}</div></div>`;
+}
+
+function staffJobText(job){
+if(!job)return 'ไม่มีรายการงานในขณะนี้';
+const state=job.status==='เตรียมไว้'?'เตรียมรับลูกค้า':'กำลังนวด';
+return `${state} · ${job.bedName||'ไม่ระบุเตียง'} · ${job.serviceName||'ไม่ระบุบริการ'}`;
+}
+
+function openStaffDetail(id){
+const e=S.employees.find(x=>String(x.id)===String(id));
+if(!e)return;
+const job=employeeBusy(e.id);
+const status=!e.active?'ปิดใช้งาน':job?'ไม่ว่าง':'ว่าง';
+const statusClass=!e.active?'staff-status-off':job?'staff-status-busy':'staff-status-free';
+const phone=String(e.phone||'').trim();
+modal('ข้อมูลพนักงาน',esc(e.name||'พนักงาน'),
+`<div class="staff-detail-card">
+<div class="staff-detail-avatar">${esc((e.name||'?').charAt(0))}</div>
+<h3>${esc(e.name||'-')}</h3>
+<p>${esc(e.type||'พนักงาน')}</p>
+<span class="staff-status ${statusClass}">${status}</span>
+<div class="staff-detail-line"><span>เบอร์โทรศัพท์</span><strong>${esc(phone||'ไม่ได้ระบุ')}</strong></div>
+${phone?`<a class="btn btn-light staff-call" href="tel:${esc(phone)}">โทรหาพนักงาน</a>`:''}
+<div class="staff-detail-line"><span>สถานะงาน</span><strong>${esc(staffJobText(job))}</strong></div>
+${job?`<div class="staff-current-job"><b>${job.status==='เตรียมไว้'?'รายการเตรียมไว้':'กำลังให้บริการ'}</b><span>${esc(job.bedName||'-')} · ${esc(job.serviceName||'-')}</span><small>ลูกค้า: ${esc(job.customerName||'ลูกค้าทั่วไป')}</small></div>`:''}
+</div>`,
+`<button class="btn btn-light" onclick="closeModal()">ปิด</button>`,true);
+}
+
+function openStaffStatusModal(){
+const list=S.employees||[];
+const cards=list.map(e=>{
+const job=employeeBusy(e.id);
+const status=!e.active?'ปิดใช้งาน':job?'ไม่ว่าง':'ว่าง';
+const cls=!e.active?'staff-status-off':job?'staff-status-busy':'staff-status-free';
+const phone=String(e.phone||'').trim();
+return `<button type="button" class="staff-status-card" onclick="openStaffDetail('${esc(e.id)}')">
+<span class="staff-card-top"><span class="emp-avatar">${esc((e.name||'?').charAt(0))}</span><span class="staff-status ${cls}">${status}</span></span>
+<strong>${esc(e.name||'-')}</strong>
+<small>${phone?`โทร. ${esc(phone)}`:'ไม่ได้ระบุเบอร์โทร'}</small>
+<small class="staff-job-summary">${esc(staffJobText(job))}</small>
+</button>`;
+}).join('');
+modal('สถานะหมอนวด','รายชื่อ เบอร์โทร และสถานะการทำงานปัจจุบัน',
+`<div class="staff-status-grid">${cards||'<div class="empty">ยังไม่มีรายชื่อพนักงาน</div>'}</div>`,
+`<button class="btn btn-light" onclick="closeModal()">ปิด</button>`,true);
 }
 
 function openAddEmployee(){
