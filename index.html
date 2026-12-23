@@ -1,100 +1,983 @@
+
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8f7f3"><title>HANA Massage | Management</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f3">
+<title>HANA Massage | Management</title>
+
 <style>
-:root{--bg:#f5f0e6;--paper:#fffefa;--paper2:#f8f3e9;--gold:#a68a64;--gold2:#d8c3a5;--gold-soft:#f2eadc;--ink:#383a35;--muted:#827b70;--line:#e8dfd1;--green:#477b60;--green-soft:#e7f0e7;--red:#b84f49;--red-soft:#faece9;--orange:#b77c36;--orange-soft:#fbf1e2;--shadow:0 8px 28px rgba(52,46,35,.06);--radius:17px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Thai",Tahoma,sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
-#loginScreen{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 20% 10%,#fff 0,#f7f4ed 45%,#f0ece3 100%)}.login-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:26px;padding:36px;box-shadow:0 24px 70px #5b4a2b18;text-align:center}.brand-mark{width:58px;height:58px;margin:0 auto 14px;border:1px solid var(--gold2);border-radius:18px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:30px}.login-card h1{font:500 26px Georgia,serif;letter-spacing:.5px;margin:0}.login-card p{color:var(--muted);margin:8px 0 26px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:12px;font-weight:650;color:#6f6b63}.field input,.field select,.field textarea,.control{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b9975b18}.btn{border:1px solid transparent;border-radius:11px;padding:10px 15px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}.btn:disabled{opacity:.55;cursor:wait}.btn-gold{background:linear-gradient(135deg,#c8ad7c,#a8874d);color:#fff;box-shadow:0 5px 14px #a8874d25}.btn-gold:hover{filter:brightness(.97)}.btn-light{background:#fff;border-color:var(--line);color:#555}.btn-soft{background:var(--gold-soft);color:#80683d;border-color:#eee3cf}.btn-danger{background:var(--red-soft);color:var(--red);border-color:#f0d7d4}.btn-green{background:var(--green-soft);color:var(--green)}.btn-block{width:100%}
-#app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:244px;background:#fff;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:12px;padding:2px 10px 25px}.brand .brand-mark{width:42px;height:42px;margin:0;border-radius:13px;font-size:23px}.brand strong{display:block;font:500 20px Georgia,serif;letter-spacing:.3px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.4px}.nav-label{padding:10px 12px 7px;color:#aaa398;font-size:10px;font-weight:700;letter-spacing:1.3px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#6f6b63;text-align:left;padding:12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button .ico{width:21px;text-align:center;color:#a18b62;font-size:17px}.nav button.active{background:var(--gold-soft);color:#7e6335}.nav button:hover:not(.active){background:#faf9f6}.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:16px 9px 0;display:flex;align-items:center;justify-content:space-between}.user-pill{display:flex;align-items:center;gap:9px}.avatar{width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:#927548;display:grid;place-items:center;font-weight:700}
-.main{margin-left:244px;min-height:100vh}.topbar{height:72px;background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:10}.topbar h2{font-size:17px;margin:0;font-weight:700}.topbar-right{display:flex;align-items:center;gap:12px}.live-dot{width:7px;height:7px;background:#55a47e;border-radius:50%;display:inline-block;margin-right:6px}.content{padding:28px 30px 44px;max-width:1600px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.page-head h1{font-size:23px;margin:0 0 5px;font-weight:700}.page-head p{margin:0;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card,.panel,.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.stat{padding:18px 19px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;border-radius:11px;background:var(--gold-soft);color:#947849;display:grid;place-items:center;font-size:17px}.stat strong{display:block;font-size:27px;margin-top:12px;font-weight:700;letter-spacing:-.5px}.stat small{color:var(--muted)}.panel{padding:20px;margin-bottom:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head h3{font-size:15px;margin:0}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.two-col{grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr)}.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}
-.bed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.bed-card{background:#fffefa;border:1px solid var(--line);border-radius:16px;padding:16px;min-height:170px;display:flex;flex-direction:column;gap:10px;transition:.15s}.bed-card:hover{border-color:#d6c49f;box-shadow:var(--shadow)}.bed-head{display:flex;justify-content:space-between;align-items:center}.bed-name{font-size:16px;font-weight:750}.tag{font-size:11px;padding:5px 9px;border-radius:20px;font-weight:700}.tag-free{background:#edf5ef;color:#428263}.tag-ready{background:var(--orange-soft);color:#a97732}.tag-live{background:#e4efe5;color:#3f7658}.bed-info{color:var(--muted);font-size:12px;line-height:1.6}.timer{font-variant-numeric:tabular-nums;font-size:27px;font-weight:750;letter-spacing:1px;color:#9b7943}.timer-label{font-size:10px;color:var(--muted);letter-spacing:1px}.timer.overdue{color:var(--red)!important}.bed-card.is-live{background:#edf5ed;border:1px solid #b9d2bd;box-shadow:0 5px 18px rgba(67,117,82,.08)}.bed-card.is-live .progress{background:#dce9dc}.bed-card.is-live .progress span{background:#6b9b76}.bed-actions{display:flex;gap:7px;margin-top:auto}.bed-actions .btn{flex:1;padding:8px 9px;font-size:12px}.progress{height:5px;background:#f0eee9;border-radius:9px;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,#d4c096,#a8874d);border-radius:9px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #ded8cb;border-radius:14px;background:#fff}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:12px 11px;border-bottom:1px solid #f0ede7;vertical-align:middle}th{font-size:11px;color:#928c80;background:#fbfaf7;font-weight:700;white-space:nowrap}td{font-size:13px}tbody tr:last-child td{border-bottom:0}.right{text-align:right}.service-price{font-weight:750;color:#8c7042}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#62a27f;margin-right:6px}.status-off{background:#c5c0b7}.inline-actions{display:flex;gap:6px;align-items:center}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-grid .full{grid-column:1/-1}.divider{height:1px;background:var(--line);margin:16px 0}.employee-list{display:grid;gap:9px}.employee-row{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#fbfaf7;border:1px solid #f0ede7;border-radius:12px}.employee-row strong{font-size:13px}.employee-row small{display:block;color:var(--muted);margin-top:3px}.switch{width:38px;height:22px;border-radius:20px;border:0;background:#d6d2ca;position:relative}.switch:after{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.15s}.switch.on{background:#b99a65}.switch.on:after{left:19px}
-.modal-backdrop{position:fixed;inset:0;background:#24221f70;z-index:50;display:grid;place-items:center;padding:16px}.modal{width:min(590px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 80px #0003}.modal.wide{width:min(760px,100%)}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.modal-head h3{margin:0;font-size:18px}.modal-head p{margin:4px 0;color:var(--muted);font-size:12px}.close{border:0;background:#f5f3ee;border-radius:9px;width:32px;height:32px;font-size:19px;color:#777}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.choice{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;text-align:left}.choice.selected{border-color:var(--gold);background:#fbf7ef}.choice strong{display:block}.choice small{color:var(--muted)}.toast{position:fixed;bottom:22px;right:22px;z-index:100;background:#30312f;color:#fff;padding:13px 17px;border-radius:12px;box-shadow:0 10px 35px #0002;max-width:min(420px,calc(100vw - 40px));font-size:13px}.toast.error{background:#9e4945}.toast.success{background:#39795d}.loading{opacity:.7;pointer-events:none}.search{max-width:260px}
-@media(max-width:1050px){.sidebar{width:210px}.main{margin-left:210px}.content{padding:22px}.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
-@media(max-width:720px){.sidebar{width:100%;height:62px;inset:auto 0 0;padding:5px 8px;border-right:0;border-top:1px solid var(--line);display:block}.brand,.nav-label,.sidebar-foot{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{flex:1;justify-content:center;flex-direction:column;gap:2px;padding:5px 2px;font-size:9px}.nav button .ico{font-size:17px}.main{margin:0;padding-bottom:62px}.topbar{height:58px;padding:0 16px}.content{padding:18px 14px 28px}.page-head{flex-direction:column}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.stat-top{font-size:10px}.stat-icon{width:29px;height:29px}.bed-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.bed-card{padding:12px;min-height:165px}.bed-name{font-size:14px}.timer{font-size:22px}.bed-actions{flex-direction:column}.bed-actions .btn{width:100%}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.modal{padding:17px}.choice-grid{grid-template-columns:1fr}.topbar-right .small{display:none}}
+:root{
+--bg:#f5f1e9;--paper:#fffefa;--paper2:#f8f4ec;
+--gold:#a68a64;--gold2:#d8c3a5;--gold-soft:#f2eadc;
+--ink:#383a35;--muted:#827b70;--line:#e8dfd1;
+--green:#477b60;--green-soft:#e7f0e7;
+--red:#b84f49;--red-soft:#faece9;
+--orange:#b77c36;--orange-soft:#fbf1e2;
+--shadow:0 8px 28px rgba(52,46,35,.06);
+--radius:17px
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Thai",Tahoma,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+#loginScreen{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 20% 10%,#fff 0,#f7f4ed 45%,#f0ece3 100%)}
+.login-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:26px;padding:36px;box-shadow:0 24px 70px #5b4a2b18;text-align:center}
+.brand-mark{width:58px;height:58px;margin:0 auto 14px;border:1px solid var(--gold2);border-radius:18px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:30px}
+.login-card h1{font:500 26px Georgia,serif;letter-spacing:.5px;margin:0}
+.login-card p{color:var(--muted);margin:8px 0 26px}
+.field{display:grid;gap:7px;margin:12px 0}
+.field label{font-size:12px;font-weight:650;color:#6f6b63}
+.field input,.field select,.field textarea,.control{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b9975b18}
+.btn{border:1px solid transparent;border-radius:11px;padding:10px 15px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn-gold{background:linear-gradient(135deg,#c8ad7c,#a8874d);color:#fff;box-shadow:0 5px 14px #a8874d25}
+.btn-light{background:#fff;border-color:var(--line);color:#555}
+.btn-soft{background:var(--gold-soft);color:#80683d;border-color:#eee3cf}
+.btn-danger{background:var(--red-soft);color:var(--red);border-color:#f0d7d4}
+.btn-green{background:var(--green-soft);color:var(--green)}
+.btn-block{width:100%}
+
+#app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:244px;background:#fff;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 10px 25px}
+.brand .brand-mark{width:42px;height:42px;margin:0;border-radius:13px;font-size:23px}
+.brand strong{display:block;font:500 20px Georgia,serif;letter-spacing:.3px}
+.brand small{color:var(--muted);font-size:10px;letter-spacing:1.4px}
+.nav-label{padding:10px 12px 7px;color:#aaa398;font-size:10px;font-weight:700;letter-spacing:1.3px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;color:#6f6b63;text-align:left;padding:12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:600}
+.nav button .ico{width:21px;text-align:center;color:#a18b62;font-size:17px}
+.nav button.active{background:var(--gold-soft);color:#7e6335}
+.nav button:hover:not(.active){background:#faf9f6}
+.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:16px 9px 0;display:flex;align-items:center;justify-content:space-between}
+.user-pill{display:flex;align-items:center;gap:9px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:#927548;display:grid;place-items:center;font-weight:700}
+.main{margin-left:244px;min-height:100vh}
+.topbar{height:72px;background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:10}
+.topbar h2{font-size:17px;margin:0;font-weight:700}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.live-dot{width:7px;height:7px;background:#55a47e;border-radius:50%;display:inline-block;margin-right:6px}
+.content{padding:28px 30px 44px;max-width:1600px;margin:auto}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.page-head h1{font-size:23px;margin:0 0 5px;font-weight:700}
+.page-head p{margin:0;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.card,.panel,.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:18px 19px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon{width:34px;height:34px;border-radius:11px;background:var(--gold-soft);color:#947849;display:grid;place-items:center;font-size:17px}
+.stat strong{display:block;font-size:27px;margin-top:12px;font-weight:700;letter-spacing:-.5px}
+.stat small{color:var(--muted)}
+.panel{padding:20px;margin-bottom:16px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.panel-head h3{font-size:15px;margin:0}
+.panel-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.two-col{grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr)}
+.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.bed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.bed-card{background:#fffefa;border:1px solid var(--line);border-radius:16px;padding:16px;min-height:170px;display:flex;flex-direction:column;gap:10px;transition:.15s}
+.bed-card:hover{border-color:#d6c49f;box-shadow:var(--shadow)}
+.bed-head{display:flex;justify-content:space-between;align-items:center}
+.bed-name{font-size:16px;font-weight:750}
+.tag{font-size:11px;padding:5px 9px;border-radius:20px;font-weight:700}
+.tag-free{background:#edf5ef;color:#428263}
+.tag-ready{background:var(--orange-soft);color:#a97732}
+.tag-live{background:#e4efe5;color:#3f7658}
+.bed-info{color:var(--muted);font-size:12px;line-height:1.6}
+.timer{font-variant-numeric:tabular-nums;font-size:27px;font-weight:750;letter-spacing:1px;color:#9b7943}
+.timer-label{font-size:10px;color:var(--muted);letter-spacing:1px}
+.timer.overdue{color:var(--green)!important}
+.bed-card.is-live{background:#edf5ed;border:1px solid #b9d2bd;box-shadow:0 5px 18px rgba(67,117,82,.08)}
+.bed-card.is-live .timer,.bed-card.is-live .timer.overdue{color:#397b50!important}
+.bed-card.is-live .progress{background:#dce9dc}
+.bed-card.is-live .progress span{background:#6b9b76}
+.bed-actions{display:flex;gap:7px;margin-top:auto}
+.bed-actions .btn{flex:1;padding:8px 9px;font-size:12px}
+.progress{height:5px;background:#f0eee9;border-radius:9px;overflow:hidden}
+.progress span{height:100%;display:block;background:linear-gradient(90deg,#d4c096,#a8874d);border-radius:9px}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #ded8cb;border-radius:14px;background:#fff}
+
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:12px 11px;border-bottom:1px solid #f0ede7;vertical-align:middle}
+th{font-size:11px;color:#928c80;background:#fbfaf7;font-weight:700;white-space:nowrap}
+td{font-size:13px}
+tbody tr:last-child td{border-bottom:0}
+.right{text-align:right}
+.service-price{font-weight:750;color:#8c7042}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#62a27f;margin-right:6px}
+.status-off{background:#c5c0b7}
+.inline-actions{display:flex;gap:6px;align-items:center}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form-grid .full{grid-column:1/-1}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.employee-list{display:grid;gap:9px}
+.employee-row{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#fbfaf7;border:1px solid #f0ede7;border-radius:12px}
+.employee-row strong{font-size:13px}
+.employee-row small{display:block;color:var(--muted);margin-top:3px}
+.switch{width:38px;height:22px;border-radius:20px;border:0;background:#d6d2ca;position:relative}
+.switch:after{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.15s}
+.switch.on{background:#b99a65}
+.switch.on:after{left:19px}
+
+/* Therapist board: 4 columns */
+.employee-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.employee-pick{min-width:0;min-height:88px;padding:13px 7px;border:1px solid var(--line);border-radius:13px;background:#fffefa;color:var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.15s}
+.employee-pick:hover:not(:disabled){border-color:var(--gold);background:#fbf7ef}
+.employee-pick.selected{border:2px solid var(--gold);background:#f5eddf;box-shadow:0 3px 12px #a8874d18}
+.employee-pick:disabled{opacity:.48;cursor:not-allowed;background:#f1efeb;border-color:#e6e2da}
+.emp-avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#f0e7d7;color:#947849;font-size:15px;font-weight:700}
+.employee-pick strong{font-size:12px;overflow-wrap:anywhere}
+.employee-pick small{font-size:10px;color:var(--muted)}
+.employee-pick:disabled small{color:var(--red)}
+.employee-picker-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.employee-picker-label label{font-size:12px;font-weight:650;color:#6f6b63}
+.employee-picker-label span{font-size:10px;color:var(--muted)}
+
+.modal-backdrop{position:fixed;inset:0;background:#24221f70;z-index:50;display:grid;place-items:center;padding:16px}
+.modal{width:min(590px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 80px #0003}
+.modal.wide{width:min(820px,100%)}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.modal-head h3{margin:0;font-size:18px}
+.modal-head p{margin:4px 0;color:var(--muted);font-size:12px}
+.close{border:0;background:#f5f3ee;border-radius:9px;width:32px;height:32px;font-size:19px;color:#777}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.choice{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;text-align:left}
+.choice.selected{border-color:var(--gold);background:#fbf7ef}
+.choice strong{display:block}
+.choice small{color:var(--muted)}
+.toast{position:fixed;bottom:22px;right:22px;z-index:100;background:#30312f;color:#fff;padding:13px 17px;border-radius:12px;box-shadow:0 10px 35px #0002;max-width:min(420px,calc(100vw - 40px));font-size:13px}
+.toast.error{background:#9e4945}
+.toast.success{background:#39795d}
+.loading{opacity:.7;pointer-events:none}
+.search{max-width:260px}
+
+@media(max-width:1050px){
+.sidebar{width:210px}.main{margin-left:210px}.content{padding:22px}
+.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+.sidebar{width:100%;height:62px;inset:auto 0 0;padding:5px 8px;border-right:0;border-top:1px solid var(--line);display:block}
+.brand,.nav-label,.sidebar-foot{display:none}
+.nav{display:flex;justify-content:space-around;gap:2px}
+.nav button{flex:1;justify-content:center;flex-direction:column;gap:2px;padding:5px 2px;font-size:9px}
+.nav button .ico{font-size:17px}
+.main{margin:0;padding-bottom:62px}
+.topbar{height:58px;padding:0 16px}
+.content{padding:18px 14px 28px}
+.page-head{flex-direction:column}
+.stats{gap:9px}
+.stat{padding:13px}
+.stat strong{font-size:22px}
+.stat-top{font-size:10px}
+.stat-icon{width:29px;height:29px}
+.bed-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.bed-card{padding:12px;min-height:165px}
+.bed-name{font-size:14px}
+.timer{font-size:22px}
+.bed-actions{flex-direction:column}
+.bed-actions .btn{width:100%}
+.panel{padding:15px}
+.form-grid{grid-template-columns:1fr}
+.form-grid .full{grid-column:auto}
+.modal{padding:17px}
+.choice-grid{grid-template-columns:1fr}
+.topbar-right .small{display:none}
+.employee-picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.employee-pick{min-height:78px;padding:8px 3px}
+.employee-pick strong{font-size:10px}
+.employee-pick small{font-size:9px}
+}
 </style>
 </head>
+
 <body>
 <section id="loginScreen">
- <div class="login-card"><div class="brand-mark">H</div><h1>HANA Massage</h1><p>PREMIUM MASSAGE MANAGEMENT</p>
-  <div class="field" style="text-align:left"><label for="pin">รหัสผู้ดูแล</label><input id="pin" type="password" inputmode="numeric" placeholder="กรอกรหัสผ่าน" onkeydown="if(event.key==='Enter')login()"></div>
-  <div id="loginError" class="small" style="color:var(--red);min-height:18px;margin:8px 0"></div><button id="loginBtn" class="btn btn-gold btn-block" onclick="login()">เข้าสู่ระบบ</button>
-  <div class="small" style="margin-top:18px">HANA Massage · Management System</div>
- </div>
-</section>
-<div id="app" class="hidden">
- <aside class="sidebar"><div class="brand"><div class="brand-mark">H</div><div><strong>HANA Massage</strong><small>MANAGEMENT</small></div></div>
-  <div class="nav-label">MAIN MENU</div><nav class="nav">
-   <button data-page="dashboard" class="active" onclick="showPage('dashboard')"><span class="ico">⌂</span>ภาพรวม</button>
-   <button data-page="floor" onclick="showPage('floor')"><span class="ico">▦</span>หน้าร้าน / เตียง</button>
-   <button data-page="services" onclick="showPage('services')"><span class="ico">✧</span>บริการ</button>
-   <button data-page="staff" onclick="showPage('staff')"><span class="ico">♙</span>พนักงาน</button>
-   <button data-page="beds" onclick="showPage('beds')"><span class="ico">▤</span>จัดการเตียง</button>
-   <button data-page="payout" onclick="showPage('payout')"><span class="ico">฿</span>ค่ามือพนักงาน</button>
-   <button data-page="report" onclick="showPage('report')"><span class="ico">▥</span>รายงาน</button>
-  </nav>
-  <div class="sidebar-foot"><div class="user-pill"><div class="avatar">H</div><div><b style="font-size:12px">ผู้ดูแลร้าน</b><div class="small">Administrator</div></div></div><button class="btn btn-light" onclick="logout()" title="ออกจากระบบ">ออก</button></div>
- </aside>
- <main class="main"><header class="topbar"><h2 id="topTitle">ภาพรวมร้าน</h2><div class="topbar-right"><span class="small"><i class="live-dot"></i>เชื่อมต่อระบบ</span><button class="btn btn-light" onclick="refreshAll()">↻ <span class="small">รีเฟรช</span></button></div></header><div id="pageContent" class="content"></div></main>
+<div class="login-card">
+<div class="brand-mark">H</div>
+<h1>HANA Massage</h1>
+<p>PREMIUM MASSAGE MANAGEMENT</p>
+<div class="field" style="text-align:left">
+<label for="pin">รหัสผู้ดูแล</label>
+<input id="pin" type="password" inputmode="numeric" placeholder="กรอกรหัสผ่าน" onkeydown="if(event.key==='Enter')login()">
 </div>
-<div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
+<div id="loginError" class="small" style="color:var(--red);min-height:18px;margin:8px 0"></div>
+<button id="loginBtn" class="btn btn-gold btn-block" onclick="login()">เข้าสู่ระบบ</button>
+<div class="small" style="margin-top:18px">HANA Massage · Management System</div>
+</div>
+</section>
+
+<div id="app" class="hidden">
+<aside class="sidebar">
+<div class="brand">
+<div class="brand-mark">H</div>
+<div><strong>HANA Massage</strong><small>MANAGEMENT</small></div>
+</div>
+<div class="nav-label">MAIN MENU</div>
+<nav class="nav">
+<button data-page="dashboard" class="active" onclick="showPage('dashboard')"><span class="ico">⌂</span>ภาพรวม</button>
+<button data-page="floor" onclick="showPage('floor')"><span class="ico">▦</span>หน้าร้าน / เตียง</button>
+<button data-page="services" onclick="showPage('services')"><span class="ico">✧</span>บริการ</button>
+<button data-page="staff" onclick="showPage('staff')"><span class="ico">♙</span>พนักงาน</button>
+<button data-page="beds" onclick="showPage('beds')"><span class="ico">▤</span>จัดการเตียง</button>
+<button data-page="payout" onclick="showPage('payout')"><span class="ico">฿</span>ค่ามือพนักงาน</button>
+<button data-page="report" onclick="showPage('report')"><span class="ico">▥</span>รายงาน</button>
+</nav>
+<div class="sidebar-foot">
+<div class="user-pill"><div class="avatar">H</div><div><b style="font-size:12px">ผู้ดูแลร้าน</b><div class="small">Administrator</div></div></div>
+<button class="btn btn-light" onclick="logout()" title="ออกจากระบบ">ออก</button>
+</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<h2 id="topTitle">ภาพรวมร้าน</h2>
+<div class="topbar-right">
+<span class="small"><i class="live-dot"></i>เชื่อมต่อระบบ</span>
+<button class="btn btn-light" onclick="refreshAll()">↻ <span class="small">รีเฟรช</span></button>
+</div>
+</header>
+<div id="pageContent" class="content"></div>
+</main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast hidden"></div>
+
 <script>
 'use strict';
+
 const API_URL='https://script.google.com/macros/s/AKfycbzkrUYV_SZEpU4BEeRii2pGtctZiYwiO1Ae7oKZ8FaPyNHH3B8h385v_I59nDm1Rg/exec';
-const $=id=>document.getElementById(id);const money=n=>(Number(n)||0).toLocaleString('th-TH',{maximumFractionDigits:2})+' ฿';
+const $=id=>document.getElementById(id);
+const money=n=>(Number(n)||0).toLocaleString('th-TH',{maximumFractionDigits:2})+' ฿';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={beds:[],employees:[],services:[],servicePayouts:{},activeBookings:[]},page='dashboard',selectedBed=null,selectedBooking=null,checkout=null,timer=null,poll=null,toastTimer=null,reportPeriod='day',reportDate=new Date().toLocaleDateString('en-CA');
-async function api(action,data={}){const token=sessionStorage.getItem('hana_token')||'';const res=await fetch(API_URL,{method:'POST',cache:'no-store',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...data})});if(!res.ok)throw Error('เชื่อมต่อ API ไม่สำเร็จ ('+res.status+')');const out=await res.json();if(out&&out.ok===false&&/เซสชันหมดอายุ/.test(out.error||'')){sessionStorage.removeItem('hana_token');location.reload()}return out}
-function toast(msg,type='success'){const el=$('toast');el.textContent=msg;el.className='toast '+type;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),3500)}
-function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.old=btn.textContent;btn.disabled=true;btn.textContent=label||'กำลังดำเนินการ...'}else{btn.disabled=false;btn.textContent=btn.dataset.old||btn.textContent}}
-async function login(){const pin=$('pin').value.trim(),btn=$('loginBtn');if(!pin){$('loginError').textContent='กรุณากรอกรหัสผู้ดูแล';return}busy(btn,true,'กำลังเข้าสู่ระบบ...');$('loginError').textContent='';try{const r=await api('login',{pin});if(!r.ok)throw Error(r.error||'เข้าสู่ระบบไม่สำเร็จ');sessionStorage.setItem('hana_token',r.token);$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');await refreshAll();showPage('dashboard');startLoops()}catch(e){$('loginError').textContent=e.message}finally{busy(btn,false)}}
-async function logout(){try{await api('logout')}catch(e){}sessionStorage.removeItem('hana_token');location.reload()}
-async function refreshAll(silent=false){try{const r=await api('init');if(!r.ok)throw Error(r.error||'โหลดข้อมูลไม่สำเร็จ');S={...S,...r};if(!silent)renderPage();else if(page==='floor'||page==='dashboard')renderPage()}catch(e){if(!silent)toast(e.message,'error')}}
-function startLoops(){clearInterval(timer);clearInterval(poll);timer=setInterval(updateTimers,1000);poll=setInterval(()=>refreshAll(true),12000)}
-function showPage(p){page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));const names={dashboard:'ภาพรวมร้าน',floor:'หน้าร้าน / เตียง',services:'จัดการบริการ',staff:'จัดการพนักงาน',beds:'จัดการเตียง',payout:'ตั้งค่าค่ามือพนักงาน',report:'รายงานรายได้'};$('topTitle').textContent=names[p]||'HANA Massage';renderPage()}
-function renderPage(){if(page==='dashboard')renderDashboard();else if(page==='floor')renderFloor();else if(page==='services')renderServices();else if(page==='staff')renderStaff();else if(page==='beds')renderBeds();else if(page==='payout')renderPayout();else if(page==='report')renderReport()}
-function activeBookings(){return S.activeBookings||[]}function bookingForBed(id){return activeBookings().find(b=>String(b.bedId)===String(id))}
-function dt(v){if(!v)return null;const d=new Date(v);return isNaN(d)?null:d}
-function remaining(b){const end=dt(b.endTime);if(end)return end.getTime()-Date.now();const start=dt(b.startTime);return start?(start.getTime()+Number(b.minutes||0)*60000)-Date.now():0}
-function clock(ms){const sec=Math.floor(Math.abs(ms)/1000),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')}
+
+let S={beds:[],employees:[],services:[],servicePayouts:{},activeBookings:[]};
+let page='dashboard',selectedBed=null,selectedBooking=null,checkout=null;
+let timer=null,poll=null,toastTimer=null,reportPeriod='day';
+let reportDate=new Date().toLocaleDateString('en-CA');
+
+async function api(action,data={}){
+const token=sessionStorage.getItem('hana_token')||'';
+const res=await fetch(API_URL,{
+method:'POST',cache:'no-store',
+headers:{'Content-Type':'text/plain;charset=utf-8'},
+body:JSON.stringify({action,token,...data})
+});
+if(!res.ok)throw Error('เชื่อมต่อ API ไม่สำเร็จ ('+res.status+')');
+const out=await res.json();
+if(out&&out.ok===false&&/เซสชันหมดอายุ/.test(out.error||'')){
+sessionStorage.removeItem('hana_token');
+location.reload();
+}
+return out;
+}
+
+function toast(msg,type='success'){
+const el=$('toast');
+el.textContent=msg;
+el.className='toast '+type;
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>el.classList.add('hidden'),3500);
+}
+
+function busy(btn,on,label){
+if(!btn)return;
+if(on){
+btn.dataset.old=btn.textContent;
+btn.disabled=true;
+btn.textContent=label||'กำลังดำเนินการ...';
+}else{
+btn.disabled=false;
+btn.textContent=btn.dataset.old||btn.textContent;
+}
+}
+
+async function login(){
+const pin=$('pin').value.trim(),btn=$('loginBtn');
+if(!pin){$('loginError').textContent='กรุณากรอกรหัสผู้ดูแล';return}
+busy(btn,true,'กำลังเข้าสู่ระบบ...');
+$('loginError').textContent='';
+try{
+const r=await api('login',{pin});
+if(!r.ok)throw Error(r.error||'เข้าสู่ระบบไม่สำเร็จ');
+sessionStorage.setItem('hana_token',r.token);
+$('loginScreen').classList.add('hidden');
+$('app').classList.remove('hidden');
+await refreshAll();
+showPage('dashboard');
+startLoops();
+}catch(e){
+$('loginError').textContent=e.message;
+}finally{busy(btn,false)}
+}
+
+async function logout(){
+try{await api('logout')}catch(e){}
+sessionStorage.removeItem('hana_token');
+location.reload();
+}
+
+async function refreshAll(silent=false){
+try{
+const r=await api('init');
+if(!r.ok)throw Error(r.error||'โหลดข้อมูลไม่สำเร็จ');
+S={...S,...r};
+if(!silent)renderPage();
+else if(page==='floor'||page==='dashboard')renderPage();
+}catch(e){if(!silent)toast(e.message,'error')}
+}
+
+function startLoops(){
+clearInterval(timer);
+clearInterval(poll);
+timer=setInterval(updateTimers,1000);
+poll=setInterval(()=>refreshAll(true),12000);
+}
+
+function showPage(p){
+page=p;
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+const names={
+dashboard:'ภาพรวมร้าน',floor:'หน้าร้าน / เตียง',
+services:'จัดการบริการ',staff:'จัดการพนักงาน',
+beds:'จัดการเตียง',payout:'ตั้งค่าค่ามือพนักงาน',
+report:'รายงานรายได้'
+};
+$('topTitle').textContent=names[p]||'HANA Massage';
+renderPage();
+}
+
+function renderPage(){
+if(page==='dashboard')renderDashboard();
+else if(page==='floor')renderFloor();
+else if(page==='services')renderServices();
+else if(page==='staff')renderStaff();
+else if(page==='beds')renderBeds();
+else if(page==='payout')renderPayout();
+else if(page==='report')renderReport();
+}
+
+function activeBookings(){return S.activeBookings||[]}
+function bookingForBed(id){return activeBookings().find(b=>String(b.bedId)===String(id))}
+
+/* Check employees currently assigned to active or prepared bookings */
+function employeeBusy(employeeId){
+return activeBookings().find(b=>
+String(b.employeeId)===String(employeeId)&&
+['กำลังนวด','เตรียมไว้'].includes(b.status)
+);
+}
+function availableEmployee(employeeId){return !employeeBusy(employeeId)}
+
+function dt(v){
+if(!v)return null;
+const d=new Date(v);
+return isNaN(d)?null:d;
+}
+function remaining(b){
+const end=dt(b.endTime);
+if(end)return end.getTime()-Date.now();
+const start=dt(b.startTime);
+return start?(start.getTime()+Number(b.minutes||0)*60000)-Date.now():0;
+}
+function clock(ms){
+const sec=Math.floor(Math.abs(ms)/1000);
+const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
+}
 function timerText(ms){return ms<0?'+'+clock(ms):clock(ms)}
-function updateTimers(){document.querySelectorAll('[data-timer-id]').forEach(el=>{const b=activeBookings().find(x=>String(x.id)===el.dataset.timerId);if(!b)return;const ms=remaining(b),over=ms<0;el.textContent=timerText(ms);el.classList.toggle('overdue',over);const label=el.parentElement?.querySelector('[data-timer-label]');if(label)label.textContent=over?'เวลาเกินกำหนด':'เวลาคงเหลือ';const bar=document.querySelector('[data-progress-id="'+CSS.escape(String(b.id))+'"]');if(bar){const start=dt(b.startTime),total=Math.max(1,Number(b.minutes||1)*60000),elapsed=start?Date.now()-start.getTime():0;bar.style.width=Math.min(100,Math.max(0,elapsed/total*100))+'%'}})}
-function bedCard(b){const job=bookingForBed(b.id),status=job?.status||'ว่าง',cls=status==='กำลังนวด'?'tag-live':status==='เตรียมไว้'?'tag-ready':'tag-free';let details='พร้อมรับลูกค้า';if(job)details=`${esc(job.customerName||'ลูกค้าทั่วไป')} · ${esc(job.serviceName||'-')}<br>หมอนวด: ${esc(job.employeeName||'-')} · ${Number(job.minutes||0)} นาที`;return `<article class="bed-card ${status==='กำลังนวด'?'is-live':''}"><div class="bed-head"><div class="bed-name">${esc(b.name)}</div><span class="tag ${cls}">${status==='กำลังนวด'?'กำลังนวด':status==='เตรียมไว้'?'เตรียมไว้':'ว่าง'}</span></div>${status==='กำลังนวด'?`<div><div class="timer" data-timer-id="${esc(job.id)}">${clock(remaining(job))}</div><div class="timer-label" data-timer-label>${remaining(job)<0?'เวลาเกินกำหนด':'เวลาคงเหลือ'}</div><div class="progress" style="margin-top:8px"><span data-progress-id="${esc(job.id)}" style="width:0"></span></div></div>`:`<div class="bed-info">${details}</div>`}<div class="bed-actions">${status==='ว่าง'?`<button class="btn btn-gold" onclick="openNewJob('${esc(b.id)}','start')">เริ่มนวด</button><button class="btn btn-light" onclick="openNewJob('${esc(b.id)}','prepare')">เตรียมไว้</button>`:status==='เตรียมไว้'?`<button class="btn btn-gold" onclick="openPrepared('${esc(b.id)}')">เริ่มนวด</button><button class="btn btn-light" onclick="openPrepared('${esc(b.id)}')">รายละเอียด</button>`:`<button class="btn btn-soft" onclick="openActive('${esc(b.id)}')">จัดการ / จบงาน</button>`}</div></article>`}
-function renderFloor(){const beds=S.beds.filter(b=>b.active);const live=activeBookings().filter(b=>b.status==='กำลังนวด').length,ready=activeBookings().filter(b=>b.status==='เตรียมไว้').length;$('pageContent').innerHTML=`<div class="page-head"><div><h1>หน้าร้าน / สถานะเตียง</h1><p>ติดตามงานนวดแบบเรียลไทม์ และจัดการเริ่มงานจนถึงรับชำระเงิน</p></div><div class="actions"><button class="btn btn-light" onclick="refreshAll()">↻ อัปเดตข้อมูล</button></div></div><div class="grid stats"><div class="stat"><div class="stat-top">เตียงทั้งหมด <span class="stat-icon">▦</span></div><strong>${beds.length}</strong><small>เตียงที่เปิดใช้งาน</small></div><div class="stat"><div class="stat-top">กำลังนวด <span class="stat-icon">◷</span></div><strong>${live}</strong><small>รายการที่กำลังให้บริการ</small></div><div class="stat"><div class="stat-top">เตรียมไว้ <span class="stat-icon">◉</span></div><strong>${ready}</strong><small>รอเริ่มนวด</small></div><div class="stat"><div class="stat-top">เตียงว่าง <span class="stat-icon">✓</span></div><strong>${Math.max(0,beds.length-live-ready)}</strong><small>พร้อมรับลูกค้า</small></div></div><div class="bed-grid">${beds.map(bedCard).join('')||'<div class="empty">ยังไม่มีเตียง กรุณาเพิ่มเตียงในเมนูจัดการเตียง</div>'}</div>`;updateTimers()}
-function renderDashboard(){const beds=S.beds.filter(b=>b.active),live=activeBookings().filter(b=>b.status==='กำลังนวด').length,ready=activeBookings().filter(b=>b.status==='เตรียมไว้').length;const now=new Date();$('pageContent').innerHTML=`<div class="page-head"><div><h1>ยินดีต้อนรับสู่ HANA Massage</h1><p>${now.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ภาพรวมการดำเนินงานของร้าน</p></div><div class="actions"><button class="btn btn-gold" onclick="showPage('floor')">ไปหน้าร้าน <span>→</span></button></div></div><div class="grid stats"><div class="stat"><div class="stat-top">เตียงทั้งหมด <span class="stat-icon">▦</span></div><strong>${beds.length}</strong><small>เตียงที่เปิดใช้งาน</small></div><div class="stat"><div class="stat-top">กำลังนวด <span class="stat-icon">◷</span></div><strong>${live}</strong><small>กำลังให้บริการ</small></div><div class="stat"><div class="stat-top">รอเริ่มนวด <span class="stat-icon">◉</span></div><strong>${ready}</strong><small>รายการเตรียมไว้</small></div><div class="stat"><div class="stat-top">พนักงาน <span class="stat-icon">♙</span></div><strong>${S.employees.filter(x=>x.active).length}</strong><small>พนักงานที่พร้อมทำงาน</small></div></div><div class="grid two-col"><section class="panel"><div class="panel-head"><div><h3>สถานะเตียง</h3><p>ดูภาพรวมการให้บริการในขณะนี้</p></div><button class="btn btn-light" onclick="showPage('floor')">ดูทั้งหมด</button></div><div class="bed-grid">${beds.slice(0,4).map(bedCard).join('')||'<div class="empty">ยังไม่มีข้อมูลเตียง</div>'}</div></section><section class="panel"><div class="panel-head"><div><h3>รายการที่กำลังให้บริการ</h3><p>รายการนวดที่ยังไม่ปิดงาน</p></div></div>${activeBookings().map(b=>`<div class="employee-row"><div><strong>${esc(b.bedName)} · ${esc(b.customerName||'ลูกค้าทั่วไป')}</strong><small>${esc(b.serviceName)} · ${esc(b.employeeName)}</small></div><b class="${b.status==='กำลังนวด'?'timer':''}" style="font-size:${b.status==='กำลังนวด'?'18px':'12px'}" ${b.status==='กำลังนวด'?`data-timer-id="${esc(b.id)}"`:''}>${b.status==='กำลังนวด'?clock(remaining(b)):'เตรียมไว้'}</b></div>`).join('')||'<div class="empty">ยังไม่มีรายการใช้งาน</div>'}</section></div>`;updateTimers()}
-function modal(title,subtitle,body,footer='',wide=false){$('modalRoot').innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><section class="modal ${wide?'wide':''}"><div class="modal-head"><div><h3>${title}</h3><p>${subtitle||''}</p></div><button class="close" onclick="closeModal()">×</button></div>${body}${footer?`<div class="modal-foot">${footer}</div>`:''}</section></div>`}
+
+function updateTimers(){
+document.querySelectorAll('[data-timer-id]').forEach(el=>{
+const b=activeBookings().find(x=>String(x.id)===el.dataset.timerId);
+if(!b)return;
+const ms=remaining(b),over=ms<0;
+el.textContent=timerText(ms);
+el.classList.toggle('overdue',over);
+const label=el.parentElement?.querySelector('[data-timer-label]');
+if(label)label.textContent=over?'เวลาเกินกำหนด':'เวลาคงเหลือ';
+const bar=document.querySelector('[data-progress-id="'+CSS.escape(String(b.id))+'"]');
+if(bar){
+const start=dt(b.startTime);
+const total=Math.max(1,Number(b.minutes||1)*60000);
+const elapsed=start?Date.now()-start.getTime():0;
+bar.style.width=Math.min(100,Math.max(0,elapsed/total*100))+'%';
+}
+});
+}
+
+function bedCard(b){
+const job=bookingForBed(b.id);
+const status=job?.status||'ว่าง';
+const cls=status==='กำลังนวด'?'tag-live':status==='เตรียมไว้'?'tag-ready':'tag-free';
+let details='พร้อมรับลูกค้า';
+if(job){
+details=`${esc(job.customerName||'ลูกค้าทั่วไป')} · ${esc(job.serviceName||'-')}<br>หมอนวด: ${esc(job.employeeName||'-')} · ${Number(job.minutes||0)} นาที`;
+}
+return `<article class="bed-card ${status==='กำลังนวด'?'is-live':''}">
+<div class="bed-head">
+<div class="bed-name">${esc(b.name)}</div>
+<span class="tag ${cls}">${status==='กำลังนวด'?'กำลังนวด':status==='เตรียมไว้'?'เตรียมไว้':'ว่าง'}</span>
+</div>
+${status==='กำลังนวด'?`
+<div>
+<div class="timer" data-timer-id="${esc(job.id)}">${timerText(remaining(job))}</div>
+<div class="timer-label" data-timer-label>${remaining(job)<0?'เวลาเกินกำหนด':'เวลาคงเหลือ'}</div>
+<div class="progress" style="margin-top:8px"><span data-progress-id="${esc(job.id)}" style="width:0"></span></div>
+</div>`:`<div class="bed-info">${details}</div>`}
+<div class="bed-actions">
+${status==='ว่าง'?`
+<button class="btn btn-gold" onclick="openNewJob('${esc(b.id)}','start')">เริ่มนวด</button>
+<button class="btn btn-light" onclick="openNewJob('${esc(b.id)}','prepare')">เตรียมไว้</button>`:
+status==='เตรียมไว้'?`
+<button class="btn btn-gold" onclick="openPrepared('${esc(b.id)}')">เริ่มนวด</button>
+<button class="btn btn-light" onclick="openPrepared('${esc(b.id)}')">รายละเอียด</button>`:`
+<button class="btn btn-soft" onclick="openActive('${esc(b.id)}')">จัดการ / จบงาน</button>`}
+</div>
+</article>`;
+}
+
+function renderFloor(){
+const beds=S.beds.filter(b=>b.active);
+const live=activeBookings().filter(b=>b.status==='กำลังนวด').length;
+const ready=activeBookings().filter(b=>b.status==='เตรียมไว้').length;
+$('pageContent').innerHTML=`
+<div class="page-head">
+<div><h1>หน้าร้าน / สถานะเตียง</h1><p>ติดตามงานนวดแบบเรียลไทม์ และจัดการเริ่มงานจนถึงรับชำระเงิน</p></div>
+<div class="actions"><button class="btn btn-light" onclick="refreshAll()">↻ อัปเดตข้อมูล</button></div>
+</div>
+<div class="grid stats">
+<div class="stat"><div class="stat-top">เตียงทั้งหมด <span class="stat-icon">▦</span></div><strong>${beds.length}</strong><small>เตียงที่เปิดใช้งาน</small></div>
+<div class="stat"><div class="stat-top">กำลังนวด <span class="stat-icon">◷</span></div><strong>${live}</strong><small>รายการที่กำลังให้บริการ</small></div>
+<div class="stat"><div class="stat-top">เตรียมไว้ <span class="stat-icon">◉</span></div><strong>${ready}</strong><small>รอเริ่มนวด</small></div>
+<div class="stat"><div class="stat-top">เตียงว่าง <span class="stat-icon">✓</span></div><strong>${Math.max(0,beds.length-live-ready)}</strong><small>พร้อมรับลูกค้า</small></div>
+</div>
+<div class="bed-grid">${beds.map(bedCard).join('')||'<div class="empty">ยังไม่มีเตียง กรุณาเพิ่มเตียงในเมนูจัดการเตียง</div>'}</div>`;
+updateTimers();
+}
+
+function renderDashboard(){
+const beds=S.beds.filter(b=>b.active);
+const live=activeBookings().filter(b=>b.status==='กำลังนวด').length;
+const ready=activeBookings().filter(b=>b.status==='เตรียมไว้').length;
+const now=new Date();
+$('pageContent').innerHTML=`
+<div class="page-head">
+<div><h1>ยินดีต้อนรับสู่ HANA Massage</h1><p>${now.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ภาพรวมการดำเนินงานของร้าน</p></div>
+<div class="actions"><button class="btn btn-gold" onclick="showPage('floor')">ไปหน้าร้าน →</button></div>
+</div>
+<div class="grid stats">
+<div class="stat"><div class="stat-top">เตียงทั้งหมด <span class="stat-icon">▦</span></div><strong>${beds.length}</strong><small>เตียงที่เปิดใช้งาน</small></div>
+<div class="stat"><div class="stat-top">กำลังนวด <span class="stat-icon">◷</span></div><strong>${live}</strong><small>กำลังให้บริการ</small></div>
+<div class="stat"><div class="stat-top">รอเริ่มนวด <span class="stat-icon">◉</span></div><strong>${ready}</strong><small>รายการเตรียมไว้</small></div>
+<div class="stat"><div class="stat-top">พนักงาน <span class="stat-icon">♙</span></div><strong>${S.employees.filter(x=>x.active).length}</strong><small>พนักงานที่พร้อมทำงาน</small></div>
+</div>
+<div class="grid two-col">
+<section class="panel">
+<div class="panel-head"><div><h3>สถานะเตียง</h3><p>ดูภาพรวมการให้บริการในขณะนี้</p></div><button class="btn btn-light" onclick="showPage('floor')">ดูทั้งหมด</button></div>
+<div class="bed-grid">${beds.slice(0,4).map(bedCard).join('')||'<div class="empty">ยังไม่มีข้อมูลเตียง</div>'}</div>
+</section>
+<section class="panel">
+<div class="panel-head"><div><h3>รายการที่กำลังให้บริการ</h3><p>รายการนวดที่ยังไม่ปิดงาน</p></div></div>
+${activeBookings().map(b=>`
+<div class="employee-row">
+<div><strong>${esc(b.bedName)} · ${esc(b.customerName||'ลูกค้าทั่วไป')}</strong><small>${esc(b.serviceName)} · ${esc(b.employeeName)}</small></div>
+<b class="${b.status==='กำลังนวด'?'timer':''}" style="font-size:${b.status==='กำลังนวด'?'18px':'12px'}" ${b.status==='กำลังนวด'?`data-timer-id="${esc(b.id)}"`:''}>${b.status==='กำลังนวด'?timerText(remaining(b)):'เตรียมไว้'}</b>
+</div>`).join('')||'<div class="empty">ยังไม่มีรายการใช้งาน</div>'}
+</section>
+</div>`;
+updateTimers();
+}
+
+function modal(title,subtitle,body,footer='',wide=false){
+$('modalRoot').innerHTML=`
+<div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+<section class="modal ${wide?'wide':''}">
+<div class="modal-head">
+<div><h3>${title}</h3><p>${subtitle||''}</p></div>
+<button class="close" onclick="closeModal()">×</button>
+</div>
+${body}
+${footer?`<div class="modal-foot">${footer}</div>`:''}
+</section>
+</div>`;
+}
 function closeModal(){$('modalRoot').innerHTML=''}
-function openNewJob(bedId,mode){selectedBed=S.beds.find(b=>String(b.id)===String(bedId));const employees=S.employees.filter(e=>e.active),services=S.services.filter(s=>s.active);if(!selectedBed)return;if(!employees.length||!services.length){toast('กรุณาเพิ่มพนักงานและบริการก่อนเริ่มนวด','error');return}const body=`<div class="form-grid"><div class="field"><label>เตียง</label><input value="${esc(selectedBed.name)}" disabled></div><div class="field"><label>ประเภทลูกค้า</label><select id="jobCustomerType"><option>ลูกค้าทั่วไป</option><option>ลูกค้าประจำ</option><option>ลูกค้าต่างชาติ</option></select></div><div class="field full"><label>ชื่อลูกค้า (ไม่กรอกได้)</label><input id="jobCustomer" placeholder="ลูกค้าทั่วไป"></div><div class="field"><label>บริการ</label><select id="jobService" onchange="updateJobPrice()">${services.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${s.minutes} นาที · ${money(s.price)}</option>`).join('')}</select></div><div class="field"><label>หมอนวด</label><select id="jobEmployee">${employees.map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select></div><div class="field"><label>ราคา (บาท)</label><input id="jobPrice" type="number" min="0"></div><div class="field"><label>ส่วนลด (บาท)</label><input id="jobDiscount" type="number" min="0" value="0"></div></div><div class="small">${mode==='start'?'กดยืนยันแล้วเริ่มจับเวลาทันที':'รายการจะถูกบันทึกเป็นเตรียมไว้ และยังไม่เริ่มจับเวลา'}</div>`;modal(mode==='start'?'เริ่มนวดรับลูกค้า':'เตรียมรายการลูกค้า',`${selectedBed.name} · เลือกบริการและหมอนวด`,body,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button id="jobSaveBtn" class="btn btn-gold" onclick="saveNewJob('${mode}')">${mode==='start'?'เริ่มนวด':'บันทึกเตรียมไว้'}</button>`);updateJobPrice()}
-function updateJobPrice(){const s=S.services.find(x=>String(x.id)===$('jobService')?.value);if(s&&$('jobPrice'))$('jobPrice').value=s.price}
-async function saveNewJob(mode){const btn=$('jobSaveBtn');const booking={bedId:selectedBed.id,customerType:$('jobCustomerType').value,customerName:$('jobCustomer').value.trim()||'ลูกค้าทั่วไป',employeeId:$('jobEmployee').value,serviceId:$('jobService').value,price:Number($('jobPrice').value),discount:Number($('jobDiscount').value||0)};if(booking.discount>booking.price){toast('ส่วนลดต้องไม่เกินราคาบริการ','error');return}busy(btn,true);try{const r=await api(mode==='start'?'startBooking':'prepareBooking',{booking});if(!r.ok)throw Error(r.error||'บันทึกรายการไม่สำเร็จ');closeModal();toast(mode==='start'?'เริ่มนวดแล้ว ระบบเริ่มจับเวลา':'บันทึกเตรียมรายการแล้ว');await refreshAll(true)}catch(e){toast(e.message,'error')}finally{busy(btn,false)}}
-function openPrepared(bedId){const b=bookingForBed(bedId);if(!b){toast('ไม่พบรายการเตรียมไว้ กรุณารีเฟรช','error');return}selectedBooking=b;modal('รายการเตรียมไว้',`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,`<div class="employee-row"><div><strong>${esc(b.serviceName)}</strong><small>${Number(b.minutes)} นาที · ${esc(b.employeeName)}</small></div><b>${money(b.price)}</b></div><p class="muted">เมื่อตกลงเริ่มนวด ระบบจะบันทึกเวลาเริ่มต้นและเริ่มนับถอยหลังทันที</p>`,`<button class="btn btn-light" onclick="cancelPrepared()">ยกเลิกรายการ</button><button class="btn btn-gold" id="startPreparedBtn" onclick="startPrepared()">เริ่มนวด</button>`)}
-async function startPrepared(){if(!selectedBooking)return;const btn=$('startPreparedBtn');busy(btn,true,'กำลังเริ่ม...');try{const r=await api('startPreparedBooking',{bookingId:selectedBooking.id});if(!r.ok)throw Error(r.error||'เริ่มนวดไม่สำเร็จ');closeModal();toast('เริ่มนวดแล้ว ระบบเริ่มจับเวลา');await refreshAll(true)}catch(e){toast(e.message,'error')}finally{busy(btn,false)}}
-async function cancelPrepared(){if(!selectedBooking)return;try{const r=await api('cancelPreparedBooking',{bookingId:selectedBooking.id});if(!r.ok)throw Error(r.error||'ยกเลิกไม่สำเร็จ');closeModal();toast('ยกเลิกรายการแล้ว');await refreshAll(true)}catch(e){toast(e.message,'error')}}
-function openActive(bedId){const b=bookingForBed(bedId);if(!b){toast('ไม่พบรายการนวด','error');return}selectedBooking=b;const extras=b.extras||[];modal('กำลังให้บริการ',`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,`<div class="stat" style="margin-bottom:14px"><div class="stat-top" data-timer-label>${remaining(b)<0?'เวลาเกินกำหนด':'เวลาคงเหลือ'}</div><strong class="timer ${remaining(b)<0?'overdue':''}" data-timer-id="${esc(b.id)}">${timerText(remaining(b))}</strong><small>${esc(b.serviceName)} · ${esc(b.employeeName)}</small></div><div class="employee-row"><div><strong>ยอดบริการ</strong><small>${esc(b.serviceName)}${extras.length?' + '+extras.map(x=>esc(x.serviceName)).join(', '):''}</small></div><b>${money(Number(b.price)+extras.reduce((a,x)=>a+Number(x.price||0),0))}</b></div><div class="form-grid" style="margin-top:12px"><div class="field"><label>ส่วนลด (บาท)</label><input id="jobDiscountEdit" type="number" min="0" value="${Number(b.discount||0)}"></div><div class="field"><label>เพิ่มบริการ</label><select id="extraService"><option value="">เลือกบริการเพิ่ม</option>${S.services.filter(s=>s.active).map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${s.minutes} นาที</option>`).join('')}</select></div><div class="field"><label>หมอนวดสำหรับบริการเพิ่ม</label><select id="extraEmployee">${S.employees.filter(e=>e.active).map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select></div><div class="field"><label>ต่อเวลา</label><select id="extendMinutes"><option value="">ไม่ต่อเวลา</option><option value="30">30 นาที</option><option value="60">60 นาที</option><option value="90">90 นาที</option><option value="120">120 นาที</option></select></div></div>`,`<button class="btn btn-light" onclick="saveDiscount()">บันทึกส่วนลด</button><button class="btn btn-soft" onclick="addExtra()">เพิ่มบริการ / ต่อเวลา</button><button class="btn btn-gold" onclick="openCheckout()">จบงาน / รับชำระ</button>`,true);updateTimers()}
-async function saveDiscount(){const d=Number($('jobDiscountEdit').value||0);try{const r=await api('setBookingDiscount',{bookingId:selectedBooking.id,discount:d});if(!r.ok)throw Error(r.error||'บันทึกส่วนลดไม่สำเร็จ');closeModal();toast('บันทึกส่วนลดแล้ว');await refreshAll(true)}catch(e){toast(e.message,'error')}}
-async function addExtra(){const serviceId=$('extraService').value,minutes=Number($('extendMinutes').value||0),employeeId=$('extraEmployee').value;if(!serviceId&&!minutes){toast('เลือกบริการเพิ่มหรือต่อเวลาก่อน','error');return}try{if(serviceId){let r=await api('addBookingExtra',{extra:{bookingId:selectedBooking.id,kind:'service',serviceId,employeeId}});if(!r.ok)throw Error(r.error||'เพิ่มบริการไม่สำเร็จ')}if(minutes){const r=await api('getExtensionSettings');const price=Number((r.rates||{})[String(minutes)]||0);const x=await api('addBookingExtra',{extra:{bookingId:selectedBooking.id,kind:'extend',minutes,price,employeeId}});if(!x.ok)throw Error(x.error||'ต่อเวลาไม่สำเร็จ')}closeModal();toast('อัปเดตรายการแล้ว');await refreshAll(true)}catch(e){toast(e.message,'error')}}
-function openCheckout(){const b=selectedBooking;if(!b)return;const extras=b.extras||[],gross=Number(b.price)+extras.reduce((s,x)=>s+Number(x.price||0),0),net=Math.max(0,gross-Number(b.discount||0));checkout={booking:b,gross,net};modal('รับชำระเงิน',`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,`<div class="stat"><div class="stat-top">ยอดชำระสุทธิ</div><strong>${money(net)}</strong><small>ยอดก่อนลด ${money(gross)} · ส่วนลด ${money(b.discount)}</small></div><div class="field"><label>วิธีชำระเงิน</label><select id="paymentMethod" onchange="toggleCash()"><option value="เงินสด">เงินสด</option><option value="โอนเงิน">โอนเงิน</option></select></div><div class="field" id="cashField"><label>รับเงินสด</label><input id="cashReceived" type="number" min="0" oninput="calcChange()" placeholder="กรอกจำนวนเงิน"></div><div class="employee-row"><span>เงินทอน</span><b id="changeValue">0 ฿</b></div>`,`<button class="btn btn-light" onclick="openActive('${esc(b.bedId)}')">ย้อนกลับ</button><button class="btn btn-gold" id="checkoutBtn" onclick="confirmCheckout()">ยืนยันรับชำระ</button>`)}
-function toggleCash(){$('cashField').classList.toggle('hidden',$('paymentMethod').value!=='เงินสด');calcChange()}function calcChange(){if(!checkout)return;const rec=Number($('cashReceived')?.value||0);$('changeValue').textContent=money(Math.max(0,rec-checkout.net))}
-async function confirmCheckout(){const btn=$('checkoutBtn'),method=$('paymentMethod').value,received=method==='เงินสด'?Number($('cashReceived').value||0):checkout.net;if(method==='เงินสด'&&received<checkout.net){toast('จำนวนเงินที่รับยังไม่ครบยอดชำระ','error');return}busy(btn,true);try{const r=await api('finishBooking',{bookingId:checkout.booking.id,paymentMethod:method,cashReceived:received});if(!r.ok)throw Error(r.error||'รับชำระไม่สำเร็จ');closeModal();toast('รับชำระเรียบร้อย เงินทอน '+money(r.changeAmount||0));await refreshAll(true)}catch(e){toast(e.message,'error')}finally{busy(btn,false)}}
-function renderServices(){const rows=S.services||[];$('pageContent').innerHTML=`<div class="page-head"><div><h1>รายการบริการ</h1><p>จัดการสถานะบริการและตรวจสอบราคา / ระยะเวลา</p></div><button class="btn btn-light" onclick="refreshAll()">↻ รีเฟรช</button></div><div class="panel"><div class="panel-head"><div><h3>บริการทั้งหมด</h3><p>รายการบริการที่ใช้ในหน้ารับลูกค้าและคิดเงิน</p></div><span class="small">${rows.length} รายการ</span></div><div class="table-wrap"><table><thead><tr><th>ชื่อบริการ</th><th>หมวดหมู่</th><th>เวลา</th><th>ราคา</th><th>สถานะ</th><th>เปิด / ปิด</th></tr></thead><tbody>${rows.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.category||'-')}</td><td>${Number(s.minutes)} นาที</td><td class="service-price">${money(s.price)}</td><td>${s.active?'เปิดใช้งาน':'ปิดใช้งาน'}</td><td><button class="switch ${s.active?'on':''}" onclick="toggleService('${esc(s.id)}',${!s.active})" aria-label="เปลี่ยนสถานะ"></button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">ยังไม่มีบริการในฐานข้อมูล</td></tr>'}</tbody></table></div><div class="small" style="margin-top:12px">หมายเหตุ: เวอร์ชัน Code.gs ปัจจุบันรองรับเปิด / ปิดบริการ แต่ยังไม่มีคำสั่งเพิ่มหรือแก้ไขบริการจากหน้าเว็บ</div></div>`}
-async function toggleService(id,active){try{const r=await api('setServiceActive',{serviceId:id,active});if(!r.ok)throw Error(r.error||'เปลี่ยนสถานะไม่สำเร็จ');toast('อัปเดตสถานะบริการแล้ว');await refreshAll(true)}catch(e){toast(e.message,'error')}}
-function renderStaff(){const list=S.employees||[];$('pageContent').innerHTML=`<div class="page-head"><div><h1>พนักงาน</h1><p>จัดการรายชื่อหมอนวดและสถานะการทำงาน</p></div><button class="btn btn-gold" onclick="openAddEmployee()">＋ เพิ่มพนักงาน</button></div><div class="panel"><div class="panel-head"><div><h3>รายชื่อพนักงาน</h3><p>พนักงานที่ปิดใช้งานจะไม่ปรากฏในหน้ารับลูกค้า</p></div><span class="small">${list.length} คน</span></div><div class="employee-list">${list.map(e=>`<div class="employee-row"><div><strong>${esc(e.name)}</strong><small>${esc(e.type||'พนักงาน')} · ${esc(e.phone||'ไม่ระบุเบอร์โทร')}</small></div><div class="inline-actions"><span class="small">${e.active?'ทำงาน':'ปิดใช้งาน'}</span><button class="switch ${e.active?'on':''}" onclick="toggleEmployee('${esc(e.id)}',${!e.active})"></button></div></div>`).join('')||'<div class="empty">ยังไม่มีพนักงาน</div>'}</div></div>`}
-function openAddEmployee(){modal('เพิ่มพนักงาน','กรอกข้อมูลพนักงานใหม่',`<div class="form-grid"><div class="field"><label>ชื่อพนักงาน</label><input id="empName" placeholder="ชื่อ - นามสกุล"></div><div class="field"><label>เบอร์โทรศัพท์</label><input id="empPhone" placeholder="เบอร์โทร"></div><div class="field"><label>ประเภท</label><select id="empType"><option>ประจำ</option><option>พาร์ตไทม์</option><option>พาร์ตเนอร์</option></select></div><div class="field"><label>เลขทะเบียน (ถ้ามี)</label><input id="empReg"></div></div>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold" id="empSave" onclick="saveEmployee()">บันทึกพนักงาน</button>`)}
-async function saveEmployee(){const name=$('empName').value.trim();if(!name){toast('กรุณากรอกชื่อพนักงาน','error');return}const btn=$('empSave');busy(btn,true);try{const r=await api('saveEmployee',{employee:{name,phone:$('empPhone').value.trim(),type:$('empType').value,registrationNo:$('empReg').value.trim()}});if(!r.ok)throw Error(r.error||'บันทึกไม่สำเร็จ');closeModal();toast('เพิ่มพนักงานแล้ว');await refreshAll(true)}catch(e){toast(e.message,'error')}finally{busy(btn,false)}}
-async function toggleEmployee(id,active){try{const r=await api('setEmployeeActive',{employeeId:id,active});if(!r.ok)throw Error(r.error||'เปลี่ยนสถานะไม่สำเร็จ');toast('อัปเดตพนักงานแล้ว');await refreshAll(true)}catch(e){toast(e.message,'error')}}
-function renderBeds(){const list=S.beds||[];$('pageContent').innerHTML=`<div class="page-head"><div><h1>จัดการเตียง</h1><p>เพิ่มและลบเตียงหรือห้องบริการ</p></div><button class="btn btn-gold" onclick="openAddBed()">＋ เพิ่มเตียง</button></div><div class="panel"><div class="employee-list">${list.map(b=>`<div class="employee-row"><div><strong>${esc(b.name)}</strong><small>${esc(b.area||'ห้องหลัก')} · ${esc(b.status||'ว่าง')}</small></div><button class="btn btn-danger" onclick="deleteBed('${esc(b.id)}')" ${bookingForBed(b.id)?'disabled':''}>ลบเตียง</button></div>`).join('')||'<div class="empty">ยังไม่มีเตียง</div>'}</div></div>`}
-function openAddBed(){modal('เพิ่มเตียง / ห้อง','ตั้งชื่อพื้นที่ให้บริการ',`<div class="form-grid"><div class="field"><label>ชื่อเตียง / ห้อง</label><input id="bedName" placeholder="เช่น เตียง 7"></div><div class="field"><label>พื้นที่</label><select id="bedArea"><option>ห้องหลัก</option><option>Aroma</option><option>VIP</option></select></div></div>`,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold" id="bedSave" onclick="saveBed()">บันทึก</button>`)}
-async function saveBed(){const name=$('bedName').value.trim();if(!name){toast('กรุณากรอกชื่อเตียง','error');return}const btn=$('bedSave');busy(btn,true);try{const r=await api('saveBed',{bed:{name,area:$('bedArea').value}});if(!r.ok)throw Error(r.error||'บันทึกเตียงไม่สำเร็จ');closeModal();toast('เพิ่มเตียงแล้ว');await refreshAll(true)}catch(e){toast(e.message,'error')}finally{busy(btn,false)}}
-async function deleteBed(id){if(!confirm('ยืนยันลบเตียงนี้?'))return;try{const r=await api('deleteBed',{bedId:id});if(!r.ok)throw Error(r.error||'ลบเตียงไม่สำเร็จ');toast('ลบเตียงแล้ว');await refreshAll(true)}catch(e){toast(e.message,'error')}}
-function renderPayout(){const list=S.services||[];$('pageContent').innerHTML=`<div class="page-head"><div><h1>ค่ามือพนักงาน</h1><p>กำหนดค่ามือมาตรฐานแยกตามบริการ</p></div><button class="btn btn-gold" onclick="savePayouts()">บันทึกค่ามือทั้งหมด</button></div><div class="panel"><div class="panel-head"><div><h3>ค่ามือรายบริการ</h3><p>ระบบบันทึกค่ามือเป็นจำนวนเงิน ณ วันที่ปิดงาน</p></div></div><div class="table-wrap"><table><thead><tr><th>บริการ</th><th>ราคา</th><th>ค่ามือพนักงาน (บาท)</th></tr></thead><tbody>${list.map(s=>`<tr><td><b>${esc(s.name)}</b><div class="small">${s.minutes} นาที</div></td><td>${money(s.price)}</td><td><input class="control" style="max-width:150px" type="number" min="0" data-payout="${esc(s.id)}" value="${Number(S.servicePayouts?.[s.id]||0)}"></td></tr>`).join('')||'<tr><td colspan="3">ยังไม่มีบริการ</td></tr>'}</tbody></table></div></div><div class="panel"><div class="panel-head"><div><h3>ค่ามือเมื่อต่อเวลา</h3><p>กำหนดค่ามือเมื่อเพิ่มเวลาการนวด</p></div></div><div class="form-grid"><div class="field"><label>30 นาที</label><input id="ext30" type="number" min="0" value="50"></div><div class="field"><label>60 นาที</label><input id="ext60" type="number" min="0" value="100"></div><div class="field"><label>90 นาที</label><input id="ext90" type="number" min="0" value="150"></div><div class="field"><label>120 นาที</label><input id="ext120" type="number" min="0" value="200"></div></div><button class="btn btn-soft" style="margin-top:10px" onclick="saveExtension()">บันทึกค่ามือต่อเวลา</button></div>`;loadExtension()}
-async function savePayouts(){const obj={};document.querySelectorAll('[data-payout]').forEach(i=>obj[i.dataset.payout]=Number(i.value||0));try{const r=await api('saveServicePayouts',{servicePayouts:obj});if(!r.ok)throw Error(r.error||'บันทึกค่ามือไม่สำเร็จ');S.servicePayouts=obj;toast('บันทึกค่ามือเรียบร้อย')}catch(e){toast(e.message,'error')}}
-async function loadExtension(){try{const r=await api('getExtensionSettings');if(r.ok){['30','60','90','120'].forEach(k=>{if($('ext'+k))$('ext'+k).value=Number(r.rates?.[k]||0)})}}catch(e){}}
-async function saveExtension(){const rates={30:Number($('ext30').value||0),60:Number($('ext60').value||0),90:Number($('ext90').value||0),120:Number($('ext120').value||0)};try{const r=await api('saveExtensionSettings',{rates});if(!r.ok)throw Error(r.error||'บันทึกไม่สำเร็จ');toast('บันทึกค่ามือต่อเวลาแล้ว')}catch(e){toast(e.message,'error')}}
-async function renderReport(){const p=$('pageContent');p.innerHTML=`<div class="page-head"><div><h1>รายงานรายได้</h1><p>ตรวจสอบยอดรับชำระ ส่วนลด และค่ามือพนักงาน</p></div></div><div class="panel"><div class="form-grid"><div class="field"><label>ช่วงรายงาน</label><select id="reportPeriod" onchange="loadReport()"><option value="day" ${reportPeriod==='day'?'selected':''}>รายวัน</option><option value="month" ${reportPeriod==='month'?'selected':''}>รายเดือน</option><option value="year" ${reportPeriod==='year'?'selected':''}>รายปี</option></select></div><div class="field"><label>วันที่อ้างอิง</label><input id="reportDate" type="date" value="${esc(reportDate)}" onchange="loadReport()"></div></div><div id="reportResult" class="muted">กำลังโหลดรายงาน...</div></div>`;await loadReport()}
-async function loadReport(){reportPeriod=$('reportPeriod').value;reportDate=$('reportDate').value;const box=$('reportResult');box.textContent='กำลังโหลดรายงาน...';try{const r=await api('report',{period:reportPeriod,dateKey:reportDate});if(!r.ok)throw Error(r.error||'โหลดรายงานไม่สำเร็จ');box.innerHTML=`<div class="grid stats" style="margin-top:15px"><div class="stat"><div class="stat-top">ยอดรับสุทธิ</div><strong>${money(r.total)}</strong></div><div class="stat"><div class="stat-top">ยอดก่อนส่วนลด</div><strong>${money(r.gross)}</strong></div><div class="stat"><div class="stat-top">ส่วนลด</div><strong>${money(r.discount)}</strong></div><div class="stat"><div class="stat-top">จำนวนรายการ</div><strong>${Number(r.count||0)}</strong></div><div class="stat"><div class="stat-top">รายได้ร้าน</div><strong>${money(r.shop)}</strong></div><div class="stat"><div class="stat-top">ค่ามือพนักงาน</div><strong>${money(r.staff)}</strong></div><div class="stat"><div class="stat-top">เงินสด</div><strong>${money(r.cash)}</strong></div><div class="stat"><div class="stat-top">เงินโอน</div><strong>${money(r.transfer)}</strong></div></div><div class="panel" style="box-shadow:none;margin:14px 0 0;padding:0;border:0"><div class="panel-head"><div><h3>รายละเอียดการชำระ</h3><p>${esc(r.label||'')}</p></div></div><div class="table-wrap"><table><thead><tr><th>เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>พนักงาน</th><th>ยอดสุทธิ</th><th>วิธีชำระ</th></tr></thead><tbody>${(r.details||[]).map(x=>`<tr><td>${x.paidAt?new Date(x.paidAt).toLocaleString('th-TH'):'-'}</td><td>${esc(x.customerName)}</td><td>${esc(x.serviceName)}</td><td>${esc(x.employeeName)}</td><td><b>${money(x.net)}</b></td><td>${esc(x.paymentMethod)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">ไม่มีรายการในช่วงนี้</td></tr>'}</tbody></table></div></div>`}catch(e){box.innerHTML=`<div class="empty" style="color:var(--red)">${esc(e.message)}</div>`}}
-// Restore session on reload. Login token is kept only in this browser tab/session.
-(async function boot(){if(sessionStorage.getItem('hana_token')){try{$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');await refreshAll();showPage('dashboard');startLoops()}catch(e){$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden')}}})();
+
+/* Therapist board */
+function chooseJobEmployee(id){
+if(!availableEmployee(id)){
+toast('หมอนวดท่านนี้มีรายการงานอยู่แล้ว','error');
+return;
+}
+const input=$('jobEmployee');
+if(input)input.value=id;
+document.querySelectorAll('.employee-pick').forEach(btn=>{
+btn.classList.toggle('selected',String(btn.dataset.employeeId)===String(id));
+});
+}
+
+function openNewJob(bedId,mode){
+selectedBed=S.beds.find(b=>String(b.id)===String(bedId));
+const employees=S.employees.filter(e=>e.active);
+const services=S.services.filter(s=>s.active);
+if(!selectedBed)return;
+if(!employees.length||!services.length){
+toast('กรุณาเพิ่มพนักงานและบริการก่อนเริ่มนวด','error');
+return;
+}
+const freeEmployees=employees.filter(e=>availableEmployee(e.id));
+if(!freeEmployees.length){
+toast('ขณะนี้หมอนวดทุกคนมีงานอยู่ กรุณารอจนกว่าจะว่าง','error');
+return;
+}
+const employeeCards=employees.map(e=>{
+const busyJob=employeeBusy(e.id);
+const busy=!!busyJob;
+return `
+<button type="button" class="employee-pick ${busy?'':'available'}"
+data-employee-id="${esc(e.id)}" ${busy?'disabled':''}
+onclick="chooseJobEmployee('${esc(e.id)}')">
+<span class="emp-avatar">${esc((e.name||'?').charAt(0))}</span>
+<strong>${esc(e.name)}</strong>
+<small>${busy?'ไม่ว่าง · '+esc(busyJob.bedName||'มีงานอยู่'):'พร้อมรับงาน'}</small>
+</button>`;
+}).join('');
+const firstAvailable=freeEmployees[0];
+const body=`
+<div class="form-grid">
+<div class="field"><label>เตียง</label><input value="${esc(selectedBed.name)}" disabled></div>
+<div class="field"><label>ประเภทลูกค้า</label><select id="jobCustomerType"><option>ลูกค้าทั่วไป</option><option>ลูกค้าประจำ</option><option>ลูกค้าต่างชาติ</option></select></div>
+<div class="field full"><label>ชื่อลูกค้า (ไม่กรอกได้)</label><input id="jobCustomer" placeholder="ลูกค้าทั่วไป"></div>
+<div class="field full"><label>บริการ</label>
+<select id="jobService" onchange="updateJobPrice()">
+${services.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${s.minutes} นาที · ${money(s.price)}</option>`).join('')}
+</select></div>
+</div>
+<div class="divider"></div>
+<div class="employee-picker-label"><label>เลือกหมอนวด</label><span>แสดง ${employees.length} คน · เลือกได้เฉพาะคนที่ว่าง</span></div>
+<input type="hidden" id="jobEmployee" value="${esc(firstAvailable.id)}">
+<div class="employee-picker">${employeeCards}</div>
+<div class="form-grid" style="margin-top:14px">
+<div class="field"><label>ราคา (บาท)</label><input id="jobPrice" type="number" min="0"></div>
+<div class="field"><label>ส่วนลด (บาท)</label><input id="jobDiscount" type="number" min="0" value="0"></div>
+</div>
+<div class="small">${mode==='start'?'ยืนยันแล้วระบบจะเริ่มจับเวลาทันที':'บันทึกเป็นรายการเตรียมไว้ โดยยังไม่เริ่มจับเวลา'}</div>`;
+modal(
+mode==='start'?'เริ่มนวดรับลูกค้า':'เตรียมรายการลูกค้า',
+`${selectedBed.name} · เลือกบริการและหมอนวด`,
+body,
+`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button>
+<button id="jobSaveBtn" class="btn btn-gold" onclick="saveNewJob('${mode}')">${mode==='start'?'เริ่มนวด':'บันทึกเตรียมไว้'}</button>`,
+true
+);
+chooseJobEmployee(firstAvailable.id);
+updateJobPrice();
+}
+
+function updateJobPrice(){
+const s=S.services.find(x=>String(x.id)===$('jobService')?.value);
+if(s&&$('jobPrice'))$('jobPrice').value=s.price;
+}
+
+async function saveNewJob(mode){
+const btn=$('jobSaveBtn');
+const employeeId=$('jobEmployee')?.value;
+if(!employeeId){toast('กรุณาเลือกหมอนวด','error');return}
+if(!availableEmployee(employeeId)){
+toast('หมอนวดท่านนี้มีงานอยู่แล้ว กรุณาเลือกคนอื่น','error');
+await refreshAll(true);
+return;
+}
+const booking={
+bedId:selectedBed.id,
+customerType:$('jobCustomerType').value,
+customerName:$('jobCustomer').value.trim()||'ลูกค้าทั่วไป',
+employeeId,
+serviceId:$('jobService').value,
+price:Number($('jobPrice').value),
+discount:Number($('jobDiscount').value||0)
+};
+if(booking.discount>booking.price){
+toast('ส่วนลดต้องไม่เกินราคาบริการ','error');
+return;
+}
+busy(btn,true,'กำลังบันทึก...');
+try{
+const r=await api(mode==='start'?'startBooking':'prepareBooking',{booking});
+if(!r.ok)throw Error(r.error||'บันทึกรายการไม่สำเร็จ');
+closeModal();
+toast(mode==='start'?'เริ่มนวดแล้ว ระบบเริ่มจับเวลา':'บันทึกเตรียมรายการแล้ว');
+await refreshAll(true);
+}catch(e){toast(e.message,'error')}
+finally{busy(btn,false)}
+}
+
+function openPrepared(bedId){
+const b=bookingForBed(bedId);
+if(!b){toast('ไม่พบรายการเตรียมไว้ กรุณารีเฟรช','error');return}
+selectedBooking=b;
+modal('รายการเตรียมไว้',`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
+`<div class="employee-row"><div><strong>${esc(b.serviceName)}</strong><small>${Number(b.minutes)} นาที · ${esc(b.employeeName)}</small></div><b>${money(b.price)}</b></div>
+<p class="muted">เมื่อตกลงเริ่มนวด ระบบจะบันทึกเวลาเริ่มต้นและเริ่มนับถอยหลังทันที</p>`,
+`<button class="btn btn-light" onclick="cancelPrepared()">ยกเลิกรายการ</button><button class="btn btn-gold" id="startPreparedBtn" onclick="startPrepared()">เริ่มนวด</button>`);
+}
+
+async function startPrepared(){
+if(!selectedBooking)return;
+const btn=$('startPreparedBtn');
+busy(btn,true,'กำลังเริ่ม...');
+try{
+const r=await api('startPreparedBooking',{bookingId:selectedBooking.id});
+if(!r.ok)throw Error(r.error||'เริ่มนวดไม่สำเร็จ');
+closeModal();
+toast('เริ่มนวดแล้ว ระบบเริ่มจับเวลา');
+await refreshAll(true);
+}catch(e){toast(e.message,'error')}
+finally{busy(btn,false)}
+}
+
+async function cancelPrepared(){
+if(!selectedBooking)return;
+try{
+const r=await api('cancelPreparedBooking',{bookingId:selectedBooking.id});
+if(!r.ok)throw Error(r.error||'ยกเลิกไม่สำเร็จ');
+closeModal();
+toast('ยกเลิกรายการแล้ว');
+await refreshAll(true);
+}catch(e){toast(e.message,'error')}
+}
+
+function openActive(bedId){
+const b=bookingForBed(bedId);
+if(!b){toast('ไม่พบรายการนวด','error');return}
+selectedBooking=b;
+const extras=b.extras||[];
+const available=S.employees.filter(e=>e.active&&availableEmployee(e.id));
+modal('กำลังให้บริการ',`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
+`<div class="stat" style="margin-bottom:14px">
+<div class="stat-top" data-timer-label>${remaining(b)<0?'เวลาเกินกำหนด':'เวลาคงเหลือ'}</div>
+<strong class="timer ${remaining(b)<0?'overdue':''}" data-timer-id="${esc(b.id)}">${timerText(remaining(b))}</strong>
+<small>${esc(b.serviceName)} · ${esc(b.employeeName)}</small>
+</div>
+<div class="employee-row"><div><strong>ยอดบริการ</strong><small>${esc(b.serviceName)}${extras.length?' + '+extras.map(x=>esc(x.serviceName)).join(', '):''}</small></div><b>${money(Number(b.price)+extras.reduce((a,x)=>a+Number(x.price||0),0))}</b></div>
+<div class="form-grid" style="margin-top:12px">
+<div class="field"><label>ส่วนลด (บาท)</label><input id="jobDiscountEdit" type="number" min="0" value="${Number(b.discount||0)}"></div>
+<div class="field"><label>เพิ่มบริการ</label><select id="extraService"><option value="">เลือกบริการเพิ่ม</option>${S.services.filter(s=>s.active).map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${s.minutes} นาที</option>`).join('')}</select></div>
+<div class="field"><label>หมอนวดสำหรับบริการเพิ่ม</label>
+<select id="extraEmployee"><option value="">เลือกหมอนวดที่ว่าง</option>${available.map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select>
+</div>
+<div class="field"><label>ต่อเวลา</label><select id="extendMinutes"><option value="">ไม่ต่อเวลา</option><option value="30">30 นาที</option><option value="60">60 นาที</option><option value="90">90 นาที</option><option value="120">120 นาที</option></select></div>
+</div>`,
+`<button class="btn btn-light" onclick="saveDiscount()">บันทึกส่วนลด</button>
+<button class="btn btn-soft" onclick="addExtra()">เพิ่มบริการ / ต่อเวลา</button>
+<button class="btn btn-gold" onclick="openCheckout()">จบงาน / รับชำระ</button>`,
+true);
+updateTimers();
+}
+
+async function saveDiscount(){
+const d=Number($('jobDiscountEdit').value||0);
+try{
+const r=await api('setBookingDiscount',{bookingId:selectedBooking.id,discount:d});
+if(!r.ok)throw Error(r.error||'บันทึกส่วนลดไม่สำเร็จ');
+closeModal();
+toast('บันทึกส่วนลดแล้ว');
+await refreshAll(true);
+}catch(e){toast(e.message,'error')}
+}
+
+async function addExtra(){
+const serviceId=$('extraService').value;
+const minutes=Number($('extendMinutes').value||0);
+const employeeId=$('extraEmployee').value;
+if(!serviceId&&!minutes){toast('เลือกบริการเพิ่มหรือต่อเวลาก่อน','error');return}
+if(serviceId&&!employeeId){toast('กรุณาเลือกหมอนวดสำหรับบริการเพิ่ม','error');return}
+try{
+if(serviceId){
+let r=await api('addBookingExtra',{extra:{bookingId:selectedBooking.id,kind:'service',serviceId,employeeId}});
+if(!r.ok)throw Error(r.error||'เพิ่มบริการไม่สำเร็จ');
+}
+if(minutes){
+const r=await api('getExtensionSettings');
+const price=Number((r.rates||{})[String(minutes)]||0);
+const x=await api('addBookingExtra',{extra:{bookingId:selectedBooking.id,kind:'extend',minutes,price,employeeId}});
+if(!x.ok)throw Error(x.error||'ต่อเวลาไม่สำเร็จ');
+}
+closeModal();
+toast('อัปเดตรายการแล้ว');
+await refreshAll(true);
+}catch(e){toast(e.message,'error')}
+}
+
+function openCheckout(){
+const b=selectedBooking;
+if(!b)return;
+const extras=b.extras||[];
+const gross=Number(b.price)+extras.reduce((s,x)=>s+Number(x.price||0),0);
+const net=Math.max(0,gross-Number(b.discount||0));
+checkout={booking:b,gross,net};
+modal('รับชำระเงิน',`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
+`<div class="stat"><div class="stat-top">ยอดชำระสุทธิ</div><strong>${money(net)}</strong><small>ยอดก่อนลด ${money(gross)} · ส่วนลด ${money(b.discount)}</small></div>
+<div class="field"><label>วิธีชำระเงิน</label><select id="paymentMethod" onchange="toggleCash()"><option value="เงินสด">เงินสด</option><option value="โอนเงิน">โอนเงิน</option></select></div>
+<div class="field" id="cashField"><label>รับเงินสด</label><input id="cashReceived" type="number" min="0" oninput="calcChange()" placeholder="กรอกจำนวนเงิน"></div>
+<div class="employee-row"><span>เงินทอน</span><b id="changeValue">0 ฿</b></div>`,
+`<button class="btn btn-light" onclick="openActive('${esc(b.bedId)}')">ย้อนกลับ</button><button class="btn btn-gold" id="checkoutBtn" onclick="confirmCheckout()">ยืนยันรับชำระ</button>`);
+}
+
+function toggleCash(){
+$('cashField').classList.toggle('hidden',$('paymentMethod').value!=='เงินสด');
+calcChange();
+}
+function calcChange(){
+if(!checkout)return;
+const rec=Number($('cashReceived')?.value||0);
+$('changeValue').textContent=money(Math.max(0,rec-checkout.net));
+}
+
+async function confirmCheckout(){
+const btn=$('checkoutBtn');
+const method=$('paymentMethod').value;
+const received=method==='เงินสด'?Number($('cashReceived').value||0):checkout.net;
+if(method==='เงินสด'&&received<checkout.net){
+toast('จำนวนเงินที่รับยังไม่ครบยอดชำระ','error');
+return;
+}
+busy(btn,true);
+try{
+const r=await api('finishBooking',{bookingId:checkout.booking.id,paymentMethod:method,cashReceived:received});
+if(!r.ok)throw Error(r.error||'รับชำระไม่สำเร็จ');
+closeModal();
+toast('รับชำระเรียบร้อย เงินทอน '+money(r.changeAmount||0));
+await refreshAll(true);
+}catch(e){toast(e.message,'error')}
+finally{busy(btn,false)}
+}
+
+function renderServices(){
+const rows=S.services||[];
+$('pageContent').innerHTML=`
+<div class="page-head"><div><h1>รายการบริการ</h1><p>จัดการสถานะบริการและตรวจสอบราคา / ระยะเวลา</p></div><button class="btn btn-light" onclick="refreshAll()">↻ รีเฟรช</button></div>
+<div class="panel">
+<div class="panel-head"><div><h3>บริการทั้งหมด</h3><p>รายการบริการที่ใช้ในหน้ารับลูกค้าและคิดเงิน</p></div><span class="small">${rows.length} รายการ</span></div>
+<div class="table-wrap"><table><thead><tr><th>ชื่อบริการ</th><th>หมวดหมู่</th><th>เวลา</th><th>ราคา</th><th>สถานะ</th><th>เปิด / ปิด</th></tr></thead>
+<tbody>${rows.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.category||'-')}</td><td>${Number(s.minutes)} นาที</td><td class="service-price">${money(s.price)}</td><td>${s.active?'เปิดใช้งาน':'ปิดใช้งาน'}</td><td><button class="switch ${s.active?'on':''}" onclick="toggleService('${esc(s.id)}',${!s.active})"></button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">ยังไม่มีบริการในฐานข้อมูล</td></tr>'}</tbody></table></div>
+<div class="small" style="margin-top:12px">หมายเหตุ: การเพิ่มหรือแก้ไขบริการให้จัดการผ่านฐานข้อมูลบริการที่เชื่อมต่อกับระบบ</div>
+</div>`;
+}
+
+async function toggleService(id,active){
+try{
+const r=await api('setServiceActive',{serviceId:id,active});
+if(!r.ok)throw Error(r.error||'เปลี่ยนสถานะไม่สำเร็จ');
+toast('อัปเดตสถานะบริการแล้ว');
+await refreshAll(true);
+}catch(e){toast(e.message,'error')}
+}
+
+function renderStaff(){
+const list=S.employees||[];
+$('pageContent').innerHTML=`
+<div class="page-head"><div><h1>พนักงาน</h1><p>จัดการรายชื่อหมอนวดและสถานะการทำงาน</p></div><button class="btn btn-gold" onclick="openAddEmployee()">＋ เพิ่มพนักงาน</button></div>
+<div class="panel">
+<div class="panel-head"><div><h3>รายชื่อพนักงาน</h3><p>พนักงานที่ปิดใช้งานจะไม่ปรากฏในหน้ารับลูกค้า</p></div><span class="small">${list.length} คน</span></div>
+<div class="employee-list">${list.map(e=>`
+<div class="employee-row"><div><strong>${esc(e.name)}</strong><small>${esc(e.type||'พนักงาน')} · ${esc(e.phone||'ไม่ระบุเบอร์โทร')}</small></div>
+<div class="inline-actions"><span class="small">${e.active?'ทำงาน':'ปิดใช้งาน'}</span><button class="switch ${e.active?'on':''}" onclick="toggleEmployee('${esc(e.id)}',${!e.active})"></button></div></div>`).join('')||'<div class="empty">ยังไม่มีพนักงาน</div>'}</div>
+</div>`;
+}
+
+function openAddEmployee(){
+modal('เพิ่มพนักงาน','กรอกข้อมูลพนักงานใหม่',
+`<div class="form-grid">
+<div class="field"><label>ชื่อพนักงาน</label><input id="empName" placeholder="ชื่อ - นามสกุล"></div>
+<div class="field"><label>เบอร์โทรศัพท์</label><input id="empPhone" placeholder="เบอร์โทร"></div>
+<div class="field"><label>ประเภท</label><select id="empType"><option>ประจำ</option><option>พาร์ตไทม์</option><option>พาร์ตเนอร์</option></select></div>
+<div class="field"><label>เลขทะเบียน (ถ้ามี)</label><input id="empReg"></div>
+</div>`,
+`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold" id="empSave" onclick="saveEmployee()">บันทึกพนักงาน</button>`);
+}
+
+async function saveEmployee(){
+const name=$('empName').value.trim();
+if(!name){toast('กรุณากรอกชื่อพนักงาน','error');return}
+const btn=$('empSave');busy(btn,true);
+try{
+const r=await api('saveEmployee',{employee:{name,phone:$('empPhone').value.trim(),type:$('empType').value,registrationNo:$('empReg').value.trim()}});
+if(!r.ok)throw Error(r.error||'บันทึกไม่สำเร็จ');
+closeModal();toast('เพิ่มพนักงานแล้ว');await refreshAll(true);
+}catch(e){toast(e.message,'error')}
+finally{busy(btn,false)}
+}
+
+async function toggleEmployee(id,active){
+try{
+const r=await api('setEmployeeActive',{employeeId:id,active});
+if(!r.ok)throw Error(r.error||'เปลี่ยนสถานะไม่สำเร็จ');
+toast('อัปเดตพนักงานแล้ว');await refreshAll(true);
+}catch(e){toast(e.message,'error')}
+}
+
+function renderBeds(){
+const list=S.beds||[];
+$('pageContent').innerHTML=`
+<div class="page-head"><div><h1>จัดการเตียง</h1><p>เพิ่มและลบเตียงหรือห้องบริการ</p></div><button class="btn btn-gold" onclick="openAddBed()">＋ เพิ่มเตียง</button></div>
+<div class="panel"><div class="employee-list">${list.map(b=>`
+<div class="employee-row"><div><strong>${esc(b.name)}</strong><small>${esc(b.area||'ห้องหลัก')} · ${esc(b.status||'ว่าง')}</small></div>
+<button class="btn btn-danger" onclick="deleteBed('${esc(b.id)}')" ${bookingForBed(b.id)?'disabled':''}>ลบเตียง</button></div>`).join('')||'<div class="empty">ยังไม่มีเตียง</div>'}</div></div>`;
+}
+
+function openAddBed(){
+modal('เพิ่มเตียง / ห้อง','ตั้งชื่อพื้นที่ให้บริการ',
+`<div class="form-grid"><div class="field"><label>ชื่อเตียง / ห้อง</label><input id="bedName" placeholder="เช่น เตียง 7"></div>
+<div class="field"><label>พื้นที่</label><select id="bedArea"><option>ห้องหลัก</option><option>Aroma</option><option>VIP</option></select></div></div>`,
+`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold" id="bedSave" onclick="saveBed()">บันทึก</button>`);
+}
+
+async function saveBed(){
+const name=$('bedName').value.trim();
+if(!name){toast('กรุณากรอกชื่อเตียง','error');return}
+const btn=$('bedSave');busy(btn,true);
+try{
+const r=await api('saveBed',{bed:{name,area:$('bedArea').value}});
+if(!r.ok)throw Error(r.error||'บันทึกเตียงไม่สำเร็จ');
+closeModal();toast('เพิ่มเตียงแล้ว');await refreshAll(true);
+}catch(e){toast(e.message,'error')}
+finally{busy(btn,false)}
+}
+
+async function deleteBed(id){
+if(!confirm('ยืนยันลบเตียงนี้?'))return;
+try{
+const r=await api('deleteBed',{bedId:id});
+if(!r.ok)throw Error(r.error||'ลบเตียงไม่สำเร็จ');
+toast('ลบเตียงแล้ว');await refreshAll(true);
+}catch(e){toast(e.message,'error')}
+}
+
+function renderPayout(){
+const list=S.services||[];
+$('pageContent').innerHTML=`
+<div class="page-head"><div><h1>ค่ามือพนักงาน</h1><p>กำหนดค่ามือมาตรฐานแยกตามบริการ</p></div><button class="btn btn-gold" onclick="savePayouts()">บันทึกค่ามือทั้งหมด</button></div>
+<div class="panel">
+<div class="panel-head"><div><h3>ค่ามือรายบริการ</h3><p>ระบบบันทึกค่ามือเป็นจำนวนเงิน ณ วันที่ปิดงาน</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>บริการ</th><th>ราคา</th><th>ค่ามือพนักงาน (บาท)</th></tr></thead>
+<tbody>${list.map(s=>`<tr><td><b>${esc(s.name)}</b><div class="small">${s.minutes} นาที</div></td><td>${money(s.price)}</td><td><input class="control" style="max-width:150px" type="number" min="0" data-payout="${esc(s.id)}" value="${Number(S.servicePayouts?.[s.id]||0)}"></td></tr>`).join('')||'<tr><td colspan="3">ยังไม่มีบริการ</td></tr>'}</tbody></table></div>
+</div>
+<div class="panel">
+<div class="panel-head"><div><h3>ค่ามือเมื่อต่อเวลา</h3><p>กำหนดค่ามือเมื่อเพิ่มเวลาการนวด</p></div></div>
+<div class="form-grid">
+<div class="field"><label>30 นาที</label><input id="ext30" type="number" min="0" value="50"></div>
+<div class="field"><label>60 นาที</label><input id="ext60" type="number" min="0" value="100"></div>
+<div class="field"><label>90 นาที</label><input id="ext90" type="number" min="0" value="150"></div>
+<div class="field"><label>120 นาที</label><input id="ext120" type="number" min="0" value="200"></div>
+</div>
+<button class="btn btn-soft" style="margin-top:10px" onclick="saveExtension()">บันทึกค่ามือต่อเวลา</button>
+</div>`;
+loadExtension();
+}
+
+async function savePayouts(){
+const obj={};
+document.querySelectorAll('[data-payout]').forEach(i=>obj[i.dataset.payout]=Number(i.value||0));
+try{
+const r=await api('saveServicePayouts',{servicePayouts:obj});
+if(!r.ok)throw Error(r.error||'บันทึกค่ามือไม่สำเร็จ');
+S.servicePayouts=obj;toast('บันทึกค่ามือเรียบร้อย');
+}catch(e){toast(e.message,'error')}
+}
+
+async function loadExtension(){
+try{
+const r=await api('getExtensionSettings');
+if(r.ok)['30','60','90','120'].forEach(k=>{
+if($('ext'+k))$('ext'+k).value=Number(r.rates?.[k]||0);
+});
+}catch(e){}
+}
+
+async function saveExtension(){
+const rates={30:Number($('ext30').value||0),60:Number($('ext60').value||0),90:Number($('ext90').value||0),120:Number($('ext120').value||0)};
+try{
+const r=await api('saveExtensionSettings',{rates});
+if(!r.ok)throw Error(r.error||'บันทึกไม่สำเร็จ');
+toast('บันทึกค่ามือต่อเวลาแล้ว');
+}catch(e){toast(e.message,'error')}
+}
+
+async function renderReport(){
+const p=$('pageContent');
+p.innerHTML=`
+<div class="page-head"><div><h1>รายงานรายได้</h1><p>ตรวจสอบยอดรับชำระ ส่วนลด และค่ามือพนักงาน</p></div></div>
+<div class="panel">
+<div class="form-grid">
+<div class="field"><label>ช่วงรายงาน</label><select id="reportPeriod" onchange="loadReport()">
+<option value="day" ${reportPeriod==='day'?'selected':''}>รายวัน</option>
+<option value="month" ${reportPeriod==='month'?'selected':''}>รายเดือน</option>
+<option value="year" ${reportPeriod==='year'?'selected':''}>รายปี</option>
+</select></div>
+<div class="field"><label>วันที่อ้างอิง</label><input id="reportDate" type="date" value="${esc(reportDate)}" onchange="loadReport()"></div>
+</div>
+<div id="reportResult" class="muted">กำลังโหลดรายงาน...</div>
+</div>`;
+await loadReport();
+}
+
+async function loadReport(){
+reportPeriod=$('reportPeriod').value;
+reportDate=$('reportDate').value;
+const box=$('reportResult');
+box.textContent='กำลังโหลดรายงาน...';
+try{
+const r=await api('report',{period:reportPeriod,dateKey:reportDate});
+if(!r.ok)throw Error(r.error||'โหลดรายงานไม่สำเร็จ');
+box.innerHTML=`
+<div class="grid stats" style="margin-top:15px">
+<div class="stat"><div class="stat-top">ยอดรับสุทธิ</div><strong>${money(r.total)}</strong></div>
+<div class="stat"><div class="stat-top">ยอดก่อนส่วนลด</div><strong>${money(r.gross)}</strong></div>
+<div class="stat"><div class="stat-top">ส่วนลด</div><strong>${money(r.discount)}</strong></div>
+<div class="stat"><div class="stat-top">จำนวนรายการ</div><strong>${Number(r.count||0)}</strong></div>
+<div class="stat"><div class="stat-top">รายได้ร้าน</div><strong>${money(r.shop)}</strong></div>
+<div class="stat"><div class="stat-top">ค่ามือพนักงาน</div><strong>${money(r.staff)}</strong></div>
+<div class="stat"><div class="stat-top">เงินสด</div><strong>${money(r.cash)}</strong></div>
+<div class="stat"><div class="stat-top">เงินโอน</div><strong>${money(r.transfer)}</strong></div>
+</div>
+<div class="panel" style="box-shadow:none;margin:14px 0 0;padding:0;border:0">
+<div class="panel-head"><div><h3>รายละเอียดการชำระ</h3><p>${esc(r.label||'')}</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>พนักงาน</th><th>ยอดสุทธิ</th><th>วิธีชำระ</th></tr></thead>
+<tbody>${(r.details||[]).map(x=>`<tr><td>${x.paidAt?new Date(x.paidAt).toLocaleString('th-TH'):'-'}</td><td>${esc(x.customerName)}</td><td>${esc(x.serviceName)}</td><td>${esc(x.employeeName)}</td><td><b>${money(x.net)}</b></td><td>${esc(x.paymentMethod)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">ไม่มีรายการในช่วงนี้</td></tr>'}</tbody></table></div>
+</div>`;
+}catch(e){
+box.innerHTML=`<div class="empty" style="color:var(--red)">${esc(e.message)}</div>`;
+}
+}
+
+/* Restore session */
+(async function boot(){
+if(sessionStorage.getItem('hana_token')){
+try{
+$('loginScreen').classList.add('hidden');
+$('app').classList.remove('hidden');
+await refreshAll();
+showPage('dashboard');
+startLoops();
+}catch(e){
+$('app').classList.add('hidden');
+$('loginScreen').classList.remove('hidden');
+}
+}
+})();
 </script>
-</body></html>
+</body>
+</html>
