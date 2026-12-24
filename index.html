@@ -60,10 +60,7 @@ border:1px solid transparent;border-radius:11px;padding:11px 16px;
 font-weight:650;display:inline-flex;align-items:center;justify-content:center;
 gap:8px;transition:.15s;min-height:42px;touch-action:manipulation
 }
-.btn:disabled{opacity:.72;cursor:wait}
-.btn.is-loading{pointer-events:none;position:relative}
-.btn.is-loading::before{content:"";width:14px;height:14px;flex:0 0 14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:hanaBtnSpin .7s linear infinite}
-@keyframes hanaBtnSpin{to{transform:rotate(360deg)}}
+.btn:disabled{opacity:.55;cursor:wait}
 .btn-gold{background:linear-gradient(135deg,#c8ad7c,#a8874d);color:#fff;box-shadow:0 5px 14px #a8874d25}
 .btn-light{background:#fff;border-color:var(--line);color:#555}
 .btn-soft{background:var(--gold-soft);color:#80683d;border-color:#eee3cf}
@@ -117,6 +114,27 @@ justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:10
 .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
 .card,.panel,.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .stat{padding:18px 19px}
+
+.stat-clickable{cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;user-select:none}
+.stat-clickable:hover{transform:translateY(-2px);border-color:var(--gold2);box-shadow:0 10px 28px rgba(52,46,35,.10)}
+.stat-clickable:focus-visible{outline:3px solid #b99a6555;outline-offset:2px}
+.dashboard-job-list{display:grid;gap:10px}
+.dashboard-job-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;background:#fbfaf7;border:1px solid var(--line);border-radius:13px}
+.dashboard-job-main{min-width:0;display:grid;gap:5px}
+.dashboard-job-main strong{font-size:14px}
+.dashboard-job-main small{font-size:12px;color:var(--muted);line-height:1.55}
+.dashboard-job-time{flex-shrink:0;text-align:right;color:var(--green);font-weight:750;font-size:14px}
+.dashboard-job-time small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px}
+.dashboard-bed-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.dashboard-bed-tile{min-width:0;min-height:128px;padding:13px 10px;border:1px solid var(--line);border-radius:14px;background:#fffefa;display:flex;flex-direction:column;gap:7px}
+.dashboard-bed-tile.is-occupied{background:#E2F3E8;border:2px solid #168653;box-shadow:0 4px 14px rgba(22,134,83,.12)}
+.dashboard-bed-tile.is-occupied strong{color:#126B42}
+.dashboard-bed-tile-top{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.dashboard-bed-tile-top strong{font-size:13px}
+.dashboard-bed-tile .tag{font-size:9px;padding:4px 7px;white-space:nowrap}
+.dashboard-bed-tile p{margin:0;font-size:11px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.dashboard-bed-tile.is-occupied p{color:#35684a}
+.dashboard-modal-note{margin:0 0 12px;color:var(--muted);font-size:12px}
 .stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
 .stat-icon{width:34px;height:34px;border-radius:11px;background:var(--gold-soft);color:#947849;display:grid;place-items:center;font-size:17px}
 .stat strong{display:block;font-size:27px;margin-top:12px;font-weight:700;letter-spacing:-.5px}
@@ -340,6 +358,12 @@ border-right:0;border-top:1px solid var(--line);display:block
 .form-grid{grid-template-columns:1fr}
 .form-grid .full{grid-column:auto}
 .modal{padding:17px}
+.dashboard-bed-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dashboard-bed-tile{min-height:116px;padding:10px 8px}
+.dashboard-job-item{align-items:flex-start;padding:11px;gap:8px}
+.dashboard-job-main strong{font-size:12px}
+.dashboard-job-main small{font-size:11px}
+.dashboard-job-time{font-size:12px}
 .choice-grid{grid-template-columns:1fr}
 .topbar-right .small{display:none}
 .employee-picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -458,13 +482,9 @@ if(on){
 if(btn.disabled)return;
 btn.dataset.old=btn.textContent;
 btn.disabled=true;
-btn.classList.add('is-loading');
-btn.setAttribute('aria-busy','true');
 btn.textContent=label||'กำลังดำเนินการ...';
 }else{
 btn.disabled=false;
-btn.classList.remove('is-loading');
-btn.removeAttribute('aria-busy');
 btn.textContent=btn.dataset.old||btn.textContent;
 }
 }
@@ -690,9 +710,9 @@ $('pageContent').innerHTML=`
 <div class="actions"><button class="btn btn-gold" onclick="showPage('floor')">ไปหน้าร้าน →</button></div>
 </div>
 <div class="grid stats">
-<div class="stat"><div class="stat-top">เตียงทั้งหมด <span class="stat-icon">▦</span></div><strong>${beds.length}</strong><small>เตียงที่เปิดใช้งาน</small></div>
-<div class="stat"><div class="stat-top">กำลังนวด <span class="stat-icon">◷</span></div><strong>${live}</strong><small>กำลังให้บริการ</small></div>
-<div class="stat"><div class="stat-top">รอเริ่มนวด <span class="stat-icon">◉</span></div><strong>${ready}</strong><small>รายการเตรียมไว้</small></div>
+<div class="stat stat-clickable" role="button" tabindex="0" title="คลิกเพื่อดูกระดานเตียงทั้งหมด" onclick="openDashboardBedsModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashboardBedsModal()}"><div class="stat-top">เตียงทั้งหมด <span class="stat-icon">▦</span></div><strong>${beds.length}</strong><small>เตียงที่เปิดใช้งาน · คลิกเพื่อดูกระดานเตียง</small></div>
+<div class="stat stat-clickable" role="button" tabindex="0" title="คลิกเพื่อดูรายการที่กำลังนวด" onclick="openDashboardBusyModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashboardBusyModal()}"><div class="stat-top">กำลังนวด <span class="stat-icon">◷</span></div><strong>${live}</strong><small>กำลังให้บริการ · คลิกเพื่อดูรายละเอียด</small></div>
+<div class="stat stat-clickable" role="button" tabindex="0" title="คลิกเพื่อดูรายการรอเริ่มนวด" onclick="openDashboardWaitingModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashboardWaitingModal()}"><div class="stat-top">รอเริ่มนวด <span class="stat-icon">◉</span></div><strong>${ready}</strong><small>รายการเตรียมไว้ · คลิกเพื่อดูรายละเอียด</small></div>
 <div class="stat" role="button" tabindex="0" title="คลิกเพื่อดูสถานะพนักงาน" style="cursor:pointer" onclick="openStaffStatusModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStaffStatusModal()}"><div class="stat-top">พนักงานที่พร้อมทำงาน <span class="stat-icon">♙</span></div><strong>${availableStaff}</strong><small>พร้อมรับลูกค้า · คลิกเพื่อดูรายชื่อ</small></div>
 </div>
 <div class="grid two-col">
@@ -717,6 +737,57 @@ ${activeBookings().map(b=>`
 </section>
 </div>`;
 updateTimers();
+}
+
+function dashboardBedName(job){
+const bed=(S.beds||[]).find(x=>String(x.id)===String(job.bedId));
+return job.bedName||bed?.name||'ไม่ระบุเตียง';
+}
+function dashboardFinishTime(job){
+let end=dt(job.endTime);
+if(!end){
+const start=dt(job.startTime);
+if(start&&Number(job.minutes)>0)end=new Date(start.getTime()+Number(job.minutes)*60000);
+}
+return end?end.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'ไม่ระบุเวลา';
+}
+function openDashboardBusyModal(){
+const jobs=activeBookings().filter(b=>b.status==='กำลังนวด');
+const body=jobs.length?`<div class="dashboard-job-list">${jobs.map(b=>`
+<div class="dashboard-job-item">
+<div class="dashboard-job-main">
+<strong>${esc(dashboardBedName(b))} · ${esc(b.customerName||'ลูกค้าทั่วไป')}</strong>
+<small>บริการ: ${esc(b.serviceName||'-')} · หมอนวด: ${esc(b.employeeName||'-')}<br>ระยะเวลา: ${Number(b.minutes||0)} นาที</small>
+</div>
+<div class="dashboard-job-time">${esc(dashboardFinishTime(b))}<small>เวลาคาดว่าจะเสร็จ</small><small data-timer-id="${esc(b.id)}">${timerText(remaining(b))}</small></div>
+</div>`).join('')}</div>`:'<div class="empty">ขณะนี้ยังไม่มีรายการกำลังนวด</div>';
+modal('รายการกำลังนวด',`กำลังให้บริการ ${jobs.length} รายการ`,body,'<button class="btn btn-light" onclick="closeModal()">ปิด</button>',true);
+updateTimers();
+}
+function openDashboardWaitingModal(){
+const jobs=activeBookings().filter(b=>b.status==='เตรียมไว้');
+const body=jobs.length?`<div class="dashboard-job-list">${jobs.map(b=>`
+<div class="dashboard-job-item">
+<div class="dashboard-job-main">
+<strong>${esc(dashboardBedName(b))} · ${esc(b.customerName||'ลูกค้าทั่วไป')}</strong>
+<small>บริการ: ${esc(b.serviceName||'-')}<br>หมอนวด: ${esc(b.employeeName||'-')} · ${Number(b.minutes||0)} นาที</small>
+</div>
+<div class="dashboard-job-time">รอเริ่มนวด<small>เตรียมบริการแล้ว</small></div>
+</div>`).join('')}</div>`:'<div class="empty">ขณะนี้ไม่มีรายการรอเริ่มนวด</div>';
+modal('รายการรอเริ่มนวด',`เตรียมไว้ ${jobs.length} รายการ`,body,'<button class="btn btn-light" onclick="closeModal()">ปิด</button>',true);
+}
+function openDashboardBedsModal(){
+const beds=(S.beds||[]).filter(b=>b.active);
+const body=beds.length?`<p class="dashboard-modal-note">กระดานเตียงทั้งหมด · สีเขียวหมายถึงเตียงที่มีรายการใช้งานหรือเตรียมบริการอยู่</p><div class="dashboard-bed-board">${beds.map(b=>{
+const job=bookingForBed(b.id);
+const occupied=!!job;
+const status=job?.status==='กำลังนวด'?'กำลังนวด':job?.status==='เตรียมไว้'?'เตรียมไว้':'ว่าง';
+return `<div class="dashboard-bed-tile ${occupied?'is-occupied':''}">
+<div class="dashboard-bed-tile-top"><strong>${esc(b.name||'เตียง')}</strong><span class="tag ${occupied?'tag-live':'tag-free'}">${status}</span></div>
+${job?`<p>${esc(job.customerName||'ลูกค้าทั่วไป')}</p><p>${esc(job.serviceName||'-')}</p><p>หมอนวด: ${esc(job.employeeName||'-')}</p>${job.status==='กำลังนวด'?`<p>เสร็จประมาณ ${esc(dashboardFinishTime(job))}</p>`:''}`:'<p>พร้อมรับลูกค้า</p>'}
+</div>`;
+}).join('')}</div>`:'<div class="empty">ยังไม่มีเตียงที่เปิดใช้งาน</div>';
+modal('กระดานเตียงทั้งหมด',`เตียงที่เปิดใช้งาน ${beds.length} เตียง` ,body,'<button class="btn btn-light" onclick="closeModal()">ปิด</button>',true);
 }
 
 function modal(title,subtitle,body,footer='',wide=false){
@@ -839,9 +910,8 @@ const body=`
 <div class="small">กดเพื่อเลือกหมอนวด · เลือกได้เฉพาะคนที่ว่าง</div>
 </div>
 <div class="form-grid" style="margin-top:14px">
-<div class="field"><label>ราคา (บาท)</label><input id="jobPrice" type="number" min="0" oninput="updateNewJobDiscountPreview()"></div>
-<div class="field"><label>รูปแบบส่วนลด</label><select id="jobDiscountMode" onchange="updateNewJobDiscountPreview()"><option value="baht">ลดเป็นบาท (฿)</option><option value="percent">ลดเป็นเปอร์เซ็นต์ (%)</option></select></div>
-<div class="field full"><label id="jobDiscountLabel">ส่วนลด (บาท)</label><input id="jobDiscount" type="number" min="0" step="0.01" value="0" oninput="updateNewJobDiscountPreview()" placeholder="กรอกส่วนลด"><div class="small" id="jobDiscountPreview">ส่วนลดจริง 0 ฿ · ยอดหลังหักส่วนลด 0 ฿</div></div>
+<div class="field"><label>ราคา (บาท)</label><input id="jobPrice" type="number" min="0"></div>
+<div class="field"><label>ส่วนลด (บาท)</label><input id="jobDiscount" type="number" min="0" value="0"></div>
 </div>
 <div class="small">${mode==='start'?'ยืนยันแล้วระบบจะเริ่มจับเวลาทันที':'บันทึกเป็นรายการเตรียมไว้ โดยยังไม่เริ่มจับเวลา'}</div>`;
 
@@ -857,26 +927,6 @@ updateJobPrice();
 function updateJobPrice(){
 const s=S.services.find(x=>String(x.id)===$('jobService')?.value);
 if(s&&$('jobPrice'))$('jobPrice').value=s.price;
-updateNewJobDiscountPreview();
-}
-
-function discountToAmount(value,mode,gross){
-const n=Number(value||0),base=Math.max(0,Number(gross||0));
-if(!Number.isFinite(n)||n<0)return NaN;
-const amount=mode==='percent'?base*Math.min(n,100)/100:n;
-return Math.round(Math.min(base,Math.max(0,amount))*100)/100;
-}
-
-function updateNewJobDiscountPreview(){
-const mode=$('jobDiscountMode')?.value||'baht';
-const gross=Number($('jobPrice')?.value||0);
-const input=$('jobDiscount');
-const label=$('jobDiscountLabel');
-const preview=$('jobDiscountPreview');
-if(label)label.textContent=mode==='percent'?'ส่วนลด (เปอร์เซ็นต์ %)':'ส่วนลด (บาท)';
-if(input)input.max=mode==='percent'?100:gross;
-const amount=discountToAmount(input?.value,mode,gross);
-if(preview)preview.textContent=Number.isFinite(amount)?'ส่วนลดจริง '+money(amount)+' · ยอดหลังหักส่วนลด '+money(Math.max(0,gross-amount)):'กรุณากรอกส่วนลดให้ถูกต้อง';
 }
 
 async function saveNewJob(mode){
@@ -903,11 +953,11 @@ customerName:$('jobCustomer').value.trim()||'ลูกค้าทั่วไ�
 employeeId,
 serviceId:$('jobService').value,
 price:Number($('jobPrice').value),
-discount:discountToAmount($('jobDiscount').value,$('jobDiscountMode').value,Number($('jobPrice').value||0))
+discount:Number($('jobDiscount').value||0)
 };
 
-if(!Number.isFinite(booking.discount)||booking.discount<0||booking.discount>booking.price){
-toast('กรุณาตรวจสอบส่วนลด ต้องไม่เกินราคาบริการ','error');
+if(booking.discount>booking.price){
+toast('ส่วนลดต้องไม่เกินราคาบริการ','error');
 return;
 }
 
@@ -1018,13 +1068,8 @@ modal('กำลังให้บริการ',
 
 <div class="form-grid" style="margin-top:12px">
 <div class="field">
-<label>รูปแบบส่วนลด</label>
-<select id="jobDiscountEditMode" onchange="changeRunningDiscountMode()"><option value="baht">ลดเป็นบาท (฿)</option><option value="percent">ลดเป็นเปอร์เซ็นต์ (%)</option></select>
-</div>
-<div class="field">
-<label id="jobDiscountEditLabel">ส่วนลด (บาท)</label>
-<input id="jobDiscountEdit" type="number" min="0" step="0.01" value="${Number(b.discount||0)}" oninput="updateRunningDiscountPreview()">
-<div class="small" id="jobDiscountEditPreview"></div>
+<label>ส่วนลด (บาท)</label>
+<input id="jobDiscountEdit" type="number" min="0" value="${Number(b.discount||0)}">
 </div>
 <div class="field">
 <label>เพิ่มบริการ</label>
@@ -1051,62 +1096,30 @@ ${available.map(e=>`<option value="${esc(e.id)}" ${String(e.id)===String(b.emplo
 </select>
 </div>
 </div>`,
-`<button id="saveDiscountBtn" class="btn btn-light" onclick="saveDiscount()">บันทึกส่วนลด</button>
-<button id="addExtraBtn" class="btn btn-soft" onclick="addExtra()">เพิ่มบริการ / ต่อเวลา</button>
+`<button class="btn btn-light" onclick="saveDiscount()">บันทึกส่วนลด</button>
+<button class="btn btn-soft" onclick="addExtra()">เพิ่มบริการ / ต่อเวลา</button>
 <button class="btn btn-gold" onclick="openCheckout()">จบงาน / รับชำระ</button>`,
 true);
 
-updateRunningDiscountPreview();
 updateTimers();
 }
 
-function changeRunningDiscountMode(){
-if(!selectedBooking)return;
-const gross=Number(selectedBooking.price||0)+(selectedBooking.extras||[]).reduce((sum,x)=>sum+Number(x.price||0),0);
-const input=$('jobDiscountEdit');
-const oldAmount=discountToAmount(input?.value,$('jobDiscountEditMode')?.value==='percent'?'baht':'percent',gross);
-const mode=$('jobDiscountEditMode').value;
-if(input){input.value=mode==='percent'?(gross>0?(oldAmount/gross*100).toFixed(2):'0'):oldAmount.toFixed(2);}
-updateRunningDiscountPreview();
-}
-
-function updateRunningDiscountPreview(){
-if(!selectedBooking)return;
-const gross=Number(selectedBooking.price||0)+(selectedBooking.extras||[]).reduce((sum,x)=>sum+Number(x.price||0),0);
-const mode=$('jobDiscountEditMode')?.value||'baht';
-const input=$('jobDiscountEdit');
-const label=$('jobDiscountEditLabel');
-const preview=$('jobDiscountEditPreview');
-if(label)label.textContent=mode==='percent'?'ส่วนลด (เปอร์เซ็นต์ %)':'ส่วนลด (บาท)';
-if(input)input.max=mode==='percent'?100:gross;
-const amount=discountToAmount(input?.value,mode,gross);
-if(preview)preview.textContent=Number.isFinite(amount)?'ส่วนลดจริง '+money(amount)+' · ยอดหลังหักส่วนลด '+money(Math.max(0,gross-amount)):'กรุณากรอกส่วนลดให้ถูกต้อง';
-}
-
 async function saveDiscount(){
-const btn=$('saveDiscountBtn');
-if(btn?.disabled)return;
-if(!selectedBooking){toast('ไม่พบรายการนวด','error');return;}
-const gross=Number(selectedBooking.price||0)+(selectedBooking.extras||[]).reduce((sum,x)=>sum+Number(x.price||0),0);
-const d=discountToAmount($('jobDiscountEdit').value,$('jobDiscountEditMode').value,gross);
-if(!Number.isFinite(d)||d<0||d>gross){toast('กรุณาตรวจสอบจำนวนส่วนลด','error');return;}
-busy(btn,true,'กำลังบันทึกส่วนลด...');
+const d=Number($('jobDiscountEdit').value||0);
 try{
 const r=await api('setBookingDiscount',{bookingId:selectedBooking.id,discount:d});
 if(!r.ok)throw Error(r.error||'บันทึกส่วนลดไม่สำเร็จ');
+
 closeModal();
 toast('บันทึกส่วนลดแล้ว');
 await refreshAll(true);
+
 }catch(e){
 toast(e.message,'error');
-}finally{
-busy(btn,false);
 }
 }
 
 async function addExtra(){
-const btn=$('addExtraBtn');
-if(btn?.disabled)return;
 if(!selectedBooking){
 toast('ไม่พบรายการนวด กรุณาปิดแล้วเปิดรายการใหม่','error');
 return;
@@ -1132,7 +1145,6 @@ return;
 }
 }
 
-busy(btn,true,'กำลังบันทึกบริการ...');
 try{
 if(serviceId){
 const r=await api('addBookingExtra',{
@@ -1168,47 +1180,26 @@ await refreshAll(true);
 
 }catch(e){
 toast(e.message,'error');
-}finally{
-busy(btn,false);
 }
 }
 
-/* รับชำระเงิน: เลือกส่วนลดเป็นบาทหรือเปอร์เซ็นต์ และคำนวณยอดสุทธิทันที */
+/* รับชำระเงิน: Spacebar ใส่ยอดสุทธิ */
 function openCheckout(){
 const b=selectedBooking;
 if(!b)return;
 
 const extras=b.extras||[];
 const gross=Number(b.price)+extras.reduce((s,x)=>s+Number(x.price||0),0);
-const currentDiscount=Math.min(gross,Math.max(0,Number(b.discount||0)));
-checkout={booking:b,gross,net:Math.max(0,gross-currentDiscount),discountAmount:currentDiscount,discountMode:'baht'};
+const net=Math.max(0,gross-Number(b.discount||0));
+
+checkout={booking:b,gross,net};
 
 modal('รับชำระเงิน',
 `${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
-`<div class="field">
-<label>ยอดก่อนหักส่วนลด</label>
-<input value="${gross}" readonly>
-</div>
-
-<div class="form-grid">
-<div class="field">
-<label>รูปแบบส่วนลด</label>
-<select id="checkoutDiscountMode" onchange="changeCheckoutDiscountMode()">
-<option value="baht">ลดเป็นบาท (฿)</option>
-<option value="percent">ลดเป็นเปอร์เซ็นต์ (%)</option>
-</select>
-</div>
-<div class="field">
-<label id="checkoutDiscountLabel">ส่วนลด (บาท)</label>
-<input id="checkoutDiscount" type="number" min="0" max="${gross}" step="0.01" value="${currentDiscount}" oninput="updateCheckoutTotal()" placeholder="กรอกส่วนลด">
-</div>
-</div>
-<div class="stat" style="margin:12px 0">
-<div class="stat-top">ส่วนลดที่คิดเป็นเงินจริง</div>
-<strong id="checkoutDiscountAmount">${money(currentDiscount)}</strong>
-<div class="divider"></div>
+`<div class="stat">
 <div class="stat-top">ยอดชำระสุทธิ</div>
-<strong id="checkoutNet">${money(checkout.net)}</strong>
+<strong>${money(net)}</strong>
+<small>ยอดก่อนลด ${money(gross)} · ส่วนลด ${money(b.discount)}</small>
 </div>
 
 <div class="field">
@@ -1233,49 +1224,6 @@ modal('รับชำระเงิน',
 <button class="btn btn-gold" id="checkoutBtn" onclick="confirmCheckout()">ยืนยันรับชำระ</button>`);
 
 setTimeout(()=>$('cashReceived')?.focus(),100);
-}
-
-function getCheckoutDiscountAmount(){
-if(!checkout)return 0;
-const raw=Number($('checkoutDiscount')?.value||0);
-if(!Number.isFinite(raw)||raw<0)return NaN;
-const amount=$('checkoutDiscountMode')?.value==='percent'?checkout.gross*Math.min(raw,100)/100:raw;
-return Math.round(Math.min(checkout.gross,Math.max(0,amount))*100)/100;
-}
-
-function changeCheckoutDiscountMode(){
-if(!checkout)return;
-const mode=$('checkoutDiscountMode').value;
-const input=$('checkoutDiscount');
-const label=$('checkoutDiscountLabel');
-if(mode==='percent'){
-input.value=checkout.gross>0?(checkout.discountAmount/checkout.gross*100).toFixed(2):0;
-input.max=100;
-label.textContent='ส่วนลด (เปอร์เซ็นต์ %)';
-}else{
-input.value=checkout.discountAmount.toFixed(2);
-input.max=checkout.gross;
-label.textContent='ส่วนลด (บาท)';
-}
-checkout.discountMode=mode;
-updateCheckoutTotal();
-}
-
-function updateCheckoutTotal(){
-if(!checkout)return;
-const mode=$('checkoutDiscountMode')?.value||'baht';
-const input=$('checkoutDiscount');
-if(input)input.max=mode==='percent'?100:checkout.gross;
-const discount=getCheckoutDiscountAmount();
-if(!Number.isFinite(discount)){
-$('checkoutDiscountAmount').textContent='กรุณากรอกตัวเลขที่ถูกต้อง';
-return;
-}
-checkout.discountAmount=discount;
-checkout.net=Math.max(0,Math.round((checkout.gross-discount)*100)/100);
-$('checkoutDiscountAmount').textContent=money(discount);
-$('checkoutNet').textContent=money(checkout.net);
-calcChange();
 }
 
 function cashShortcut(event){
@@ -1307,13 +1255,6 @@ const btn=$('checkoutBtn');
 if(btn?.disabled)return;
 
 const method=$('paymentMethod').value;
-const discount=getCheckoutDiscountAmount();
-if(!Number.isFinite(discount)||discount<0||discount>checkout.gross){
-toast('กรุณาตรวจสอบจำนวนส่วนลด','error');
-return;
-}
-checkout.discountAmount=discount;
-checkout.net=Math.max(0,Math.round((checkout.gross-discount)*100)/100);
 const received=method==='เงินสด'?Number($('cashReceived').value||0):checkout.net;
 
 if(method==='เงินสด'&&received<checkout.net){
@@ -1324,10 +1265,6 @@ return;
 busy(btn,true);
 
 try{
-// บันทึกส่วนลดรวมเป็นจำนวนเงินจริงในระบบเดิม ก่อนปิดบิล
-const discountResult=await api('setBookingDiscount',{bookingId:checkout.booking.id,discount:discount});
-if(!discountResult.ok)throw Error(discountResult.error||'บันทึกส่วนลดไม่สำเร็จ');
-
 const r=await api('finishBooking',{
 bookingId:checkout.booking.id,
 paymentMethod:method,
