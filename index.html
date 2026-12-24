@@ -1,1544 +1,2180 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8f7f3">
-<title>HANA Massage | Management</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5efe4">
+<title>HANA | Massage & Wellness POS</title>
+<!-- HANA Japanese Spa theme assets are stored in ./hana-assets/ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
---bg:#f5f1e9;--paper:#fffefa;--paper2:#f8f4ec;
---gold:#a68a64;--gold2:#d8c3a5;--gold-soft:#f2eadc;
---ink:#383a35;--muted:#827b70;--line:#e8dfd1;
---green:#477b60;--green-soft:#e7f0e7;
---red:#b84f49;--red-soft:#faece9;
---orange:#b77c36;--orange-soft:#fbf1e2;
---shadow:0 8px 28px rgba(52,46,35,.06);
---radius:17px
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{
-margin:0;background:var(--bg);color:var(--ink);
-font-family:Inter,"Noto Sans Thai",Tahoma,sans-serif;
-font-size:14px;-webkit-tap-highlight-color:transparent;
-overscroll-behavior-y:contain
-}
-button,input,select,textarea{font:inherit}
-input,select,textarea{font-size:16px}
-button{cursor:pointer;touch-action:manipulation}
-.hidden{display:none!important}
-.muted{color:var(--muted)}
-.small{font-size:12px;color:var(--muted)}
-#loginScreen{
-min-height:100vh;display:grid;place-items:center;padding:22px;
-background:radial-gradient(circle at 20% 10%,#fff 0,#f7f4ed 45%,#f0ece3 100%)
-}
-.login-card{
-width:min(420px,100%);background:#fff;border:1px solid var(--line);
-border-radius:26px;padding:36px;box-shadow:0 24px 70px #5b4a2b18;text-align:center
-}
-.brand-mark{
-width:58px;height:58px;margin:0 auto 14px;border:1px solid var(--gold2);
-border-radius:18px;display:grid;place-items:center;color:var(--gold);
-font-family:Georgia,serif;font-size:30px
-}
-.login-card h1{font:500 26px Georgia,serif;letter-spacing:.5px;margin:0}
-.login-card p{color:var(--muted);margin:8px 0 26px}
-.field{display:grid;gap:7px;margin:12px 0}
-.field label{font-size:12px;font-weight:650;color:#6f6b63}
-.field input,.field select,.field textarea,.control{
-width:100%;border:1px solid var(--line);border-radius:11px;
-padding:11px 12px;background:#fff;color:var(--ink);outline:none
-}
-.field input:focus,.field select:focus,.field textarea:focus{
-border-color:var(--gold);box-shadow:0 0 0 3px #b9975b18
-}
-.btn{
-border:1px solid transparent;border-radius:11px;padding:11px 16px;
-font-weight:650;display:inline-flex;align-items:center;justify-content:center;
-gap:8px;transition:.15s;min-height:42px;touch-action:manipulation
-}
-.btn:disabled{opacity:.55;cursor:wait}
-.btn-gold{background:linear-gradient(135deg,#c8ad7c,#a8874d);color:#fff;box-shadow:0 5px 14px #a8874d25}
-.btn-light{background:#fff;border-color:var(--line);color:#555}
-.btn-soft{background:var(--gold-soft);color:#80683d;border-color:#eee3cf}
-.btn-danger{background:var(--red-soft);color:var(--red);border-color:#f0d7d4}
-.btn-green{background:var(--green-soft);color:var(--green)}
-.btn-block{width:100%}
-#app{min-height:100vh}
-.sidebar{
-position:fixed;inset:0 auto 0 0;width:244px;background:#fff;
-border-right:1px solid var(--line);padding:22px 15px;
-display:flex;flex-direction:column;z-index:20
-}
-.brand{display:flex;align-items:center;gap:12px;padding:2px 10px 25px}
-.brand .brand-mark{width:42px;height:42px;margin:0;border-radius:13px;font-size:23px}
-.brand strong{display:block;font:500 20px Georgia,serif;letter-spacing:.3px}
-.brand small{color:var(--muted);font-size:10px;letter-spacing:1.4px}
-.nav-label{padding:10px 12px 7px;color:#aaa398;font-size:10px;font-weight:700;letter-spacing:1.3px}
-.nav{display:grid;gap:5px}
-.nav button{
-border:0;background:transparent;color:#6f6b63;text-align:left;
-padding:12px;border-radius:11px;display:flex;align-items:center;gap:12px;
-font-weight:600;min-height:46px
-}
-.nav button .ico{width:21px;text-align:center;color:#a18b62;font-size:17px}
-.nav button.active{background:var(--gold-soft);color:#7e6335}
-.nav button:hover:not(.active){background:#faf9f6}
-.sidebar-foot{
-margin-top:auto;border-top:1px solid var(--line);padding:16px 9px 0;
-display:flex;align-items:center;justify-content:space-between
-}
-.user-pill{display:flex;align-items:center;gap:9px}
-.avatar{
-width:32px;height:32px;border-radius:50%;background:var(--gold-soft);
-color:#927548;display:grid;place-items:center;font-weight:700
-}
-.main{margin-left:244px;min-height:100vh}
-.topbar{
-height:72px;background:#ffffffd9;backdrop-filter:blur(12px);
-border-bottom:1px solid var(--line);display:flex;align-items:center;
-justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:10
-}
-.topbar h2{font-size:17px;margin:0;font-weight:700}
-.topbar-right{display:flex;align-items:center;gap:12px}
-.live-dot{width:7px;height:7px;background:#55a47e;border-radius:50%;display:inline-block;margin-right:6px}
-.content{padding:28px 30px 44px;max-width:1600px;margin:auto}
-.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
-.page-head h1{font-size:23px;margin:0 0 5px;font-weight:700}
-.page-head p{margin:0;color:var(--muted)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.grid{display:grid;gap:16px}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
-.card,.panel,.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.stat{padding:18px 19px}
-.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
-.stat-icon{width:34px;height:34px;border-radius:11px;background:var(--gold-soft);color:#947849;display:grid;place-items:center;font-size:17px}
-.stat strong{display:block;font-size:27px;margin-top:12px;font-weight:700;letter-spacing:-.5px}
-.stat small{color:var(--muted)}
-.panel{padding:20px;margin-bottom:16px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
-.panel-head h3{font-size:15px;margin:0}
-.panel-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
-.two-col{grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr)}
-.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}
-.bed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.dashboard-bed-scroll{
-max-height:560px;overflow-y:auto;overflow-x:hidden;padding:2px 6px 8px 2px;
-scrollbar-width:thin;scrollbar-color:var(--gold2) transparent;
-overscroll-behavior:contain;-webkit-overflow-scrolling:touch
-}
-.dashboard-bed-scroll::-webkit-scrollbar{width:6px}
-.dashboard-bed-scroll::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:10px}
-.dashboard-bed-scroll::-webkit-scrollbar-track{background:transparent}
-.dashboard-bed-scroll .bed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.bed-card{
-background:#fffefa;border:1px solid var(--line);border-radius:16px;
-padding:16px;min-height:170px;display:flex;flex-direction:column;
-gap:10px;transition:.15s
-}
-.bed-card:hover{border-color:#d6c49f;box-shadow:var(--shadow)}
-.bed-head{display:flex;justify-content:space-between;align-items:center}
-.bed-name{font-size:16px;font-weight:750}
-.tag{font-size:11px;padding:5px 9px;border-radius:20px;font-weight:700}
-.tag-free{background:#edf5ef;color:#428263}
-.tag-ready{background:#F4C75E;color:#493000;border:1px solid #D9A62D;font-weight:800}
-.tag-live{background:#168653;color:#fff;border:1px solid #0D6B40;font-weight:800}
-.bed-info{color:var(--muted);font-size:12px;line-height:1.6}
-.timer{font-variant-numeric:tabular-nums;font-size:27px;font-weight:750;letter-spacing:1px;color:#9b7943}
-.timer-label{font-size:10px;color:var(--muted);letter-spacing:1px}
-.timer.overdue{color:var(--green)!important}
-.bed-card.is-live{background:#E2F3E8;border:2px solid #168653;box-shadow:0 5px 20px rgba(22,134,83,.16)}
-.bed-card.is-live .bed-name{color:#126B42}
-.bed-card.is-live .timer,.bed-card.is-live .timer.overdue{color:#087443!important}
-.bed-card.is-live .progress{background:#C7E5D1}
-.bed-card.is-live .progress span{background:#168653}
-.bed-card.is-ready{background:#FFF8E5;border:2px solid #E5B83F;box-shadow:0 5px 18px rgba(229,184,63,.13)}
-.bed-card.is-ready .bed-name{color:#805B0A}
-.bed-actions{display:flex;gap:7px;margin-top:auto}
-.bed-actions .btn{flex:1;padding:8px 9px;font-size:12px}
-.progress{height:5px;background:#f0eee9;border-radius:9px;overflow:hidden}
-.progress span{height:100%;display:block;background:linear-gradient(90deg,#d4c096,#a8874d);border-radius:9px}
-.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #ded8cb;border-radius:14px;background:#fff}
-.table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;min-width:560px}
-th,td{text-align:left;padding:12px 11px;border-bottom:1px solid #f0ede7;vertical-align:middle}
-th{font-size:11px;color:#928c80;background:#fbfaf7;font-weight:700;white-space:nowrap}
-td{font-size:13px}
-tbody tr:last-child td{border-bottom:0}
-.right{text-align:right}
-.service-price{font-weight:750;color:#8c7042}
-.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#62a27f;margin-right:6px}
-.status-off{background:#c5c0b7}
-.inline-actions{display:flex;gap:6px;align-items:center}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.form-grid .full{grid-column:1/-1}
-.divider{height:1px;background:var(--line);margin:16px 0}
-.employee-list{display:grid;gap:9px}
-.employee-row{
-display:flex;justify-content:space-between;align-items:center;
-padding:11px 12px;background:#fbfaf7;border:1px solid #f0ede7;border-radius:12px
-}
-.employee-row strong{font-size:13px}
-.employee-row small{display:block;color:var(--muted);margin-top:3px}
-.switch{width:38px;height:22px;border-radius:20px;border:0;background:#d6d2ca;position:relative}
-.switch:after{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.15s}
-.switch.on{background:#b99a65}
-.switch.on:after{left:19px}
-.employee-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
-.employee-pick{
-min-width:0;min-height:88px;padding:13px 7px;border:1px solid var(--line);
-border-radius:13px;background:#fffefa;color:var(--ink);text-align:center;
-display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-transition:.15s
-}
-.employee-pick:hover:not(:disabled){border-color:var(--gold);background:#fbf7ef}
-.employee-pick.selected{border:2px solid var(--gold);background:#f5eddf;box-shadow:0 3px 12px #a8874d18}
-.employee-pick:disabled{opacity:.48;cursor:not-allowed;background:#f1efeb;border-color:#e6e2da}
-.emp-avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#f0e7d7;color:#947849;font-size:15px;font-weight:700}
-.employee-pick strong{font-size:12px;overflow-wrap:anywhere}
-.employee-pick small{font-size:10px;color:var(--muted)}
-.employee-pick:disabled small{color:var(--red)}
-.employee-picker-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.employee-picker-label label{font-size:12px;font-weight:650;color:#6f6b63}
-.employee-picker-label span{font-size:10px;color:var(--muted)}
-.employee-picker-modal{width:min(650px,100%);max-height:90vh;overflow-y:auto}
-.employee-picker-modal .employee-picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.employee-picker-modal .employee-pick{min-height:100px}
-.employee-picker-modal .modal-head{margin-bottom:14px}
-.employee-picker-modal .modal-foot{border-top:1px solid var(--line);padding-top:14px}
-.modal-backdrop{
-position:fixed;inset:0;background:#24221f70;z-index:50;
-display:grid;place-items:center;padding:16px;
-overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain
-}
-.modal{
-width:min(590px,100%);max-height:92vh;max-height:calc(100dvh - 32px);
-overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 80px #0003
-}
-.modal.wide{width:min(820px,100%)}
-.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
-.modal-head h3{margin:0;font-size:18px}
-.modal-head p{margin:4px 0;color:var(--muted);font-size:12px}
-.close{border:0;background:#f5f3ee;border-radius:9px;width:42px;height:42px;font-size:19px;color:#777;flex-shrink:0}
-.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.choice{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;text-align:left}
-.choice.selected{border-color:var(--gold);background:#fbf7ef}
-.choice strong{display:block}
-.choice small{color:var(--muted)}
-.toast{
-position:fixed;bottom:22px;right:22px;z-index:100;background:#30312f;color:#fff;
-padding:13px 17px;border-radius:12px;box-shadow:0 10px 35px #0002;
-max-width:min(420px,calc(100vw - 40px));font-size:13px
-}
-.toast.error{background:#9e4945}
-.toast.success{background:#39795d}
-.loading{opacity:.7;pointer-events:none}
-.search{max-width:260px}
-
-/* Staff status popup */
-.staff-click-row{cursor:pointer;transition:.15s}
-.staff-click-row:hover{border-color:var(--gold2);background:#faf7f0}
-.staff-status{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;border-radius:30px;font-size:11px;font-weight:750;white-space:nowrap}
-.staff-status-free{background:#e5f2e9;color:#28764d}
-.staff-status-busy{background:#fae9e7;color:#a63e38}
-.staff-status-off{background:#efede9;color:#77736b}
-.staff-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.staff-status-card{min-width:0;min-height:142px;padding:12px 9px;border:1px solid var(--line);border-radius:14px;background:#fffefa;text-align:left;display:flex;flex-direction:column;gap:7px;color:var(--ink)}
-.staff-status-card:hover{border-color:var(--gold);background:#fbf7ef}
-.staff-card-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
-.staff-status-card strong{font-size:13px;overflow-wrap:anywhere}
-.staff-status-card small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
-.staff-status-card .staff-job-summary{line-height:1.4}
-.staff-detail-card{text-align:center;padding:8px 0}
-.staff-detail-avatar{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);color:#947849;font-size:25px;font-weight:750}
-.staff-detail-card h3{margin:0;font-size:19px}
-.staff-detail-card>p{margin:5px 0 12px;color:var(--muted);font-size:12px}
-.staff-detail-line{display:flex;justify-content:space-between;gap:12px;text-align:left;padding:13px 2px;border-bottom:1px solid var(--line);font-size:12px}
-.staff-detail-line span{color:var(--muted)}
-.staff-detail-line strong{text-align:right;overflow-wrap:anywhere}
-.staff-call{margin:12px auto;min-width:150px;text-decoration:none}
-.staff-current-job{margin-top:12px;padding:12px;border-radius:12px;background:var(--red-soft);display:grid;gap:5px;text-align:left;font-size:12px;color:#8d423d}
-.staff-current-job small{color:#9b625d}
-
-/* iPad Portrait */
-@media(min-width:721px) and (max-width:900px){
-.sidebar{
-width:100%;height:66px;inset:auto 0 0;padding:5px 12px;
-border-right:0;border-top:1px solid var(--line);display:block
-}
-.brand,.nav-label,.sidebar-foot{display:none}
-.nav{display:flex;justify-content:space-around;gap:4px}
-.nav button{
-flex:1;justify-content:center;flex-direction:column;gap:3px;
-padding:5px 2px;font-size:11px;min-height:52px
-}
-.nav button .ico{font-size:19px}
-.main{margin-left:0;padding-bottom:75px}
-.content{padding:22px 20px 30px}
-.topbar{padding:0 20px}
-.two-col{grid-template-columns:1fr}
-.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-.bed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.dashboard-bed-scroll{max-height:460px}
-.modal{width:min(680px,100%)}
+:root {
+  --cream:#f7f2e9;
+  --cream2:#eee5d7;
+  --paper:#fffdf8;
+  --wood:#9b7654;
+  --wood-dark:#70543c;
+  --gold:#bd9b68;
+  --text:#514638;
+  --muted:#9b8d7b;
+  --green:#78836b;
+  --green-light:#e8eee3;
+  --pink:#d9a6a5;
+  --pink-light:#f7e9e6;
+  --border:#e9dfd0;
+  --shadow:0 8px 26px rgba(103,78,51,.07);
+  --radius:18px;
 }
 
-/* iPad Landscape */
-@media(min-width:901px) and (max-width:1200px){
-.sidebar{width:200px}
-.main{margin-left:200px}
-.content{padding:22px}
-.two-col{grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr)}
-.bed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.dashboard-bed-scroll{max-height:520px}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:
+    linear-gradient(rgba(250,246,238,.88),rgba(250,246,238,.90)),
+    url('hana-assets/washi-background.jpg') center top / cover fixed,
+    var(--cream);
+  color:var(--text);
+  font-family:'Kanit',sans-serif;
+  font-weight:300;
+  min-height:100vh;
 }
 
-/* Mobile */
-@media(max-width:720px){
-.staff-status-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.staff-status-card{min-height:130px;padding:9px 7px}
-.staff-status-card strong{font-size:11px}
-.staff-status-card .staff-status{font-size:9px;padding:4px 7px}
-.staff-click-row{gap:8px;padding:10px}
-.staff-click-row .inline-actions{gap:5px}
-.staff-click-row .staff-status{font-size:9px;padding:4px 7px}
-.sidebar{
-width:100%;height:calc(62px + env(safe-area-inset-bottom));
-inset:auto 0 0;padding:5px 8px max(5px,env(safe-area-inset-bottom));
-border-right:0;border-top:1px solid var(--line);display:block
-}
-.brand,.nav-label,.sidebar-foot{display:none}
-.nav{display:flex;justify-content:space-around;gap:2px}
-.nav button{flex:1;justify-content:center;flex-direction:column;gap:2px;padding:5px 2px;font-size:9px}
-.nav button .ico{font-size:17px}
-.main{margin:0;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
-.topbar{height:58px;padding:0 16px}
-.content{padding:18px 14px 28px}
-.page-head{flex-direction:column}
-.stats{gap:9px}
-.stat{padding:13px}
-.stat strong{font-size:22px}
-.stat-top{font-size:10px}
-.stat-icon{width:29px;height:29px}
-.bed-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.dashboard-bed-scroll{max-height:480px}
-.dashboard-bed-scroll .bed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.bed-card{padding:12px;min-height:165px}
-.bed-name{font-size:14px}
-.timer{font-size:22px}
-.bed-actions{flex-direction:column}
-.bed-actions .btn{width:100%}
-.panel{padding:15px}
-.form-grid{grid-template-columns:1fr}
-.form-grid .full{grid-column:auto}
-.modal{padding:17px}
-.choice-grid{grid-template-columns:1fr}
-.topbar-right .small{display:none}
-.employee-picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.employee-pick{min-height:78px;padding:8px 3px}
-.employee-pick strong{font-size:10px}
-.employee-pick small{font-size:9px}
-.employee-picker-modal{width:min(560px,100%);padding:16px}
-.employee-picker-modal .employee-picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.employee-picker-modal .employee-pick{min-height:78px;padding:7px 2px}
-.employee-picker-modal .employee-pick strong{font-size:10px}
-.employee-picker-modal .employee-pick small{font-size:9px}
+button,input,select { font:inherit; }
+button { cursor:pointer; }
+
+.app {
+  display:grid;
+  grid-template-columns:245px minmax(0,1fr);
+  min-height:100vh;
 }
 
-@media(hover:none){
-.bed-card:hover{border-color:var(--line);box-shadow:var(--shadow)}
-.employee-pick:hover:not(:disabled){border-color:var(--line);background:#fffefa}
+/* SIDEBAR */
+.sidebar {
+  background:
+    linear-gradient(rgba(246,239,226,.80),rgba(239,229,214,.88)),
+    url('hana-assets/sidebar-wood.jpg') center / cover;
+  border-right:1px solid var(--border);
+  padding:25px 17px;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:5px 9px 25px;
+  border-bottom:1px solid #dfd2c0;
+}
+
+.brand-mark {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#f9f4e9;
+  border:1px solid #d7c3a4;
+  display:grid;
+  place-items:center;
+  color:var(--wood);
+  font-family:'Noto Serif Thai',serif;
+  font-size:25px;
+}
+
+.brand-name {
+  font-family:'Noto Serif Thai',serif;
+  font-size:21px;
+  letter-spacing:2px;
+  color:#73563d;
+  line-height:1.2;
+}
+
+.brand-sub {
+  font-size:10px;
+  color:#a18a70;
+  letter-spacing:2px;
+}
+
+.menu-label {
+  margin:25px 10px 10px;
+  font-size:10px;
+  color:#aa9a84;
+  letter-spacing:1.8px;
+}
+
+.nav {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.nav-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 13px;
+  border-radius:12px;
+  color:#776956;
+  font-size:13px;
+  text-decoration:none;
+  transition:.2s;
+  border:0;
+  background:transparent;
+  text-align:left;
+  width:100%;
+}
+
+.nav-item:hover { background:#e5d9c8; }
+
+.nav-item.active {
+  background:#7b8068;
+  color:#fffdf7;
+  box-shadow:0 5px 14px rgba(82,91,66,.15);
+}
+
+.nav-icon {
+  width:22px;
+  text-align:center;
+  font-size:17px;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  padding:18px 10px 0;
+  border-top:1px solid #dfd2c0;
+}
+
+.shop-status {
+  background:#f8f3e9;
+  border:1px solid #e3d6c3;
+  padding:13px;
+  border-radius:13px;
+}
+
+.status-line {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+}
+
+.green-dot {
+  width:7px;height:7px;
+  border-radius:50%;
+  background:#829374;
+}
+
+.shop-small {
+  font-size:10px;
+  color:#a39481;
+  margin-top:5px;
+}
+
+/* MAIN */
+.main {
+  min-width:0;
+  padding:27px 30px 35px;
+  max-width:1700px;
+  width:100%;
+  margin:auto;
+  position:relative;
+  isolation:isolate;
+}
+.main::after {
+  content:"";
+  position:fixed;
+  right:0;
+  bottom:0;
+  width:clamp(105px,15vw,205px);
+  height:clamp(105px,15vw,205px);
+  background:url('hana-assets/corner-japanese.jpg') right bottom / contain no-repeat;
+  opacity:.72;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:26px;
+  min-height:92px;
+  padding:14px 18px;
+  border-radius:16px;
+  background:linear-gradient(90deg,rgba(250,246,238,.96) 0%,rgba(250,246,238,.82) 42%,rgba(250,246,238,.28) 100%),url('hana-assets/sakura-banner.jpg') right center / auto 100% no-repeat;
+  border:1px solid rgba(225,207,180,.55);
+}
+
+.page-heading h1 {
+  font-family:'Noto Serif Thai',serif;
+  font-weight:600;
+  font-size:25px;
+  margin:0;
+  color:#68513b;
+}
+
+.page-heading p {
+  margin:4px 0 0;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.date-display {
+  background:rgba(255,253,248,.8);
+  border:1px solid var(--border);
+  padding:10px 14px;
+  border-radius:12px;
+  font-size:12px;
+  color:#806b53;
+}
+
+.icon-button {
+  width:40px;height:40px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--paper);
+  color:#947b5c;
+  font-size:17px;
+}
+
+/* STATS */
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.stat-card {
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+
+.stat-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.stat-title {
+  font-size:12px;
+  color:#9a8b79;
+}
+
+.stat-icon {
+  width:34px;height:34px;
+  display:grid;
+  place-items:center;
+  background:#f3eadc;
+  color:#9b7a55;
+  border-radius:11px;
+  font-size:16px;
+}
+
+.stat-number {
+  font-family:'Noto Serif Thai',serif;
+  font-size:25px;
+  font-weight:600;
+  margin-top:12px;
+  color:#65513d;
+  white-space:nowrap;
+}
+
+.stat-foot {
+  color:#aa9b88;
+  font-size:10px;
+  margin-top:3px;
+}
+
+/* SECTION */
+.section {
+  background:rgba(255,253,248,.82);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:21px;
+  box-shadow:var(--shadow);
+  margin-bottom:21px;
+}
+
+.section-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.section-title {
+  font-family:'Noto Serif Thai',serif;
+  font-size:18px;
+  font-weight:600;
+  color:#70563d;
+}
+
+.section-sub {
+  font-size:11px;
+  color:#a19482;
+  margin-top:3px;
+}
+
+.legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+  font-size:10px;
+  color:#928473;
+}
+
+.legend-item {
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.legend-dot {
+  width:8px;height:8px;
+  border-radius:50%;
+}
+
+/* BEDS */
+.bed-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+
+.bed-card {
+  background:#fffdf9;
+  border:1px solid #e8dece;
+  border-radius:15px;
+  padding:0 0 12px;
+  text-align:left;
+  transition:.2s;
+  min-width:0;
+  color:var(--text);
+  position:relative;
+  overflow:hidden;
+}
+
+.bed-card:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(103,78,51,.09);
+  border-color:#cbb28e;
+}
+
+.bed-image-wrap {
+  width:calc(100% - 26px);
+  height:118px;
+  margin:0 13px 10px;
+  border:1px solid #e8dece;
+  border-radius:11px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#f3eadc,#e8dece);
+}
+
+.bed-photo {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+.bed-photo-fallback {
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  color:#9b7654;
+  font-size:34px;
+  background:linear-gradient(135deg,#f3eadc,#e8dece);
+}
+
+.bed-card .bed-top,.bed-card .bed-service,.bed-card .bed-therapist,.bed-card .bed-time { margin-left:13px; margin-right:13px; }
+
+.bed-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+}
+
+.bed-name {
+  font-family:'Noto Serif Thai',serif;
+  font-weight:600;
+  font-size:15px;
+  color:#6d563f;
+}
+
+.bed-symbol { display:none; }
+
+.bed-service {
+  font-size:12px;
+  color:#78664f;
+  min-height:20px;
+}
+
+.bed-therapist {
+  font-size:10px;
+  color:#a19380;
+  margin-top:5px;
+  min-height:16px;
+}
+
+.bed-time {
+  font-size:11px;
+  color:#9b805e;
+  margin-top:9px;
+}
+
+.bed-status {
+  display:inline-flex;
+  align-items:center;
+  border-radius:20px;
+  padding:4px 8px;
+  font-size:9px;
+  white-space:nowrap;
+}
+
+.status-ready {
+  color:#718263;
+  background:#edf1e7;
+}
+
+.status-busy {
+  color:#41633d;
+  background:#e3efdc;
+}
+
+.status-clean {
+  color:#98702f;
+  background:#fbf0d2;
+}
+
+.bed-card.ready { border-top:3px solid #aab69a; }
+.bed-card.busy {
+  border:2px solid #75a96a;
+  border-top:5px solid #57934d;
+  background:#dff0d8;
+  box-shadow:inset 0 0 0 1px rgba(87,147,77,.08);
+}
+.bed-card.clean {
+  border:2px solid #e0bd55;
+  border-top:5px solid #d2a52e;
+  background:#fff0bd;
+  box-shadow:inset 0 0 0 1px rgba(210,165,46,.08);
+}
+.bed-card.busy .bed-image-wrap {border-color:#b5d2aa;}
+.bed-card.clean .bed-image-wrap {border-color:#e8d38e;}
+.bed-card.busy .bed-name {color:#315d2e;}
+.bed-card.clean .bed-name {color:#85621c;}
+.bed-card.busy .bed-service,.bed-card.busy .bed-therapist {color:#42683d;}
+.bed-card.clean .bed-service,.bed-card.clean .bed-therapist {color:#856a2d;}
+.bed-card .bed-time {
+  display:block;
+  margin:12px 10px 2px;
+  padding:10px 5px;
+  border-radius:10px;
+  text-align:center;
+  font-size:25px;
+  line-height:1.25;
+  font-weight:800;
+  letter-spacing:.3px;
+  font-variant-numeric:tabular-nums;
+  color:#765b2d;
+  background:rgba(255,255,255,.48);
+}
+.bed-card.busy .bed-time {color:#285d2b;background:rgba(255,255,255,.58);}
+.bed-card.clean .bed-time {color:#8b651b;background:rgba(255,255,255,.55);font-size:18px;}
+.bed-countdown.overtime {color:#a33f2c !important;background:rgba(255,245,240,.8) !important;}
+@media (max-width:700px) {
+  .bed-card .bed-time {font-size:21px;padding:9px 3px;}
+  .bed-card.clean .bed-time {font-size:16px;}
+}
+
+/* LOWER GRID */
+.lower-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);
+  gap:20px;
+}
+
+.table-wrap { overflow-x:auto; }
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:450px;
+}
+
+th {
+  text-align:left;
+  font-size:10px;
+  font-weight:400;
+  color:#a29482;
+  padding:10px 9px;
+  border-bottom:1px solid var(--border);
+}
+
+td {
+  font-size:11px;
+  color:#74634f;
+  padding:13px 9px;
+  border-bottom:1px solid #f0e9df;
+}
+
+tr:last-child td { border-bottom:0; }
+
+.amount {
+  font-family:'Noto Serif Thai',serif;
+  font-weight:600;
+  color:#806446;
+}
+
+.payment-tag {
+  background:#edf0e7;
+  color:#778368;
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:9px;
+}
+
+.summary-box {
+  background:#f4ecdf;
+  border:1px solid #e7dac7;
+  padding:15px;
+  border-radius:14px;
+  margin-bottom:12px;
+}
+
+.summary-row {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+  color:#897963;
+  margin:9px 0;
+}
+
+.summary-row strong {
+  color:#70573e;
+  font-weight:500;
+}
+
+.summary-total {
+  border-top:1px solid #ddcfba;
+  padding-top:12px;
+  margin-top:13px;
+  font-size:13px;
+}
+
+.quick-actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+
+.quick-button {
+  background:#fffdf8;
+  border:1px solid var(--border);
+  color:#806a50;
+  border-radius:12px;
+  padding:13px 8px;
+  font-size:11px;
+  text-align:center;
+}
+
+.quick-button:hover { background:#f5ecdf; }
+
+.quick-button span {
+  display:block;
+  font-size:19px;
+  margin-bottom:5px;
+}
+
+/* FOOTER */
+.footer {
+  text-align:center;
+  color:#b0a18e;
+  font-size:10px;
+  padding:10px;
+}
+
+/* MODAL */
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:rgba(54,44,33,.38);
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.modal-backdrop.show { display:flex; }
+
+.modal {
+  width:min(480px,100%);
+  background:#fffdf8;
+  border:1px solid #e4d8c7;
+  border-radius:20px;
+  padding:23px;
+  box-shadow:0 20px 70px rgba(45,35,25,.2);
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+.modal-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.modal-title {
+  font-family:'Noto Serif Thai',serif;
+  font-size:20px;
+  color:#70563d;
+}
+
+.close-button {
+  border:0;
+  background:#f2eadf;
+  width:32px;height:32px;
+  border-radius:50%;
+  color:#806b54;
+  font-size:18px;
+}
+
+.form-group { margin-bottom:14px; }
+
+.form-group label {
+  display:block;
+  font-size:12px;
+  color:#8c7b67;
+  margin-bottom:6px;
+}
+
+.form-group select,
+.form-group input {
+  width:100%;
+  border:1px solid #e6dac9;
+  border-radius:10px;
+  padding:11px 12px;
+  background:#fffefa;
+  outline:none;
+  color:#66543f;
+  font-size:13px;
+}
+
+.form-group select:focus,
+.form-group input:focus { border-color:#b99a70; }
+
+.modal-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:19px;
+}
+
+.btn {
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  font-size:12px;
+}
+
+.btn-primary {
+  background:#7b8068;
+  color:white;
+  flex:1;
+}
+
+.btn-secondary {
+  background:#f0e8dc;
+  color:#806b53;
+}
+
+.btn-danger {
+  background:#f7e9e5;
+  color:#a36f61;
+}
+
+.empty-note {
+  font-size:11px;
+  color:#a29482;
+  text-align:center;
+  padding:12px;
+}
+
+
+/* SERVICE MANAGEMENT */
+.service-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.service-form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
+.service-form-grid .form-group{margin:0}
+.service-table{min-width:650px}
+.service-action{display:flex;gap:6px;flex-wrap:wrap}
+.service-action .btn{padding:7px 10px;font-size:11px}
+.service-status{display:inline-block;padding:4px 9px;border-radius:20px;font-size:10px;background:#edf1e7;color:#718263}
+.service-status.inactive{background:#f7e9e5;color:#a36f61}
+.service-counts{display:flex;gap:10px;flex-wrap:wrap}
+.service-count-pill{background:#f4ecdf;border:1px solid #e7dac7;padding:8px 12px;border-radius:11px;font-size:11px;color:#806b53}
+.service-message{font-size:12px;color:#8b7b66;min-height:18px;margin-top:8px}
+.service-price{font-family:'Noto Serif Thai',serif;font-weight:600;color:#806446}
+@media(max-width:760px){.service-form-grid{grid-template-columns:1fr 1fr}.service-form-grid .form-group:first-child{grid-column:1/-1}}
+@media(max-width:420px){.service-form-grid{grid-template-columns:1fr}.service-form-grid .form-group:first-child{grid-column:auto}}
+
+
+/* EMPLOYEE STATUS & GLOBAL SERVICE FEE MANAGEMENT */
+.employee-form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:12px}
+.employee-form-grid .form-group{margin:0}
+.employee-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.employee-table{min-width:720px}
+.employee-message,.fee-message{font-size:12px;min-height:18px;margin-top:9px;color:#718263}
+.employee-status{display:inline-block;padding:4px 9px;border-radius:20px;background:#edf1e7;color:#718263;font-size:10px}
+.employee-status.inactive{background:#f7e9e5;color:#a36f61}
+.fee-panel{margin-top:18px;border-top:1px solid var(--border);padding-top:18px}
+.fee-table{min-width:720px}
+.fee-table input,.fee-table select{width:100%;min-width:90px;padding:8px;border:1px solid var(--border);border-radius:9px;background:#fffdf8;color:var(--text)}
+.fee-help{font-size:11px;color:var(--muted);line-height:1.7;margin:6px 0 12px}
+.switch-control{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.switch-control input{position:absolute;opacity:0;width:1px;height:1px}
+.switch-track{width:42px;height:24px;border-radius:20px;background:#d8cfc2;display:inline-block;position:relative;transition:.2s;vertical-align:middle}
+.switch-track:after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0002;transition:.2s}
+.switch-control input:checked + .switch-track{background:#849174}
+.switch-control input:checked + .switch-track:after{transform:translateX(18px)}
+.switch-control input:focus-visible + .switch-track{outline:2px solid #bd9b68;outline-offset:2px}
+.switch-label{font-size:11px;color:#82745f}
+.fee-toggle-cell{min-width:112px}
+.fee-row-disabled{opacity:.55}
+.fee-row-disabled input,.fee-row-disabled select{background:#f2eee7}
+
+@media(max-width:760px){.employee-form-grid{grid-template-columns:1fr 1fr}.employee-form-grid .form-group:first-child{grid-column:1/-1}}
+@media(max-width:420px){.employee-form-grid{grid-template-columns:1fr}.employee-form-grid .form-group:first-child{grid-column:auto}}
+
+/* BED POPUP - TWO COLUMN / THERAPIST BOARD */
+#bedModal .modal{width:min(940px,100%);padding:24px;}
+.bed-popup-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;}
+.bed-popup-panel{background:#fbf8f1;border:1px solid #e9dfd0;border-radius:15px;padding:16px;min-width:0;}
+.bed-popup-panel-title{font-family:'Noto Serif Thai',serif;font-size:16px;color:#70563d;font-weight:600;margin:0 0 13px;}
+.bed-details-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px;}
+.bed-details-grid .form-group{margin:0;min-width:0;}
+.bed-details-grid .form-group.service-field{grid-column:1/-1;}
+.bed-details-grid input,.bed-details-grid select{min-width:0;}
+.therapist-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;}
+.therapist-card{border:1px solid #dfe6d8;background:#f0f4eb;color:#617354;border-radius:12px;min-height:83px;padding:10px 5px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;text-align:center;transition:.15s;}
+.therapist-card:hover{border-color:#8fa17d;transform:translateY(-1px);}
+.therapist-card.active{background:#e5efdf;border:1.5px solid #829873;color:#506747;}
+.therapist-card.selected{box-shadow:inset 0 0 0 2px #748b64;background:#dcebd4;}
+.therapist-card.busy,.therapist-card:disabled{background:#f2eee8;border-color:#e5ddd1;color:#a79b8a;cursor:not-allowed;opacity:.8;}
+.therapist-avatar{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#d9e5d1;color:#5f7751;font-size:14px;}
+.therapist-card.busy .therapist-avatar{background:#e9e1d7;color:#9b8b79;}
+.therapist-name{font-size:11px;line-height:1.35;overflow-wrap:anywhere;}
+.therapist-state{font-size:9px;opacity:.85;}
+.therapist-legend{font-size:10px;color:#8c7b67;margin:0 0 10px;}
+.bed-popup-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px;}
+.bed-popup-actions .btn{min-height:43px;}
+.btn-start{background:#718563;color:white;}
+.btn-cancel{background:#f4e8e3;color:#a36f61;}
+@media(max-width:680px){
+ #bedModal .modal{padding:16px;max-height:94vh;}
+ .bed-popup-grid{grid-template-columns:1fr;gap:12px;}
+ .therapist-board{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}
+ .therapist-card{min-height:76px;padding:8px 3px;}
+ .bed-popup-actions{gap:7px;}
+ .bed-popup-actions .btn{padding:10px 5px;font-size:11px;}
+}
+@media(max-width:380px){.therapist-board{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+
+/* HANA extension and checkout dialogs */
+.extend-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.extend-option{border:1px solid #e4d7c4;background:#fbf7ef;border-radius:15px;padding:18px 8px;text-align:center;color:#66533f;cursor:pointer;min-height:116px}
+.extend-option strong{display:block;font-size:27px;color:#6f805d;font-family:'Noto Serif Thai',serif}
+.extend-option span{display:block;font-size:12px;margin-top:7px}
+.extend-option.selected{background:#e8efdf;border:2px solid #829873}
+.extend-price{font-weight:700;font-size:17px!important;color:#a17b43!important}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.payment-choice{display:flex;gap:10px;margin:12px 0}
+.payment-choice label{flex:1;border:1px solid #e4d7c4;border-radius:12px;padding:13px;text-align:center;cursor:pointer;background:#fbf8f1}
+.payment-choice input{margin-right:7px;accent-color:#748663}
+.checkout-total{background:#f4efe5;border-radius:14px;padding:16px;margin:14px 0}
+.checkout-total .grand{font-size:30px;font-weight:800;color:#718563}
+.change-display{font-size:20px;font-weight:800;color:#718563;margin-top:8px}
+.hana-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9999;background:#414936;color:#fff;padding:12px 20px;border-radius:12px;box-shadow:0 8px 30px #0002;font-size:13px;max-width:min(92vw,520px);text-align:center}
+.settings-prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.settings-prices .form-group{margin:0}
+@media(max-width:600px){.extend-board{gap:7px}.extend-option{padding:13px 4px;min-height:100px}.extend-option strong{font-size:22px}.checkout-grid,.settings-prices{grid-template-columns:1fr 1fr}}
+
+/* RESPONSIVE */
+@media(max-width:1100px) {
+  .app { grid-template-columns:205px minmax(0,1fr); }
+  .main { padding:23px 20px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bed-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:760px) {
+  .app { display:block; }
+  .sidebar { background-position:center 38%; }
+  .sidebar {
+    min-height:auto;
+    padding:10px 13px;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    flex-direction:row;
+    align-items:center;
+    overflow-x:auto;
+  }
+  .brand {
+    border:0;
+    padding:0 12px 0 0;
+    flex-shrink:0;
+  }
+  .brand-mark { width:38px;height:38px;font-size:20px; }
+  .brand-name { font-size:16px; }
+  .brand-sub { font-size:8px; }
+  .menu-label,.sidebar-bottom { display:none; }
+  .nav {
+    flex-direction:row;
+    gap:5px;
+    min-width:max-content;
+  }
+  .nav-item {
+    width:auto;
+    padding:9px 11px;
+    font-size:11px;
+    white-space:nowrap;
+  }
+  .nav-icon { font-size:14px;width:auto; }
+  .main { padding:19px 13px 25px; }
+  .topbar {
+    align-items:flex-start;
+    background-size:cover, auto 100%;
+    background-position:center, right center;
+  }
+  .page-heading h1 { font-size:21px; }
+  .date-display { display:none; }
+  .welcome { padding:18px; }
+  .welcome h2 { font-size:17px; }
+  .welcome-tag { font-size:9px; }
+  .stats { gap:9px; }
+  .stat-card { padding:13px; }
+  .stat-number { font-size:21px; }
+  .stat-title { font-size:10px; }
+  .stat-icon { width:29px;height:29px;font-size:14px; }
+  .section { padding:15px; }
+  .section-title { font-size:16px; }
+  .lower-grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:420px) {
+  .bed-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .bed-card { padding:0 0 10px; }
+  .bed-image-wrap { height:104px; }
+  .bed-name { font-size:13px; }
+  .bed-symbol { font-size:21px; }
+  .bed-service { font-size:11px; }
+  .legend { gap:8px; }
 }
 </style>
 </head>
 
 <body>
-<section id="loginScreen">
-<div class="login-card">
-<div class="brand-mark">H</div>
-<h1>HANA Massage</h1>
-<p>PREMIUM MASSAGE MANAGEMENT</p>
-<div class="field" style="text-align:left">
-<label for="pin">รหัสผู้ดูแล</label>
-<input id="pin" type="password" inputmode="numeric" placeholder="กรอกรหัสผ่าน" onkeydown="if(event.key==='Enter')login()">
-</div>
-<div id="loginError" class="small" style="color:var(--red);min-height:18px;margin:8px 0"></div>
-<button id="loginBtn" class="btn btn-gold btn-block" onclick="login()">เข้าสู่ระบบ</button>
-<div class="small" style="margin-top:18px">HANA Massage · Management System</div>
-</div>
-</section>
+<div class="app">
 
-<div id="app" class="hidden">
-<aside class="sidebar">
-<div class="brand">
-<div class="brand-mark">H</div>
-<div><strong>HANA Massage</strong><small>MANAGEMENT</small></div>
-</div>
-<div class="nav-label">MAIN MENU</div>
-<nav class="nav">
-<button data-page="dashboard" class="active" onclick="showPage('dashboard')"><span class="ico">⌂</span>ภาพรวม</button>
-<button data-page="floor" onclick="showPage('floor')"><span class="ico">▦</span>หน้าร้าน / เตียง</button>
-<button data-page="services" onclick="showPage('services')"><span class="ico">✧</span>บริการ</button>
-<button data-page="staff" onclick="showPage('staff')"><span class="ico">♙</span>พนักงาน</button>
-<button data-page="beds" onclick="showPage('beds')"><span class="ico">▤</span>จัดการเตียง</button>
-<button data-page="payout" onclick="showPage('payout')"><span class="ico">฿</span>ค่ามือพนักงาน</button>
-<button data-page="report" onclick="showPage('report')"><span class="ico">▥</span>รายงาน</button>
-</nav>
-<div class="sidebar-foot">
-<div class="user-pill"><div class="avatar">H</div><div><b style="font-size:12px">ผู้ดูแลร้าน</b><div class="small">Administrator</div></div></div>
-<button class="btn btn-light" onclick="logout()" title="ออกจากระบบ">ออก</button>
-</div>
-</aside>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">花</div>
+      <div>
+        <div class="brand-name">HANA</div>
+        <div class="brand-sub">MASSAGE & WELLNESS</div>
+      </div>
+    </div>
 
-<main class="main">
-<header class="topbar">
-<h2 id="topTitle">ภาพรวมร้าน</h2>
-<div class="topbar-right">
-<span class="small"><i class="live-dot"></i>เชื่อมต่อระบบ</span>
-<button class="btn btn-light" onclick="refreshAll()">↻ <span class="small">รีเฟรช</span></button>
-</div>
-</header>
-<div id="pageContent" class="content"></div>
-</main>
+    <div class="menu-label">MAIN MENU</div>
+    <nav class="nav">
+      <button class="nav-item active" onclick="showPage('dashboard',this)">
+        <span class="nav-icon">⌂</span> หน้าหลัก
+      </button>
+      <button class="nav-item" onclick="showPage('beds',this)">
+        <span class="nav-icon">▤</span> จัดการเตียงนวด
+      </button>
+      <button class="nav-item" onclick="showPage('booking',this)">
+        <span class="nav-icon">▣</span> รายการจอง
+      </button>
+      <button class="nav-item" onclick="showPage('services',this)">
+        <span class="nav-icon">✿</span> รายการบริการ
+      </button>
+      <button class="nav-item" onclick="showPage('employees',this)">
+        <span class="nav-icon">♙</span> พนักงาน / หมอนวด
+      </button>
+      <button class="nav-item" onclick="showPage('sales',this)">
+        <span class="nav-icon">฿</span> ขายและคิดเงิน
+      </button>
+    </nav>
+
+    <div class="menu-label">MANAGEMENT</div>
+    <nav class="nav">
+      <button class="nav-item" onclick="showPage('reports',this)">
+        <span class="nav-icon">▥</span> รายงานยอดขาย
+      </button>
+      <button class="nav-item" onclick="showPage('closing',this)">
+        <span class="nav-icon">◷</span> ปิดยอดประจำวัน
+      </button>
+      <button class="nav-item" onclick="showPage('extensionFees',this)">
+        <span class="nav-icon">◷</span> ค่ามือต่อเวลา
+      </button>
+      <button class="nav-item" onclick="showPage('settings',this)">
+        <span class="nav-icon">⚙</span> ตั้งค่าระบบ
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="shop-status">
+        <div class="status-line">
+          <span class="green-dot"></span>
+          <strong>ระบบพร้อมใช้งาน</strong>
+        </div>
+        <div class="shop-small">HANA Massage & Wellness</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="page-heading">
+        <h1 id="pageTitle">หน้าหลัก</h1>
+        <p>ภาพรวมการให้บริการ</p>
+      </div>
+      <div class="top-actions">
+        <div class="date-display" id="todayDate">กำลังโหลดวันที่...</div>
+        <button class="icon-button" title="แจ้งเตือน" onclick="showNotice()">♧</button>
+      </div>
+    </header>
+
+    <div id="dashboardPage">
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">ยอดขายวันนี้</span>
+            <span class="stat-icon">฿</span>
+          </div>
+          <div class="stat-number" id="todaySales">฿ 0</div>
+          <div class="stat-foot">ยอดขายรวมประจำวัน</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">ลูกค้าวันนี้</span>
+            <span class="stat-icon">♙</span>
+          </div>
+          <div class="stat-number" id="todayCustomers">0</div>
+          <div class="stat-foot">จำนวนรายการใช้บริการ</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">เตียงที่กำลังใช้งาน</span>
+            <span class="stat-icon">▤</span>
+          </div>
+          <div class="stat-number" id="busyBeds">0 / 8</div>
+          <div class="stat-foot">สถานะเตียงนวด</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-title">ค่ามือพนักงาน</span>
+            <span class="stat-icon">♧</span>
+          </div>
+          <div class="stat-number" id="todayFees">฿ 0</div>
+          <div class="stat-foot">ค่ามือรวมประจำวัน</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-title">สถานะเตียงนวด</div>
+            <div class="section-sub">เลือกเตียงเพื่อดูรายละเอียดและจัดการการใช้บริการ</div>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><i class="legend-dot" style="background:#aab69a"></i> ว่าง</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#78a66d"></i> กำลังนวด</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#dfbd62"></i> เตรียมพร้อม</span>
+          </div>
+        </div>
+        <div class="bed-grid" id="bedGrid"></div>
+      </section>
+
+      <div class="lower-grid">
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-title">รายการขายล่าสุด</div>
+              <div class="section-sub">รายการใช้บริการและการชำระเงิน</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>เวลา</th><th>บริการ</th><th>เตียง / หมอ</th>
+                  <th>ระยะเวลา</th><th>ค่ามือ</th><th>ยอดชำระ</th><th>ช่องทาง</th>
+                </tr>
+              </thead>
+              <tbody id="salesTable">
+                <tr><td colspan="7" class="empty-note">ยังไม่มีรายการขาย</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-title">สรุปประจำวัน</div>
+              <div class="section-sub">ภาพรวมการให้บริการวันนี้</div>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>จำนวนเตียงทั้งหมด</span><strong>8 เตียง</strong>
+            </div>
+            <div class="summary-row">
+              <span>เตียงว่าง</span><strong id="readyCount">8 เตียง</strong>
+            </div>
+            <div class="summary-row">
+              <span>กำลังให้บริการ</span><strong id="busyCount">0 เตียง</strong>
+            </div>
+            <div class="summary-row">
+              <span>รับเงินสด</span><strong id="cashTotal">฿ 0</strong>
+            </div>
+            <div class="summary-row">
+              <span>เงินโอน</span><strong id="transferTotal">฿ 0</strong>
+            </div>
+            <div class="summary-row">
+              <span>รายการค่ามือหมอ</span><strong id="todayTherapistFee">฿ 0</strong>
+            </div>
+            <div class="summary-row">
+              <span>ยอดเข้าร้าน</span><strong id="shopIncome">฿ 0</strong>
+            </div>
+            <div class="summary-row summary-total">
+              <span>ยอดรวมวันนี้</span><strong id="summaryTotal">฿ 0</strong>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button class="quick-button" onclick="showPage('beds')">
+              <span>▤</span>จัดการเตียง
+            </button>
+            <button class="quick-button" onclick="showPage('sales')">
+              <span>฿</span>คิดเงิน
+            </button>
+            <button class="quick-button" onclick="showPage('employees')">
+              <span>♙</span>พนักงาน
+            </button>
+            <button class="quick-button" onclick="showPage('reports')">
+              <span>▥</span>ดูรายงาน
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="servicesPage" style="display:none">
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-title">จัดการรายการบริการ</div>
+            <div class="section-sub">เพิ่ม แก้ไขราคา ระยะเวลา และค่ามือหมอ โดยบันทึกลง Google Sheets</div>
+          </div>
+          <div class="service-counts">
+            <span class="service-count-pill">รายการทั้งหมด <strong id="serviceTotal">0</strong></span>
+            <span class="service-count-pill">เปิดใช้งาน <strong id="serviceActive">0</strong></span>
+          </div>
+        </div>
+        <div class="service-form-grid">
+          <div class="form-group"><label for="serviceNameInput">ชื่อรายการบริการ</label><input id="serviceNameInput" placeholder="เช่น นวดไทย" maxlength="100"></div>
+          <div class="form-group"><label for="serviceDurationInput">เวลา (นาที)</label><input id="serviceDurationInput" type="number" min="1" step="1" placeholder="60"></div>
+          <div class="form-group"><label for="servicePriceInput">ราคาบริการ (บาท)</label><input id="servicePriceInput" type="number" min="0" step="0.01" placeholder="300"></div>
+          <div class="form-group"><label for="serviceFeeInput">ค่ามือหมอ (บาท)</label><input id="serviceFeeInput" type="number" min="0" step="0.01" placeholder="100"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="serviceSaveButton" onclick="saveService()">บันทึกรายการ</button>
+          <button class="btn btn-secondary" onclick="resetServiceForm()">ล้างข้อมูล</button>
+          <button class="btn btn-secondary" onclick="loadServices(true)">↻ โหลดข้อมูลใหม่</button>
+        </div>
+        <div class="service-message" id="serviceMessage" role="status"></div>
+      </section>
+      <section class="section">
+        <div class="section-header"><div><div class="section-title">รายการบริการในระบบ</div><div class="section-sub">ข้อมูลจาก Google Sheets แท็บ Services</div></div></div>
+        <div class="table-wrap">
+          <table class="service-table">
+            <thead><tr><th>ชื่อบริการ</th><th>เวลา</th><th>ราคาบริการ</th><th>ค่ามือหมอ</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
+            <tbody id="servicesTableBody"><tr><td colspan="6" class="empty-note">กำลังโหลดรายการบริการ...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div id="employeesPage" style="display:none">
+      <section class="section">
+        <div class="section-header"><div><div class="section-title">จัดการพนักงาน / หมอนวด</div><div class="section-sub">เพิ่มข้อมูลพนักงาน และกำหนดประเภทการทำงาน</div></div></div>
+        <div class="employee-form-grid">
+          <div class="form-group"><label for="employeeNameInput">ชื่อพนักงาน / หมอนวด</label><input id="employeeNameInput" maxlength="100" placeholder="ชื่อ-นามสกุล"></div>
+          <div class="form-group"><label for="employeePhoneInput">เบอร์โทรศัพท์</label><input id="employeePhoneInput" maxlength="30" placeholder="08xxxxxxxx"></div>
+          <div class="form-group"><label for="employeeTypeInput">ประเภทพนักงาน</label><select id="employeeTypeInput"><option value="ประจำ">ประจำ</option><option value="พาร์ทไทม์">พาร์ทไทม์</option></select></div>
+          <div class="form-group"><label for="employeeRegInput">เลขทะเบียน / รหัสพนักงาน</label><input id="employeeRegInput" maxlength="50" placeholder="ไม่บังคับ"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="employeeSaveButton" onclick="saveEmployee()">บันทึกพนักงาน</button>
+          <button class="btn btn-secondary" onclick="resetEmployeeForm()">ล้างข้อมูล</button>
+          <button class="btn btn-secondary" onclick="loadEmployees(true)">↻ โหลดข้อมูลใหม่</button>
+        </div>
+        <div id="employeeMessage" class="employee-message" role="status"></div>
+      </section>
+      <section class="section">
+        <div class="section-header"><div><div class="section-title">รายชื่อพนักงานในระบบ</div><div class="section-sub">ข้อมูลจาก Google Sheets แท็บ Employees</div></div></div>
+        <div class="table-wrap"><table class="service-table employee-table"><thead><tr><th>ชื่อพนักงาน</th><th>เบอร์โทร</th><th>ประเภท</th><th>รหัสพนักงาน</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="employeesTableBody"><tr><td colspan="6" class="empty-note">กำลังโหลดข้อมูล...</td></tr></tbody></table></div>
+      </section>
+      <section class="section">
+        <div class="section-title">กำหนดค่ามือหมอรายบริการ</div>
+        <div class="section-sub">กำหนดค่ามือกลางของแต่ละบริการ ใช้จำนวนเดียวกันกับหมอนวดทุกคน</div>
+        <div class="service-toolbar" style="margin:12px 0 8px"><p class="fee-help" style="margin:0">เปิดสวิตช์เพื่อใช้ค่ามือที่กำหนด ปิดสวิตช์เพื่อกลับไปใช้ค่ามือมาตรฐานจากหน้ารายการบริการ</p><button class="btn btn-secondary" onclick="loadServiceFees(true)">↻ โหลดค่ามือใหม่</button></div>
+        <div class="table-wrap"><table class="service-table fee-table"><thead><tr><th>รายการบริการ</th><th>ราคาบริการ</th><th>สถานะค่ามือ</th><th>รูปแบบค่ามือ</th><th>ค่ามือ</th><th>ตัวอย่างค่ามือ</th></tr></thead><tbody id="employeeFeesTableBody"><tr><td colspan="6" class="empty-note">กำลังโหลดค่ามือกลาง...</td></tr></tbody></table></div>
+        <div class="modal-actions"><button class="btn btn-primary" id="feeSaveButton" onclick="saveServiceFees()" disabled>บันทึกค่ามือทั้งหมด</button></div>
+        <div id="feeMessage" class="fee-message" role="status"></div>
+      </section>
+    </div>
+
+    <section class="section" id="otherPage" style="display:none">
+      <div class="section-title" id="otherTitle">หน้าระบบ</div>
+      <p class="section-sub" id="otherDescription">ส่วนนี้จะพัฒนาในขั้นตอนถัดไป</p>
+      <div class="empty-note" style="padding:35px 10px">หน้านี้ยังอยู่ระหว่างการพัฒนา<br>ข้อมูลจะเชื่อมต่อกับ Google Sheets ในขั้นตอนถัดไป</div>
+      <button class="btn btn-primary" onclick="showPage('dashboard')">กลับหน้าหลัก</button>
+    </section>
+
+    <div class="footer">
+      HANA MASSAGE & WELLNESS · Japanese Minimal Wellness
+    </div>
+  </main>
 </div>
 
-<div id="modalRoot"></div>
-<div id="toast" class="toast hidden"></div>
+<!-- BED MODAL -->
+<div class="modal-backdrop" id="bedModal" onclick="backdropClose(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalBedTitle">รายละเอียดเตียง</div>
+      <button class="close-button" onclick="closeBedModal()">×</button>
+    </div>
+
+    <div id="bedModalContent"></div>
+  </div>
+</div>
+
 <script>
-'use strict';
+/*
+  HANA MASSAGE POS
+  Frontend version 2.0 - Google Sheets POS persistence
 
-const API_URL='https://script.google.com/macros/s/AKfycbzkrUYV_SZEpU4BEeRii2pGtctZiYwiO1Ae7oKZ8FaPyNHH3B8h385v_I59nDm1Rg/exec';
-const $=id=>document.getElementById(id);
-const money=n=>(Number(n)||0).toLocaleString('th-TH',{maximumFractionDigits:2})+' ฿';
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={beds:[],employees:[],services:[],servicePayouts:{},activeBookings:[]};
-let page='dashboard',selectedBed=null,selectedBooking=null,checkout=null;
-let timer=null,poll=null,toastTimer=null,reportPeriod='day';
-let reportDate=new Date().toLocaleDateString('en-CA');
+  ข้อมูลบริการเชื่อมต่อ Google Sheets ผ่าน Apps Script JSONP
+  ส่วนเตียงและยอดขายบางส่วนยังเป็นโหมดตัวอย่าง
+*/
 
-let refreshPromise=null;
-let lastRefreshTime=0;
-
-async function api(action,data={}){
-const token=sessionStorage.getItem('hana_token')||'';
-const res=await fetch(API_URL,{
-method:'POST',
-cache:'no-store',
-headers:{'Content-Type':'text/plain;charset=utf-8'},
-body:JSON.stringify({action,token,...data})
-});
-if(!res.ok)throw Error('เชื่อมต่อ API ไม่สำเร็จ ('+res.status+')');
-const out=await res.json();
-if(out&&out.ok===false&&/เซสชันหมดอายุ/.test(out.error||'')){
-sessionStorage.removeItem('hana_token');
-location.reload();
+const HANA_POS_STORAGE_KEY = 'HANA_POS_DASHBOARD_V14';
+function hanaToast(message){
+  let el=document.getElementById('hanaToast');
+  if(!el){el=document.createElement('div');el.id='hanaToast';el.className='hana-toast';document.body.appendChild(el);}
+  el.textContent=String(message||''); el.style.display='block';
+  clearTimeout(window.__hanaToastTimer); window.__hanaToastTimer=setTimeout(()=>{el.style.display='none';},2600);
 }
-return out;
+const initialBeds = [
+  {id:1,name:'เตียง 01',status:'ready',service:'',therapist:'',minutes:0},
+  {id:2,name:'เตียง 02',status:'ready',service:'',therapist:'',minutes:0},
+  {id:3,name:'เตียง 03',status:'ready',service:'',therapist:'',minutes:0},
+  {id:4,name:'เตียง 04',status:'ready',service:'',therapist:'',minutes:0},
+  {id:5,name:'เตียง 05',status:'ready',service:'',therapist:'',minutes:0},
+  {id:6,name:'เตียง 06',status:'ready',service:'',therapist:'',minutes:0},
+  {id:7,name:'เตียง 07',status:'ready',service:'',therapist:'',minutes:0},
+  {id:8,name:'เตียง 08',status:'ready',service:'',therapist:'',minutes:0}
+];
+function readPosState() {
+  try { return JSON.parse(localStorage.getItem(HANA_POS_STORAGE_KEY) || '{}') || {}; }
+  catch (_) { return {}; }
 }
-
-function toast(msg,type='success'){
-const el=$('toast');
-el.textContent=msg;
-el.className='toast '+type;
-clearTimeout(toastTimer);
-toastTimer=setTimeout(()=>el.classList.add('hidden'),3500);
-}
-
-function busy(btn,on,label){
-if(!btn)return;
-if(on){
-if(btn.disabled)return;
-btn.dataset.old=btn.textContent;
-btn.disabled=true;
-btn.textContent=label||'กำลังดำเนินการ...';
-}else{
-btn.disabled=false;
-btn.textContent=btn.dataset.old||btn.textContent;
-}
-}
-
-async function login(){
-const pin=$('pin').value.trim(),btn=$('loginBtn');
-if(!pin){$('loginError').textContent='กรุณากรอกรหัสผู้ดูแล';return}
-busy(btn,true,'กำลังเข้าสู่ระบบ...');
-$('loginError').textContent='';
-try{
-const r=await api('login',{pin});
-if(!r.ok)throw Error(r.error||'เข้าสู่ระบบไม่สำเร็จ');
-sessionStorage.setItem('hana_token',r.token);
-$('loginScreen').classList.add('hidden');
-$('app').classList.remove('hidden');
-await refreshAll();
-showPage('dashboard');
-startLoops();
-}catch(e){
-$('loginError').textContent=e.message;
-}finally{busy(btn,false)}
-}
-
-async function logout(){
-try{await api('logout')}catch(e){}
-sessionStorage.removeItem('hana_token');
-location.reload();
-}
-
-async function refreshAll(silent=false){
-
-if(refreshPromise)return refreshPromise;
-
-refreshPromise=(async()=>{
-try{
-const r=await api('init');
-if(!r.ok)throw Error(r.error||'โหลดข้อมูลไม่สำเร็จ');
-
-S={...S,...r};
-lastRefreshTime=Date.now();
-
-if(!silent){
-renderPage();
-}else if(page==='floor'||page==='dashboard'){
-
-const scrollBox=document.querySelector('.dashboard-bed-scroll');
-const oldScroll=scrollBox?.scrollTop||0;
-
-renderPage();
-
-const newScroll=document.querySelector('.dashboard-bed-scroll');
-if(newScroll)newScroll.scrollTop=oldScroll;
-}
-
-return r;
-
-}catch(e){
-if(!silent)toast(e.message,'error');
-throw e;
-}
-})();
-
-try{
-return await refreshPromise;
-}finally{
-refreshPromise=null;
-}
-}
-
-function startLoops(){
-clearInterval(timer);
-clearInterval(poll);
-
-timer=setInterval(()=>{
-if(document.visibilityState==='visible')updateTimers();
-},1000);
-
-poll=setInterval(()=>{
-if(document.visibilityState!=='visible')return;
-if(document.querySelector('.modal-backdrop'))return;
-refreshAll(true).catch(()=>{});
-},20000);
-}
-
-document.addEventListener('visibilitychange',()=>{
-if(document.visibilityState==='visible'){
-if(!lastRefreshTime||Date.now()-lastRefreshTime>5000){
-refreshAll(true).catch(()=>{});
-}
-updateTimers();
-}
+const savedPosState = readPosState();
+const beds = initialBeds.map(base => {
+  const saved = (savedPosState.beds || []).find(x => Number(x.id) === base.id);
+  return saved ? Object.assign({}, base, saved) : base;
 });
 
-function showPage(p){
-page=p;
-document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
-const names={dashboard:'ภาพรวมร้าน',floor:'หน้าร้าน / เตียง',services:'จัดการบริการ',staff:'จัดการพนักงาน',beds:'จัดการเตียง',payout:'ตั้งค่าค่ามือพนักงาน',report:'รายงานรายได้'};
-$('topTitle').textContent=names[p]||'HANA Massage';
-renderPage();
+// URL เว็บแอป Google Apps Script ของ HANA
+const HANA_API_URL = 'https://script.google.com/macros/s/AKfycbxX__aeVpQqyasGfvA91U4DuK35S9Tmsslg9bYHGKGq-LT6sXdkNHkDBEsnXxDhCs6p6w/exec';
+let serviceRecords = [];
+let editingServiceId = null;
+let selectedServiceRecord = null;
+let employeeRecords = [];
+let editingEmployeeId = null;
+let serviceFeeRecords = [];
+let serviceFeesLoaded = false;
+let extensionFeeRecords = {30:{price:0,fee:0},60:{price:0,fee:0},90:{price:0,fee:0},120:{price:0,fee:0}};
+let posSaving = false;
+let additionalServiceSelection = [];
+let extensionDataLoaded = false;
+
+let sales = Array.isArray(savedPosState.sales) ? savedPosState.sales : [];
+let selectedBed = null;
+
+function savePosState() {
+  try {
+    localStorage.setItem(HANA_POS_STORAGE_KEY, JSON.stringify({beds, sales}));
+  } catch (error) {
+    console.warn('ไม่สามารถบันทึกสถานะ POS ในอุปกรณ์นี้ได้', error);
+  }
 }
 
-function renderPage(){
-if(page==='dashboard')renderDashboard();
-else if(page==='floor')renderFloor();
-else if(page==='services')renderServices();
-else if(page==='staff')renderStaff();
-else if(page==='beds')renderBeds();
-else if(page==='payout')renderPayout();
-else if(page==='report')renderReport();
+function formatClock(seconds) {
+  const value = Math.max(0, Math.floor(seconds));
+  const hours = Math.floor(value / 3600);
+  const minutes = Math.floor((value % 3600) / 60);
+  const secs = value % 60;
+  return [hours, minutes, secs].map(x => String(x).padStart(2, '0')).join(':');
 }
 
-function activeBookings(){return S.activeBookings||[]}
-function bookingForBed(id){return activeBookings().find(b=>String(b.bedId)===String(id))}
-function employeeBusy(employeeId){
-return activeBookings().find(b=>String(b.employeeId)===String(employeeId)&&['กำลังนวด','เตรียมไว้'].includes(b.status));
-}
-function availableEmployee(employeeId){return !employeeBusy(employeeId)}
-function dt(v){if(!v)return null;const d=new Date(v);return isNaN(d)?null:d}
-function remaining(b){
-const end=dt(b.endTime);
-if(end)return end.getTime()-Date.now();
-const start=dt(b.startTime);
-return start?(start.getTime()+Number(b.minutes||0)*60000)-Date.now():0;
-}
-function clock(ms){
-const sec=Math.floor(Math.abs(ms)/1000);
-const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
-return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
-}
-function timerText(ms){return ms<0?'+'+clock(ms):clock(ms)}
-
-function updateTimers(){
-const bookings=activeBookings();
-const bookingMap=new Map(bookings.map(b=>[String(b.id),b]));
-const now=Date.now();
-
-document.querySelectorAll('[data-timer-id]').forEach(el=>{
-const b=bookingMap.get(el.dataset.timerId);
-if(!b)return;
-
-const end=dt(b.endTime);
-const start=dt(b.startTime);
-const ms=end?end.getTime()-now:
-(start?start.getTime()+Number(b.minutes||0)*60000-now:0);
-
-const over=ms<0;
-el.textContent=timerText(ms);
-el.classList.toggle('overdue',over);
-
-const label=el.parentElement?.querySelector('[data-timer-label]');
-if(label)label.textContent=over?'เวลาเกินกำหนด':'เวลาคงเหลือ';
-
-const bar=document.querySelector('[data-progress-id="'+CSS.escape(String(b.id))+'"]');
-if(bar){
-const total=Math.max(1,Number(b.minutes||1)*60000);
-const elapsed=start?now-start.getTime():0;
-bar.style.width=Math.min(100,Math.max(0,elapsed/total*100))+'%';
-}
-});
+function getBedTimerText(bed) {
+  if (bed.status !== 'busy' || !bed.endAt) return '';
+  const remaining = Math.ceil((Number(bed.endAt) - Date.now()) / 1000);
+  if (remaining >= 0) return 'เหลือเวลา ' + formatClock(remaining);
+  return 'เกินเวลา +' + formatClock(Math.abs(remaining));
 }
 
-function bedCard(b){
-const job=bookingForBed(b.id);
-const status=job?.status||'ว่าง';
-const cls=status==='กำลังนวด'?'tag-live':status==='เตรียมไว้'?'tag-ready':'tag-free';
-const cardCls=status==='กำลังนวด'?'is-live':status==='เตรียมไว้'?'is-ready':'';
-let details='พร้อมรับลูกค้า';
-if(job){
-details=`${esc(job.customerName||'ลูกค้าทั่วไป')} · ${esc(job.serviceName||'-')}<br>หมอนวด: ${esc(job.employeeName||'-')} · ${Number(job.minutes||0)} นาที`;
-}
-return `<article class="bed-card ${cardCls}">
-<div class="bed-head">
-<div class="bed-name">${esc(b.name)}</div>
-<span class="tag ${cls}">${status==='กำลังนวด'?'กำลังนวด':status==='เตรียมไว้'?'เตรียมไว้':'ว่าง'}</span>
-</div>
-${status==='กำลังนวด'?`
-<div>
-<div class="timer" data-timer-id="${esc(job.id)}">${timerText(remaining(job))}</div>
-<div class="timer-label" data-timer-label>${remaining(job)<0?'เวลาเกินกำหนด':'เวลาคงเหลือ'}</div>
-<div class="progress" style="margin-top:8px"><span data-progress-id="${esc(job.id)}" style="width:0"></span></div>
-</div>`:`<div class="bed-info">${details}</div>`}
-<div class="bed-actions">
-${status==='ว่าง'?`
-<button class="btn btn-gold" onclick="openNewJob('${esc(b.id)}','start')">เริ่มนวด</button>
-<button class="btn btn-light" onclick="openNewJob('${esc(b.id)}','prepare')">เตรียมไว้</button>`:
-status==='เตรียมไว้'?`
-<button class="btn btn-gold" onclick="openPrepared('${esc(b.id)}')">เริ่มนวด</button>
-<button class="btn btn-light" onclick="openPrepared('${esc(b.id)}')">รายละเอียด</button>`:`
-<button class="btn btn-soft" onclick="openActive('${esc(b.id)}')">จัดการ / จบงาน</button>`}
-</div>
-</article>`;
+function refreshBedTimers() {
+  document.querySelectorAll('[data-bed-timer]').forEach(el => {
+    const bed = beds.find(x => String(x.id) === String(el.dataset.bedTimer));
+    if (!bed) return;
+    const remaining = bed.endAt ? Math.ceil((Number(bed.endAt) - Date.now()) / 1000) : 0;
+    el.textContent = getBedTimerText(bed);
+    el.classList.toggle('overtime', remaining < 0);
+  });
+  if (document.getElementById('bedGrid')) updateSummary();
 }
 
-function renderFloor(){
-const beds=S.beds.filter(b=>b.active);
-const live=activeBookings().filter(b=>b.status==='กำลังนวด').length;
-const ready=activeBookings().filter(b=>b.status==='เตรียมไว้').length;
-$('pageContent').innerHTML=`
-<div class="page-head">
-<div><h1>หน้าร้าน / สถานะเตียง</h1><p>ติดตามงานนวดแบบเรียลไทม์ และจัดการเริ่มงานจนถึงรับชำระเงิน</p></div>
-<div class="actions"><button class="btn btn-light" onclick="refreshAll()">↻ อัปเดตข้อมูล</button></div>
-</div>
-<div class="grid stats">
-<div class="stat"><div class="stat-top">เตียงทั้งหมด <span class="stat-icon">▦</span></div><strong>${beds.length}</strong><small>เตียงที่เปิดใช้งาน</small></div>
-<div class="stat"><div class="stat-top">กำลังนวด <span class="stat-icon">◷</span></div><strong>${live}</strong><small>รายการที่กำลังให้บริการ</small></div>
-<div class="stat"><div class="stat-top">เตรียมไว้ <span class="stat-icon">◉</span></div><strong>${ready}</strong><small>รอเริ่มนวด</small></div>
-<div class="stat"><div class="stat-top">เตียงว่าง <span class="stat-icon">✓</span></div><strong>${Math.max(0,beds.length-live-ready)}</strong><small>พร้อมรับลูกค้า</small></div>
-</div>
-<div class="bed-grid">${beds.map(bedCard).join('')||'<div class="empty">ยังไม่มีเตียง กรุณาเพิ่มเตียงในเมนูจัดการเตียง</div>'}</div>`;
-updateTimers();
+const money = value =>
+  '฿ ' + Number(value || 0).toLocaleString('th-TH');
+
+function renderBeds() {
+  const grid = document.getElementById('bedGrid');
+  grid.innerHTML = beds.map(bed => {
+    const statusText = {ready:'ว่าง',busy:'กำลังนวด',clean:'เตรียมพร้อม'}[bed.status] || 'ว่าง';
+    const statusClass = {ready:'status-ready',busy:'status-busy',clean:'status-clean'}[bed.status] || 'status-ready';
+    const symbol = bed.status === 'busy' ? '♨' : bed.status === 'clean' ? '✿' : '▱';
+    const timer = bed.status === 'busy' ? getBedTimerText(bed) : (bed.status === 'clean' ? 'รอเริ่มนวด' : 'HANA Wellness');
+    return `
+      <button class="bed-card ${bed.status}" type="button" onclick="openBed(${bed.id})">
+        <div class="bed-image-wrap">
+          <img class="bed-photo" src="hana-assets/beds/bed-${String(bed.id).padStart(2,'0')}.jpg" alt="ภาพเตียงนวด ${escapeHtml(bed.name)}" loading="lazy" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <div class="bed-photo-fallback" hidden aria-label="ไม่มีภาพเตียง">${symbol}</div>
+        </div>
+        <div class="bed-top"><span class="bed-name">${escapeHtml(bed.name)}</span><span class="bed-status ${statusClass}">${statusText}</span></div>
+        <span class="bed-symbol">${symbol}</span>
+        <div class="bed-service">${escapeHtml(bed.service || 'พร้อมให้บริการ')}</div>
+        <div class="bed-therapist">${bed.therapist ? 'หมอนวด: '+escapeHtml(bed.therapist) : 'ยังไม่มีผู้ใช้บริการ'}</div>
+        <div class="bed-time bed-countdown ${bed.endAt && Number(bed.endAt) < Date.now() ? 'overtime' : ''}" ${bed.status === 'busy' ? `data-bed-timer="${bed.id}"` : ''}>${timer}</div>
+      </button>`;
+  }).join('');
+  updateSummary();
 }
 
-function renderDashboard(){
-const beds=S.beds.filter(b=>b.active);
-const live=activeBookings().filter(b=>b.status==='กำลังนวด').length;
-const ready=activeBookings().filter(b=>b.status==='เตรียมไว้').length;
-const availableStaff=(S.employees||[]).filter(e=>e.active&&!employeeBusy(e.id)).length;
-const now=new Date();
+function updateSummary() {
+  const busy = beds.filter(b => b.status === 'busy').length;
+  const ready = beds.filter(b => b.status === 'ready').length;
+  const total = sales.reduce((sum,s) => sum+s.amount,0);
+  const fees = sales.reduce((sum,s) => sum+s.fee,0);
+  const cash = sales.filter(s=>s.payment==='เงินสด').reduce((sum,s)=>sum+s.amount,0);
+  const transfer = sales.filter(s=>s.payment==='โอนเงิน').reduce((sum,s)=>sum+s.amount,0);
 
-$('pageContent').innerHTML=`
-<div class="page-head">
-<div><h1>ยินดีต้อนรับสู่ HANA Massage</h1><p>${now.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ภาพรวมการดำเนินงานของร้าน</p></div>
-<div class="actions"><button class="btn btn-gold" onclick="showPage('floor')">ไปหน้าร้าน →</button></div>
-</div>
-<div class="grid stats">
-<div class="stat"><div class="stat-top">เตียงทั้งหมด <span class="stat-icon">▦</span></div><strong>${beds.length}</strong><small>เตียงที่เปิดใช้งาน</small></div>
-<div class="stat"><div class="stat-top">กำลังนวด <span class="stat-icon">◷</span></div><strong>${live}</strong><small>กำลังให้บริการ</small></div>
-<div class="stat"><div class="stat-top">รอเริ่มนวด <span class="stat-icon">◉</span></div><strong>${ready}</strong><small>รายการเตรียมไว้</small></div>
-<div class="stat" role="button" tabindex="0" title="คลิกเพื่อดูสถานะพนักงาน" style="cursor:pointer" onclick="openStaffStatusModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStaffStatusModal()}"><div class="stat-top">พนักงานที่พร้อมทำงาน <span class="stat-icon">♙</span></div><strong>${availableStaff}</strong><small>พร้อมรับลูกค้า · คลิกเพื่อดูรายชื่อ</small></div>
-</div>
-<div class="grid two-col">
-<section class="panel">
-<div class="panel-head">
-<div><h3>สถานะเตียง</h3><p>ดูภาพรวมการให้บริการในขณะนี้</p></div>
-<button class="btn btn-light" onclick="showPage('floor')">ดูทั้งหมด</button>
-</div>
-<div class="dashboard-bed-scroll">
-<div class="bed-grid">
-${beds.map(bedCard).join('')||'<div class="empty">ยังไม่มีข้อมูลเตียง</div>'}
-</div>
-</div>
-</section>
-<section class="panel">
-<div class="panel-head"><div><h3>รายการที่กำลังให้บริการ</h3><p>รายการนวดที่ยังไม่ปิดงาน</p></div></div>
-${activeBookings().map(b=>`
-<div class="employee-row">
-<div><strong>${esc(b.bedName)} · ${esc(b.customerName||'ลูกค้าทั่วไป')}</strong><small>${esc(b.serviceName)} · ${esc(b.employeeName)}</small></div>
-<b class="${b.status==='กำลังนวด'?'timer':''}" style="font-size:${b.status==='กำลังนวด'?'18px':'12px'}" ${b.status==='กำลังนวด'?`data-timer-id="${esc(b.id)}"`:''}>${b.status==='กำลังนวด'?timerText(remaining(b)):'เตรียมไว้'}</b>
-</div>`).join('')||'<div class="empty">ยังไม่มีรายการใช้งาน</div>'}
-</section>
-</div>`;
-updateTimers();
+  document.getElementById('busyBeds').textContent = busy+' / '+beds.length;
+  document.getElementById('busyCount').textContent = busy+' เตียง';
+  document.getElementById('readyCount').textContent = ready+' เตียง';
+  document.getElementById('todaySales').textContent = money(total);
+  document.getElementById('todayCustomers').textContent = sales.length;
+  document.getElementById('todayFees').textContent = money(fees);
+  document.getElementById('cashTotal').textContent = money(cash);
+  document.getElementById('transferTotal').textContent = money(transfer);
+  document.getElementById('todayTherapistFee').textContent = money(fees);
+  document.getElementById('shopIncome').textContent = money(total - fees);
+  document.getElementById('summaryTotal').textContent = money(total);
 }
 
-function modal(title,subtitle,body,footer='',wide=false){
-$('modalRoot').innerHTML=`
-<div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
-<section class="modal ${wide?'wide':''}">
-<div class="modal-head">
-<div><h3>${title}</h3><p>${subtitle||''}</p></div>
-<button class="close" onclick="closeModal()">×</button>
-</div>
-${body}
-${footer?`<div class="modal-foot">${footer}</div>`:''}
-</section>
-</div>`;
-}
-function closeModal(){$('modalRoot').innerHTML=''}
+function openBed(id) {
+  selectedBed = beds.find(b => b.id === id);
+  if (!selectedBed) return;
+  additionalServiceSelection=Array.isArray(selectedBed.additionalServices)?selectedBed.additionalServices.slice():[];
 
-function openEmployeePicker(){
-const input=$('jobEmployee');
-if(!input)return;
-closeEmployeePicker();
+  document.getElementById('modalBedTitle').textContent = selectedBed.name;
+  const content = document.getElementById('bedModalContent');
 
-const employees=S.employees.filter(e=>e.active);
-const cards=employees.map(e=>{
-const busyJob=employeeBusy(e.id);
-const busy=!!busyJob;
-const selected=String(input.value)===String(e.id);
+  if (selectedBed.status === 'ready') {
+    content.innerHTML = `
+      <div class="bed-popup-grid">
+        <section class="bed-popup-panel">
+          <h3 class="bed-popup-panel-title">รายละเอียดบริการ</h3>
+          <div class="bed-details-grid">
+            <div class="form-group service-field">
+              <label>รายการบริการ</label>
+              <select id="serviceSelect" onchange="onBedServiceChange()"><option value="">กำลังโหลดรายการบริการ...</option></select>
+            </div>
+            <div class="form-group">
+              <label>ระยะเวลา</label>
+              <input id="durationSelect" type="text" value="เลือกบริการก่อน" readonly>
+            </div>
+            <div class="form-group">
+              <label>ราคาบริการ</label>
+              <input id="bedServicePrice" type="text" value="-" readonly>
+            </div>
+            <div class="form-group">
+              <label>ค่ามือหมอ</label>
+              <input id="bedTherapistFee" type="text" value="-" readonly>
+            </div>
+            <div class="form-group">
+              <label>รูปแบบส่วนลด</label>
+              <select id="discountMode" onchange="updateBedDiscountPreview()">
+                <option value="baht">ลดเป็นบาท (฿)</option>
+                <option value="percent">ลดเป็นเปอร์เซ็นต์ (%)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label id="discountInputLabel">จำนวนส่วนลด (บาท)</label>
+              <input id="discountInput" type="number" min="0" step="0.01" value="0" placeholder="0" oninput="updateBedDiscountPreview()">
+              <div class="section-sub" id="bedDiscountPreview">ส่วนลดจริง ฿0.00</div>
+            </div>
+          </div>
+          <div class="section-sub" id="selectedServiceInfo" style="margin-top:12px">เลือกรายการบริการเพื่อดูราคาและเวลา</div>
+        </section>
 
-return `
-<button type="button" class="employee-pick ${selected?'selected':''}" data-employee-id="${esc(e.id)}" ${busy?'disabled':''}>
-<span class="emp-avatar">${esc((e.name||'?').charAt(0))}</span>
-<strong>${esc(e.name)}</strong>
-<small>${busy?'ไม่ว่าง · '+esc(busyJob.bedName||'มีงานอยู่'):'พร้อมรับงาน'}</small>
-</button>`;
-}).join('');
+        <section class="bed-popup-panel">
+          <h3 class="bed-popup-panel-title">เลือกหมอนวด</h3>
+          <p class="therapist-legend">สีเขียว = พนักงานเปิดใช้งาน · สีเทา = กำลังให้บริการเตียงอื่น</p>
+          <input id="therapistInput" type="hidden" value="">
+          <div class="therapist-board" id="therapistBoard"><div class="empty-note" style="grid-column:1/-1">กำลังโหลดรายชื่อหมอนวด...</div></div>
+        </section>
+      </div>
+      <div class="bed-popup-actions">
+        <button class="btn btn-secondary" onclick="prepareBed()">เตรียมพร้อม</button>
+        <button class="btn btn-start" onclick="startBedDirect()">เริ่มนวด</button>
+        <button class="btn btn-cancel" onclick="cancelBedSelection()">ยกเลิก</button>
+      </div>
+    `;
+  } else if (selectedBed.status === 'clean') {
+    content.innerHTML = `
+      <div class="summary-box">
+        <div class="summary-row"><span>บริการ</span><strong>${escapeHtml(selectedBed.service || '-')}</strong></div>
+        <div class="summary-row"><span>หมอนวด</span><strong>${escapeHtml(selectedBed.therapist || '-')}</strong></div>
+        <div class="summary-row"><span>ระยะเวลา</span><strong>${Number(selectedBed.minutes || 0)} นาที</strong></div>
+        <div class="summary-row"><span>ราคาบริการ</span><strong>${money(selectedBed.servicePrice)}</strong></div>
+        <div class="summary-row"><span>ค่ามือหมอ</span><strong>${money(selectedBed.therapistFee)}</strong></div>
+        <div class="summary-row"><span>ส่วนลด</span><strong>${money(selectedBed.discount)}</strong></div>
+      </div>
+      <div class="bed-popup-actions" style="grid-template-columns:1fr 1fr">
+        <button class="btn btn-start" onclick="makeBedReady()">เริ่มนวด</button>
+        <button class="btn btn-cancel" onclick="cancelPreparedBed()">ยกเลิก</button>
+      </div>
+    `;
+  } else {
+    content.innerHTML = `
+      <div class="summary-box">
+        <div class="summary-row"><span>บริการ</span><strong>${escapeHtml(selectedBed.service || '-')}</strong></div>
+        <div class="summary-row"><span>หมอนวด</span><strong>${escapeHtml(selectedBed.therapist || '-')}</strong></div>
+        <div class="summary-row"><span>ระยะเวลา</span><strong>${Number(selectedBed.minutes || 0)} นาที</strong></div>
+        <div class="summary-row"><span>ราคาบริการ</span><strong>${money(Number(selectedBed.servicePrice||0)+Number(selectedBed.extensionAmount||0))}</strong></div>
+        <div class="summary-row"><span>ตัวจับเวลา</span><strong class="${selectedBed.endAt && Number(selectedBed.endAt) < Date.now() ? 'bed-countdown overtime' : 'bed-countdown'}">${escapeHtml(getBedTimerText(selectedBed))}</strong></div>
+      </div>
+      <div class="bed-popup-actions" style="grid-template-columns:1fr 1fr 1fr">
+        <button class="btn btn-primary" onclick="showExtendPanel()">ต่อเวลา</button>
+        <button class="btn btn-secondary" onclick="showAddCoursePanel()">＋ เพิ่มคอร์ส</button>
+        <button class="btn btn-secondary" onclick="showCheckoutPanel()">คิดเงิน</button>
+      </div>
+      <div id="bedSubPanel"></div>
+    `;
+  }
 
-const overlay=document.createElement('div');
-overlay.id='employeePickerOverlay';
-overlay.className='modal-backdrop';
-overlay.style.zIndex='70';
-
-overlay.innerHTML=`
-<section class="modal employee-picker-modal">
-<div class="modal-head"><div><h3>เลือกหมอนวด</h3><p>เลือกหมอนวดที่พร้อมรับงาน</p></div><button type="button" class="close" data-close-picker>×</button></div>
-<div class="employee-picker-note">หมอนวดที่กำลังนวดหรือมีรายการเตรียมไว้ จะไม่สามารถเลือกได้</div>
-<div class="employee-picker">${cards||'<div class="empty">ไม่มีรายชื่อพนักงาน</div>'}</div>
-<div class="modal-foot"><button type="button" class="btn btn-light" data-close-picker>ปิด</button></div>
-</section>`;
-
-overlay.addEventListener('click',event=>{
-if(event.target===overlay)closeEmployeePicker();
-});
-
-overlay.querySelectorAll('[data-close-picker]').forEach(btn=>{
-btn.addEventListener('click',closeEmployeePicker);
-});
-
-overlay.querySelectorAll('[data-employee-id]').forEach(btn=>{
-btn.addEventListener('click',()=>selectEmployeeFromPopup(btn.dataset.employeeId));
-});
-
-$('modalRoot').appendChild(overlay);
-}
-
-function closeEmployeePicker(){$('employeePickerOverlay')?.remove()}
-
-function selectEmployeeFromPopup(id){
-if(!availableEmployee(id)){
-toast('หมอนวดท่านนี้มีรายการงานอยู่แล้ว กรุณาเลือกคนอื่น','error');
-return;
-}
-
-const emp=S.employees.find(e=>String(e.id)===String(id));
-const input=$('jobEmployee');
-if(!input)return;
-
-input.value=id;
-
-const name=$('jobEmployeeName');
-if(name)name.textContent=emp?.name||'เลือกหมอนวด';
-
-closeEmployeePicker();
-}
-
-function openNewJob(bedId,mode){
-selectedBed=S.beds.find(b=>String(b.id)===String(bedId));
-const employees=S.employees.filter(e=>e.active);
-const services=S.services.filter(s=>s.active);
-
-if(!selectedBed)return;
-
-if(!employees.length||!services.length){
-toast('กรุณาเพิ่มพนักงานและบริการก่อนเริ่มนวด','error');
-return;
-}
-
-const freeEmployees=employees.filter(e=>availableEmployee(e.id));
-
-if(!freeEmployees.length){
-toast('ขณะนี้หมอนวดทุกคนมีงานอยู่ กรุณารอจนกว่าจะว่าง','error');
-return;
+  if (selectedBed.status === 'ready') {
+    populateBedServiceOptions();
+    populateTherapistOptions();
+  }
+  document.getElementById('bedModal').classList.add('show');
 }
 
-const firstAvailable=freeEmployees[0];
-
-const body=`
-<div class="form-grid">
-<div class="field"><label>เตียง</label><input value="${esc(selectedBed.name)}" disabled></div>
-<div class="field"><label>ประเภทลูกค้า</label><select id="jobCustomerType"><option>ลูกค้าทั่วไป</option><option>ลูกค้าประจำ</option><option>ลูกค้าต่างชาติ</option></select></div>
-<div class="field full"><label>ชื่อลูกค้า (ไม่กรอกได้)</label><input id="jobCustomer" placeholder="ลูกค้าทั่วไป"></div>
-<div class="field full"><label>บริการ</label><select id="jobService" onchange="updateJobPrice()">${services.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${s.minutes} นาที · ${money(s.price)}</option>`).join('')}</select></div>
-</div>
-<div class="divider"></div>
-<div class="field full">
-<label>หมอนวด</label>
-<button type="button" class="control" onclick="openEmployeePicker()" style="text-align:left;display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:45px">
-<span id="jobEmployeeName">${esc(firstAvailable.name)}</span><span style="color:var(--gold);font-weight:700">เลือกหมอนวด ⌄</span>
-</button>
-<input type="hidden" id="jobEmployee" value="${esc(firstAvailable.id)}">
-<div class="small">กดเพื่อเลือกหมอนวด · เลือกได้เฉพาะคนที่ว่าง</div>
-</div>
-<div class="form-grid" style="margin-top:14px">
-<div class="field"><label>ราคา (บาท)</label><input id="jobPrice" type="number" min="0"></div>
-<div class="field"><label>ส่วนลด (บาท)</label><input id="jobDiscount" type="number" min="0" value="0"></div>
-</div>
-<div class="small">${mode==='start'?'ยืนยันแล้วระบบจะเริ่มจับเวลาทันที':'บันทึกเป็นรายการเตรียมไว้ โดยยังไม่เริ่มจับเวลา'}</div>`;
-
-modal(mode==='start'?'เริ่มนวดรับลูกค้า':'เตรียมรายการลูกค้า',
-`${selectedBed.name} · เลือกบริการและหมอนวด`,
-body,
-`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button id="jobSaveBtn" class="btn btn-gold" onclick="saveNewJob('${mode}')">${mode==='start'?'เริ่มนวด':'บันทึกเตรียมไว้'}</button>`,
-true);
-
-updateJobPrice();
+function selectedTherapistData() {
+  const therapistId = document.getElementById('therapistInput')?.value || '';
+  return activeEmployees().find(x => String(x.EmployeeID) === String(therapistId));
 }
 
-function updateJobPrice(){
-const s=S.services.find(x=>String(x.id)===$('jobService')?.value);
-if(s&&$('jobPrice'))$('jobPrice').value=s.price;
+function calculateDiscountAmount(value, mode, baseAmount) {
+  const raw = Number(value || 0);
+  const base = Math.max(0, Number(baseAmount || 0));
+  if (!Number.isFinite(raw) || raw < 0) return NaN;
+  const amount = mode === 'percent' ? base * Math.min(raw, 100) / 100 : raw;
+  return Math.min(base, Math.max(0, amount));
 }
 
-async function saveNewJob(mode){
-const btn=$('jobSaveBtn');
-if(btn?.disabled)return;
-
-const employeeId=$('jobEmployee')?.value;
-
-if(!employeeId){
-toast('กรุณาเลือกหมอนวด','error');
-return;
+function updateBedDiscountPreview() {
+  const serviceId = document.getElementById('serviceSelect')?.value || '';
+  const service = serviceRecords.find(x => String(x.ServiceID) === String(serviceId));
+  const base = Number(service?.Price || 0);
+  const mode = document.getElementById('discountMode')?.value || 'baht';
+  const input = document.getElementById('discountInput');
+  const label = document.getElementById('discountInputLabel');
+  const preview = document.getElementById('bedDiscountPreview');
+  if (label) label.textContent = mode === 'percent' ? 'เปอร์เซ็นต์ส่วนลด (%)' : 'จำนวนส่วนลด (บาท)';
+  if (input) input.max = mode === 'percent' ? 100 : base;
+  const amount = calculateDiscountAmount(input?.value, mode, base);
+  if (preview) preview.textContent = 'ส่วนลดจริง ' + money(Number.isFinite(amount) ? amount : 0);
 }
 
-if(!availableEmployee(employeeId)){
-toast('หมอนวดท่านนี้มีงานอยู่แล้ว กรุณาเลือกคนอื่น','error');
-await refreshAll(true);
-return;
+function validateBedSelection() {
+  const serviceId = document.getElementById('serviceSelect')?.value || '';
+  const chosenService = serviceRecords.find(x => String(x.ServiceID) === String(serviceId) && String(x.Status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+  const chosenTherapist = selectedTherapistData();
+  if (!chosenService) { hanaToast('กรุณาเลือกรายการบริการจากฐานข้อมูล'); return null; }
+  if (!chosenTherapist) { hanaToast('กรุณาเลือกหมอนวดจากกระดานรายชื่อ'); return null; }
+
+  const assigned = beds.find(b => b !== selectedBed && b.status === 'busy' && String(b.therapistId || '') === String(chosenTherapist.EmployeeID));
+  if (assigned) { hanaToast('หมอนวดคนนี้กำลังให้บริการอยู่ที่ ' + assigned.name); return null; }
+
+  const price = Number(chosenService.Price || 0);
+  const discountValue = Number(document.getElementById('discountInput')?.value || 0);
+  const discountMode = document.getElementById('discountMode')?.value || 'baht';
+  if (!Number.isFinite(discountValue) || discountValue < 0 || (discountMode === 'percent' && discountValue > 100)) {
+    hanaToast('กรุณาตรวจสอบส่วนลด'); return null;
+  }
+  const discount = calculateDiscountAmount(discountValue, discountMode, price);
+  return {chosenService, chosenTherapist, discount};
 }
 
-const booking={
-bedId:selectedBed.id,
-customerType:$('jobCustomerType').value,
-customerName:$('jobCustomer').value.trim()||'ลูกค้าทั่วไป',
-employeeId,
-serviceId:$('jobService').value,
-price:Number($('jobPrice').value),
-discount:Number($('jobDiscount').value||0)
-};
-
-if(booking.discount>booking.price){
-toast('ส่วนลดต้องไม่เกินราคาบริการ','error');
-return;
+async function applyBedSelection(nextStatus) {
+  const valid = validateBedSelection();
+  if (!valid) return false;
+  if (!serviceFeesLoaded) {
+    try { await loadServiceFees(); }
+    catch (error) { hanaToast('โหลดค่ามือกลางไม่สำเร็จ: ' + error.message); return false; }
+  }
+  const service = valid.chosenService;
+  const therapist = valid.chosenTherapist;
+  additionalServiceSelection=[];selectedBed.additionalServices=[];
+  selectedBed.service = service.ServiceName;
+  selectedBed.serviceId = service.ServiceID;
+  selectedBed.servicePrice = Number(service.Price || 0);
+  selectedBed.therapistFee = calculateServiceFee(service);
+  selectedBed.therapistId = therapist.EmployeeID;
+  selectedBed.therapist = employeeName(therapist);
+  selectedBed.discount = valid.discount;
+  selectedBed.minutes = Number(service.Duration || 0);
+  selectedBed.status = nextStatus;
+  if (nextStatus === 'busy') {
+    selectedBed.startAt = Date.now();
+    selectedBed.endAt = selectedBed.startAt + selectedBed.minutes * 60000;
+  } else {
+    selectedBed.startAt = 0;
+    selectedBed.endAt = 0;
+  }
+  try{await hanaApi('savePosBed',{bed:serializeBed(selectedBed),event:nextStatus==='clean'?'PREPARE':'START'});}
+  catch(error){selectedBed.status='ready';selectedBed.service='';selectedBed.serviceId='';selectedBed.servicePrice=0;selectedBed.therapistFee=0;selectedBed.therapist='';selectedBed.therapistId='';selectedBed.discount=0;selectedBed.minutes=0;selectedBed.startAt=0;selectedBed.endAt=0;hanaToast('บันทึกเตียงไม่สำเร็จ: '+error.message);return false;}
+  savePosState();renderBeds();closeBedModal();return true;
 }
 
-busy(btn,true,'กำลังบันทึก...');
+async function prepareBed() { await applyBedSelection('clean'); }
 
-try{
-const r=await api(mode==='start'?'startBooking':'prepareBooking',{booking});
-if(!r.ok)throw Error(r.error||'บันทึกรายการไม่สำเร็จ');
+async function startBedDirect() { await applyBedSelection('busy'); }
 
-closeModal();
-toast(mode==='start'?'เริ่มนวดแล้ว ระบบเริ่มจับเวลา':'บันทึกเตรียมรายการแล้ว');
-await refreshAll(true);
-
-}catch(e){
-toast(e.message,'error');
-}finally{
-busy(btn,false);
-}
+async function makeBedReady() {
+  if (!selectedBed) return;
+  selectedBed.status = 'busy';
+  selectedBed.startAt = Date.now();
+  selectedBed.endAt = selectedBed.startAt + Number(selectedBed.minutes || 0) * 60000;
+  try{await hanaApi('savePosBed',{bed:serializeBed(selectedBed),event:'START'});}catch(e){hanaToast('เริ่มนวดไม่สำเร็จ: '+e.message);return;}
+  savePosState();renderBeds();closeBedModal();
 }
 
-function openPrepared(bedId){
-const b=bookingForBed(bedId);
-
-if(!b){
-toast('ไม่พบรายการเตรียมไว้ กรุณารีเฟรช','error');
-return;
+function cancelBedSelection() {
+  closeBedModal();
 }
 
-selectedBooking=b;
-
-modal('รายการเตรียมไว้',
-`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
-`<div class="employee-row"><div><strong>${esc(b.serviceName)}</strong><small>${Number(b.minutes)} นาที · ${esc(b.employeeName)}</small></div><b>${money(b.price)}</b></div>
-<p class="muted">เมื่อตกลงเริ่มนวด ระบบจะบันทึกเวลาเริ่มต้นและเริ่มนับถอยหลังทันที</p>`,
-`<button class="btn btn-light" onclick="cancelPrepared()">ยกเลิกรายการ</button><button class="btn btn-gold" id="startPreparedBtn" onclick="startPrepared()">เริ่มนวด</button>`);
+async function cancelPreparedBed() {
+  if (!selectedBed) return;
+  selectedBed.status = 'ready';
+  selectedBed.service = '';
+  selectedBed.serviceId = '';
+  selectedBed.servicePrice = 0;
+  selectedBed.therapistFee = 0;
+  selectedBed.therapist = '';
+  selectedBed.therapistId = '';
+  selectedBed.discount = 0;
+  selectedBed.minutes = 0;
+  selectedBed.startAt = 0;
+  selectedBed.endAt = 0;
+  try{await hanaApi('savePosBed',{bed:serializeBed(selectedBed),event:'CANCEL'});}catch(e){hanaToast('ยกเลิกไม่สำเร็จ: '+e.message);return;}
+  savePosState();renderBeds();closeBedModal();
 }
 
-async function startPrepared(){
-if(!selectedBooking)return;
-const btn=$('startPreparedBtn');
-if(btn?.disabled)return;
+let selectedExtendMinutes = 0;
+let selectedPaymentMethod = 'เงินสด';
 
-busy(btn,true,'กำลังเริ่ม...');
-
-try{
-const r=await api('startPreparedBooking',{bookingId:selectedBooking.id});
-if(!r.ok)throw Error(r.error||'เริ่มนวดไม่สำเร็จ');
-
-closeModal();
-toast('เริ่มนวดแล้ว ระบบเริ่มจับเวลา');
-await refreshAll(true);
-
-}catch(e){
-toast(e.message,'error');
-}finally{
-busy(btn,false);
+async function loadExtensionFees(){
+  const result=await hanaApi('getExtensionFees');
+  const rows=Array.isArray(result)?result:(result.fees||result.data||[]);
+  [30,60,90,120].forEach(m=>{const r=rows.find(x=>Number(x.Duration)===m)||{};extensionFeeRecords[m]={price:Number(r.Price||0),fee:Number(r.TherapistFee||0)};});
+  extensionDataLoaded=true; return extensionFeeRecords;
 }
+function getExtensionPrices(){const out={};[30,60,90,120].forEach(m=>out[m]=Number(extensionFeeRecords[m]?.price||0));return out;}
+function showExtendPanel(){
+  const panel=document.getElementById('bedSubPanel'); if(!panel || !selectedBed) return;
+  if(!extensionDataLoaded){panel.innerHTML='<div class="section-sub">กำลังโหลดราคาต่อเวลา...</div>';loadExtensionFees().then(showExtendPanel).catch(e=>hanaToast('โหลดค่าต่อเวลาไม่สำเร็จ: '+e.message));return;}
+  selectedExtendMinutes=0;
+  panel.innerHTML=`<section class="bed-popup-panel" style="margin-top:16px"><h3 class="bed-popup-panel-title">เลือกเวลาที่ต้องการต่อ</h3>
+    <div class="extend-board">${[30,60,90,120].map(m=>{const x=extensionFeeRecords[m]||{};return `<button type="button" class="extend-option" data-min="${m}" onclick="selectExtension(${m},this)"><strong>${m}</strong><span>นาที</span><span class="extend-price">${money(x.price)} · ค่ามือ ${money(x.fee)}</span></button>`;}).join('')}</div>
+    <div class="bed-popup-actions" style="grid-template-columns:1fr 1fr"><button class="btn btn-secondary" onclick="showPage('extensionFees',document.querySelector('.nav-item[onclick*=\"extensionFees\"]'));closeBedModal()">ตั้งค่าค่ามือ</button><button class="btn btn-primary" onclick="confirmExtend()">ยืนยันต่อเวลา</button></div>
+  </section>`;
 }
-
-async function cancelPrepared(){
-if(!selectedBooking)return;
-
-try{
-const r=await api('cancelPreparedBooking',{bookingId:selectedBooking.id});
-if(!r.ok)throw Error(r.error||'ยกเลิกไม่สำเร็จ');
-
-closeModal();
-toast('ยกเลิกรายการแล้ว');
-await refreshAll(true);
-
-}catch(e){
-toast(e.message,'error');
+async function showAddCoursePanel(){
+  const panel=document.getElementById('bedSubPanel'); if(!panel || !selectedBed) return;
+  panel.innerHTML='<section class="bed-popup-panel" style="margin-top:16px"><div class="section-sub">กำลังดึงรายการคอร์สจาก Google Sheets...</div></section>';
+  try{
+    const result=await hanaApi('getServices');
+    serviceRecords=Array.isArray(result)?result:(result.services||result.data||[]);
+    const available=activeServices();
+    panel.innerHTML=`<section class="bed-popup-panel" style="margin-top:16px">
+      <h3 class="bed-popup-panel-title">เพิ่มคอร์สบริการ</h3>
+      <p class="section-sub">รายการด้านล่างโหลดจากฐานข้อมูล Google Sheets ล่าสุด</p>
+      <div class="form-group"><label>เลือกคอร์สที่ต้องการเพิ่ม</label><select id="addCourseSelect"><option value="">${available.length?'เลือกคอร์สบริการ':'ไม่พบคอร์สที่เปิดใช้งานในฐานข้อมูล'}</option>${available.map(x=>`<option value="${escapeHtml(x.ServiceID)}">${escapeHtml(x.ServiceName)} · ${Number(x.Duration||0)} นาที · ${money(x.Price)}</option>`).join('')}</select></div>
+      <button class="btn btn-primary" style="width:100%" onclick="addCourseToBill()" ${available.length?'':'disabled'}>＋ เพิ่มคอร์สในบิลนี้</button>
+      <div id="addedCourseList" class="section-sub" style="margin-top:10px"></div>
+    </section>`;
+    renderAddedCourseList();
+    if(!available.length) hanaToast('ไม่พบรายการบริการที่เปิดใช้งานใน Google Sheets');
+  }catch(e){panel.innerHTML=`<section class="bed-popup-panel" style="margin-top:16px"><div class="section-sub">โหลดรายการคอร์สไม่สำเร็จ: ${escapeHtml(e.message)}</div><button class="btn btn-secondary" onclick="showAddCoursePanel()">ลองโหลดอีกครั้ง</button></section>`;hanaToast('ดึงรายการคอร์สจากฐานข้อมูลไม่สำเร็จ');}
 }
+function selectExtension(minutes,button){selectedExtendMinutes=minutes;document.querySelectorAll('.extend-option').forEach(x=>x.classList.remove('selected'));button.classList.add('selected');}
+function renderAddedCourseList(){const el=document.getElementById('addedCourseList');if(!el)return;el.innerHTML=additionalServiceSelection.length?additionalServiceSelection.map((x,i)=>`<div class="summary-row"><span>${escapeHtml(x.ServiceName)} · ${money(x.Price)}</span><button class="btn btn-cancel" onclick="removeAddedCourse(${i})">ลบ</button></div>`).join(''):'ยังไม่มีคอร์สเพิ่มเติม';}
+async function addCourseToBill(){
+  const id=document.getElementById('addCourseSelect')?.value;
+  if(!id)return hanaToast('กรุณาเลือกคอร์สบริการ');
+  // ดึงรายการบริการจากชีต Services ผ่าน API getServices เดิมเท่านั้น
+  try{
+    const result=await hanaApi('getServices');
+    serviceRecords=Array.isArray(result)?result:(result.services||result.data||[]);
+  }catch(e){return hanaToast('ดึงรายการบริการจาก Google Sheets ไม่สำเร็จ: '+e.message);}
+  const item=activeServices().find(x=>String(x.ServiceID)===String(id));
+  if(!item)return hanaToast('ไม่พบรายการนี้หรือรายการถูกปิดใช้งาน กรุณาโหลดรายการใหม่');
+  const added={ServiceID:item.ServiceID,ServiceName:item.ServiceName,Duration:Number(item.Duration||0),Price:Number(item.Price||0),TherapistFee:calculateServiceFee(item)};
+  additionalServiceSelection.push(added);
+  selectedBed.additionalServices=additionalServiceSelection.slice();
+  savePosState();
+  renderAddedCourseList();
+  hanaToast('เพิ่มคอร์สในบิลแล้ว');
 }
-
-/* อนุญาตหมอนวดเจ้าของงานเดิม และหมอนวดคนอื่นที่ว่าง */
-function openActive(bedId){
-const b=bookingForBed(bedId);
-if(!b){
-toast('ไม่พบรายการนวด','error');
-return;
+async function removeAddedCourse(index){const removed=additionalServiceSelection.splice(index,1)[0];selectedBed.additionalServices=additionalServiceSelection.slice();try{await hanaApi('savePosBed',{bed:serializeBed(selectedBed),event:'REMOVE_COURSE'});savePosState();renderAddedCourseList();}catch(e){if(removed)additionalServiceSelection.splice(index,0,removed);selectedBed.additionalServices=additionalServiceSelection.slice();hanaToast('ลบคอร์สไม่สำเร็จ: '+e.message);}}
+async function confirmExtend(){
+  if(!selectedBed || !selectedExtendMinutes) return hanaToast('กรุณาเลือกเวลาที่ต้องการต่อ');
+  const cfg=extensionFeeRecords[selectedExtendMinutes]||{};const price=Number(cfg.price||0),fee=Number(cfg.fee||0);
+  if(price<=0)return hanaToast('ยังไม่ได้ตั้งราคาต่อเวลาในฐานข้อมูล');
+  const old={minutes:selectedBed.minutes,extensionAmount:selectedBed.extensionAmount,extensionTherapistFee:selectedBed.extensionTherapistFee,endAt:selectedBed.endAt};
+  selectedBed.minutes=Number(selectedBed.minutes||0)+selectedExtendMinutes;selectedBed.extensionAmount=Number(selectedBed.extensionAmount||0)+price;selectedBed.extensionTherapistFee=Number(selectedBed.extensionTherapistFee||0)+fee;if(selectedBed.endAt)selectedBed.endAt=Number(selectedBed.endAt)+selectedExtendMinutes*60000;
+  try{await hanaApi('savePosBed',{bed:serializeBed(selectedBed),event:'EXTEND',extraMinutes:selectedExtendMinutes,extensionPrice:price,therapistFee:fee});savePosState();renderBeds();openBed(selectedBed.id);hanaToast('บันทึกการต่อเวลาลงฐานข้อมูลแล้ว');}
+  catch(e){Object.assign(selectedBed,old);hanaToast('บันทึกต่อเวลาไม่สำเร็จ: '+e.message);}
 }
+function serializeBed(b){return {id:b.id,name:b.name,status:b.status,service:b.service||'',serviceId:b.serviceId||'',servicePrice:Number(b.servicePrice||0),therapistFee:Number(b.therapistFee||0),therapist:b.therapist||'',therapistId:b.therapistId||'',discount:Number(b.discount||0),minutes:Number(b.minutes||0),startAt:Number(b.startAt||0),endAt:Number(b.endAt||0),extensionAmount:Number(b.extensionAmount||0),extensionTherapistFee:Number(b.extensionTherapistFee||0),additionalServices:b.additionalServices||[]};}
+async function persistBed(eventName){if(!selectedBed)return;await hanaApi('savePosBed',{bed:serializeBed(selectedBed),event:eventName||'UPDATE'});}
 
-selectedBooking=b;
-const extras=b.extras||[];
-
-const available=S.employees.filter(e=>{
-if(!e.active)return false;
-const busyJob=employeeBusy(e.id);
-return !busyJob||String(busyJob.id)===String(b.id);
-});
-
-modal('กำลังให้บริการ',
-`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
-`<div class="stat" style="margin-bottom:14px">
-<div class="stat-top" data-timer-label>${remaining(b)<0?'เวลาเกินกำหนด':'เวลาคงเหลือ'}</div>
-<strong class="timer ${remaining(b)<0?'overdue':''}" data-timer-id="${esc(b.id)}">${timerText(remaining(b))}</strong>
-<small>${esc(b.serviceName)} · ${esc(b.employeeName)}</small>
-</div>
-
-<div class="employee-row">
-<div>
-<strong>ยอดบริการ</strong>
-<small>${esc(b.serviceName)}${extras.length?' + '+extras.map(x=>esc(x.serviceName)).join(', '):''}</small>
-</div>
-<b>${money(Number(b.price)+extras.reduce((a,x)=>a+Number(x.price||0),0))}</b>
-</div>
-
-<div class="form-grid" style="margin-top:12px">
-<div class="field">
-<label>ส่วนลด (บาท)</label>
-<input id="jobDiscountEdit" type="number" min="0" value="${Number(b.discount||0)}">
-</div>
-<div class="field">
-<label>เพิ่มบริการ</label>
-<select id="extraService">
-<option value="">เลือกบริการเพิ่ม</option>
-${S.services.filter(s=>s.active).map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${s.minutes} นาที</option>`).join('')}
-</select>
-</div>
-<div class="field">
-<label>หมอนวดสำหรับบริการเพิ่ม</label>
-<select id="extraEmployee">
-${available.map(e=>`<option value="${esc(e.id)}" ${String(e.id)===String(b.employeeId)?'selected':''}>${esc(e.name)}${String(e.id)===String(b.employeeId)?' (หมอนวดคนเดิม)':' (ว่าง)'}</option>`).join('')}
-</select>
-<div class="small">เลือกหมอนวดคนเดิม หรือเปลี่ยนเป็นหมอนวดคนอื่นที่ว่างได้</div>
-</div>
-<div class="field">
-<label>ต่อเวลา</label>
-<select id="extendMinutes">
-<option value="">ไม่ต่อเวลา</option>
-<option value="30">30 นาที</option>
-<option value="60">60 นาที</option>
-<option value="90">90 นาที</option>
-<option value="120">120 นาที</option>
-</select>
-</div>
-</div>`,
-`<button class="btn btn-light" onclick="saveDiscount()">บันทึกส่วนลด</button>
-<button class="btn btn-soft" onclick="addExtra()">เพิ่มบริการ / ต่อเวลา</button>
-<button class="btn btn-gold" onclick="openCheckout()">จบงาน / รับชำระ</button>`,
-true);
-
-updateTimers();
+function showCheckoutPanel(){
+  const panel=document.getElementById('bedSubPanel'); if(!panel || !selectedBed) return;
+  const gross=Number(selectedBed.servicePrice||0)+Number(selectedBed.extensionAmount||0)+additionalServiceSelection.reduce((a,x)=>a+Number(x.Price||0),0);
+  panel.innerHTML=`<section class="bed-popup-panel" style="margin-top:16px">
+    <h3 class="bed-popup-panel-title">คิดเงิน / รับชำระ</h3>
+    <div class="checkout-grid">
+      <div class="form-group"><label>ราคาบริการและต่อเวลา</label><input value="${gross}" readonly></div>
+      <div class="form-group"><label>รูปแบบส่วนลด</label><select id="checkoutDiscountMode" onchange="updateCheckoutTotal()"><option value="baht">ลดเป็นบาท (฿)</option><option value="percent">ลดเป็นเปอร์เซ็นต์ (%)</option></select></div>
+      <div class="form-group"><label id="checkoutDiscountLabel">จำนวนส่วนลด (บาท)</label><input id="checkoutDiscount" type="number" min="0" step="0.01" value="${Number(selectedBed.discount||0)}" oninput="updateCheckoutTotal()"><div class="section-sub" id="checkoutDiscountPreview">ส่วนลดจริง ${money(Number(selectedBed.discount||0))}</div></div>
+    </div>
+    <div class="checkout-total"><div>ยอดสุทธิ</div><div class="grand" id="checkoutGrandTotal">${money(Math.max(0,gross-Number(selectedBed.discount||0)))}</div></div>
+    <div class="payment-choice">
+      <label><input type="radio" name="checkoutPayment" value="เงินสด" checked onchange="setCheckoutPayment(this.value)"> เงินสด</label>
+      <label><input type="radio" name="checkoutPayment" value="โอนเงิน" onchange="setCheckoutPayment(this.value)"> เงินโอน</label>
+    </div>
+    <div class="form-group" id="cashReceivedGroup"><label>รับเงินมา (บาท)</label><input id="cashReceived" type="number" min="0" step="1" placeholder="ใส่จำนวนเงินที่ลูกค้าจ่าย" oninput="updateCheckoutChange()"></div>
+    <div class="change-display" id="checkoutChange">เงินทอน: ฿ 0</div>
+    <div class="bed-popup-actions" style="grid-template-columns:1fr 1fr"><button class="btn btn-secondary" onclick="openBed(${selectedBed.id})">ย้อนกลับ</button><button class="btn btn-primary" onclick="completeCheckout()">ยืนยันคิดเงิน</button></div>
+    <div class="section-sub" style="margin-top:9px">กรณีเงินสดพอดี กดปุ่ม Spacebar เพื่อยืนยันคิดเงินได้</div>
+  </section>`;
+  selectedPaymentMethod='เงินสด'; updateCheckoutTotal();
+  setTimeout(()=>document.getElementById('cashReceived')?.focus(),50);
 }
-
-async function saveDiscount(){
-const d=Number($('jobDiscountEdit').value||0);
-try{
-const r=await api('setBookingDiscount',{bookingId:selectedBooking.id,discount:d});
-if(!r.ok)throw Error(r.error||'บันทึกส่วนลดไม่สำเร็จ');
-
-closeModal();
-toast('บันทึกส่วนลดแล้ว');
-await refreshAll(true);
-
-}catch(e){
-toast(e.message,'error');
+function setCheckoutPayment(method){
+  selectedPaymentMethod=method;
+  const group=document.getElementById('cashReceivedGroup');
+  const change=document.getElementById('checkoutChange');
+  if(group) group.style.display=method==='เงินสด'?'block':'none';
+  if(change) change.style.display=method==='เงินสด'?'block':'none';
+  if(method==='โอนเงิน') document.getElementById('cashReceived')?.removeAttribute('required');
 }
+function getCheckoutGross(){
+  return Number(selectedBed?.servicePrice||0)+Number(selectedBed?.extensionAmount||0)+additionalServiceSelection.reduce((a,x)=>a+Number(x.Price||0),0);
 }
-
-async function addExtra(){
-if(!selectedBooking){
-toast('ไม่พบรายการนวด กรุณาปิดแล้วเปิดรายการใหม่','error');
-return;
+function getCheckoutDiscountAmount(){
+  return calculateDiscountAmount(document.getElementById('checkoutDiscount')?.value, document.getElementById('checkoutDiscountMode')?.value || 'baht', getCheckoutGross());
 }
-
-const serviceId=$('extraService').value;
-const minutes=Number($('extendMinutes').value||0);
-const employeeId=$('extraEmployee').value;
-
-if(!serviceId&&!minutes){
-toast('เลือกบริการเพิ่มหรือต่อเวลาก่อน','error');
-return;
+function getCheckoutTotal(){
+  return Math.max(0,getCheckoutGross()-getCheckoutDiscountAmount());
 }
-
-if(serviceId||minutes){
-const busyJob=employeeBusy(employeeId);
-const isSameBooking=busyJob&&String(busyJob.id)===String(selectedBooking.id);
-
-if(busyJob&&!isSameBooking){
-toast('หมอนวดท่านนี้กำลังให้บริการลูกค้ารายอื่น กรุณาเลือกคนที่ว่าง','error');
-await refreshAll(true);
-return;
+function updateCheckoutTotal(){
+  const gross=getCheckoutGross();
+  const mode=document.getElementById('checkoutDiscountMode')?.value || 'baht';
+  const input=document.getElementById('checkoutDiscount');
+  const label=document.getElementById('checkoutDiscountLabel');
+  const preview=document.getElementById('checkoutDiscountPreview');
+  if(label) label.textContent=mode==='percent'?'เปอร์เซ็นต์ส่วนลด (%)':'จำนวนส่วนลด (บาท)';
+  if(input) input.max=mode==='percent'?100:gross;
+  const discount=getCheckoutDiscountAmount();
+  if(preview) preview.textContent='ส่วนลดจริง '+money(Number.isFinite(discount)?discount:0);
+  const total=getCheckoutTotal(); const el=document.getElementById('checkoutGrandTotal');
+  if(el) el.textContent=money(total); updateCheckoutChange();
 }
+function updateCheckoutChange(){
+  const el=document.getElementById('checkoutChange'); if(!el) return;
+  const total=getCheckoutTotal(); const received=Number(document.getElementById('cashReceived')?.value||0);
+  el.textContent='เงินทอน: '+money(Math.max(0,received-total));
 }
+async function completeCheckout(){
+  const bed=selectedBed;if(!bed||posSaving)return;
+  const total=getCheckoutTotal();const received=selectedPaymentMethod==='เงินสด'?Number(document.getElementById('cashReceived')?.value||0):total;
+  if(selectedPaymentMethod==='เงินสด'&&received<total)return hanaToast('จำนวนเงินที่รับมายังไม่ครบ');
+  const discount=getCheckoutDiscountAmount();
+  bed.discount=discount;
+  const payload={bed:serializeBed(bed),additionalServices:additionalServiceSelection,extensionAmount:Number(bed.extensionAmount||0),extensionTherapistFee:Number(bed.extensionTherapistFee||0),discount,paymentMethod:selectedPaymentMethod,receivedAmount:received,netAmount:total,changeAmount:Math.max(0,received-total)};
+  posSaving=true;const buttons=document.querySelectorAll('#bedSubPanel button');buttons.forEach(b=>b.disabled=true);
+  try{
+    const result=await hanaApi('checkoutPos',payload);
+    if(result&&result.success===false)throw new Error(result.message||'บันทึกการขายไม่สำเร็จ');
+    sales.unshift({time:new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),date:new Date().toISOString(),service:[bed.service,...additionalServiceSelection.map(x=>x.ServiceName)].join(' + '),bed:bed.name,therapist:bed.therapist||'',minutes:Number(bed.minutes||0),discount,amount:total,fee:Number(bed.therapistFee||0)+Number(bed.extensionTherapistFee||0)+additionalServiceSelection.reduce((a,x)=>a+Number(x.TherapistFee||0),0),payment:selectedPaymentMethod,received,change:Math.max(0,received-total)});
+    sales=sales.slice(0,100);bed.status='ready';bed.service='';bed.serviceId='';bed.servicePrice=0;bed.extensionAmount=0;bed.extensionTherapistFee=0;bed.additionalServices=[];bed.therapistFee=0;bed.therapist='';bed.therapistId='';bed.discount=0;bed.minutes=0;bed.startAt=0;bed.endAt=0;additionalServiceSelection=[];
+    savePosState();renderBeds();renderSales();closeBedModal();hanaToast('บันทึกการขายลง Google Sheets เรียบร้อยแล้ว');
+    await loadPosData();
+  }catch(error){hanaToast('ยังไม่ได้คิดเงิน: '+error.message);}
+  finally{posSaving=false;}
+}
+function finishBed(){ showCheckoutPanel(); }
+function handleCheckoutSpacebar(event){
+  if(event.code!=='Space' || event.repeat) return;
+  const modal=document.getElementById('bedModal');
+  if(!modal?.classList.contains('show') || !document.getElementById('checkoutDiscount')) return;
+  if(selectedPaymentMethod==='เงินสด'){
+    const received=Number(document.getElementById('cashReceived')?.value||0);
+    if(received===getCheckoutTotal()){event.preventDefault();completeCheckout();}
+  }
+}
+document.addEventListener('keydown',handleCheckoutSpacebar);
 
-try{
-if(serviceId){
-const r=await api('addBookingExtra',{
-extra:{
-bookingId:selectedBooking.id,
-kind:'service',
-serviceId,
-employeeId
-}
-});
-if(!r.ok)throw Error(r.error||'เพิ่มบริการไม่สำเร็จ');
-}
-
-if(minutes){
-const r=await api('getExtensionSettings');
-const price=Number((r.rates||{})[String(minutes)]||0);
-
-const x=await api('addBookingExtra',{
-extra:{
-bookingId:selectedBooking.id,
-kind:'extend',
-minutes,
-price,
-employeeId:employeeId||selectedBooking.employeeId
-}
-});
-if(!x.ok)throw Error(x.error||'ต่อเวลาไม่สำเร็จ');
+function renderSales() {
+  const tbody = document.getElementById('salesTable');
+  if (!sales.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty-note">ยังไม่มีรายการขาย</td></tr>';
+    return;
+  }
+  tbody.innerHTML = sales.slice(0,8).map(s => `
+    <tr>
+      <td>${escapeHtml(s.time || '')}</td>
+      <td>${escapeHtml(s.service || '')}</td>
+      <td>${escapeHtml(s.bed || '')}<br><small>${escapeHtml(s.therapist || '-')}</small></td>
+      <td>${Number(s.minutes || 0)} นาที</td>
+      <td>${money(s.fee)}</td>
+      <td class="amount">${money(s.amount)}</td>
+      <td><span class="payment-tag">${escapeHtml(s.payment || '')}</span></td>
+    </tr>
+  `).join('');
 }
 
-closeModal();
-toast('อัปเดตรายการแล้ว');
-await refreshAll(true);
-
-}catch(e){
-toast(e.message,'error');
-}
+function closeBedModal() {
+  document.getElementById('bedModal').classList.remove('show');
 }
 
-/* รับชำระเงิน: Spacebar ใส่ยอดสุทธิ */
-function openCheckout(){
-const b=selectedBooking;
-if(!b)return;
-
-const extras=b.extras||[];
-const gross=Number(b.price)+extras.reduce((s,x)=>s+Number(x.price||0),0);
-const net=Math.max(0,gross-Number(b.discount||0));
-
-checkout={booking:b,gross,net};
-
-modal('รับชำระเงิน',
-`${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
-`<div class="stat">
-<div class="stat-top">ยอดชำระสุทธิ</div>
-<strong>${money(net)}</strong>
-<small>ยอดก่อนลด ${money(gross)} · ส่วนลด ${money(b.discount)}</small>
-</div>
-
-<div class="field">
-<label>วิธีชำระเงิน</label>
-<select id="paymentMethod" onchange="toggleCash()">
-<option value="เงินสด">เงินสด</option>
-<option value="โอนเงิน">โอนเงิน</option>
-</select>
-</div>
-
-<div class="field" id="cashField">
-<label>รับเงินสด</label>
-<input id="cashReceived" type="number" min="0" oninput="calcChange()" onkeydown="cashShortcut(event)" placeholder="กรอกจำนวนเงิน หรือกด Spacebar">
-<div class="small">กด Spacebar เพื่อรับเงินพอดีอัตโนมัติ</div>
-</div>
-
-<div class="employee-row">
-<span>เงินทอน</span>
-<b id="changeValue">0 ฿</b>
-</div>`,
-`<button class="btn btn-light" onclick="openActive('${esc(b.bedId)}')">ย้อนกลับ</button>
-<button class="btn btn-gold" id="checkoutBtn" onclick="confirmCheckout()">ยืนยันรับชำระ</button>`);
-
-setTimeout(()=>$('cashReceived')?.focus(),100);
+function backdropClose(event) {
+  if (event.target.id === 'bedModal') closeBedModal();
 }
 
-function cashShortcut(event){
-if(event.code==='Space'||event.key===' '){
-event.preventDefault();
-if(!checkout)return;
-if($('paymentMethod').value!=='เงินสด')return;
-
-const input=$('cashReceived');
-input.value=checkout.net;
-calcChange();
-input.select();
-}
-}
-
-function toggleCash(){
-$('cashField').classList.toggle('hidden',$('paymentMethod').value!=='เงินสด');
-calcChange();
-}
-
-function calcChange(){
-if(!checkout)return;
-const rec=Number($('cashReceived')?.value||0);
-$('changeValue').textContent=money(Math.max(0,rec-checkout.net));
-}
-
-async function confirmCheckout(){
-const btn=$('checkoutBtn');
-if(btn?.disabled)return;
-
-const method=$('paymentMethod').value;
-const received=method==='เงินสด'?Number($('cashReceived').value||0):checkout.net;
-
-if(method==='เงินสด'&&received<checkout.net){
-toast('จำนวนเงินที่รับยังไม่ครบยอดชำระ','error');
-return;
+function showPage(page, button) {
+  const titles = {
+    dashboard:'หน้าหลัก', beds:'จัดการเตียงนวด', booking:'รายการจอง',
+    services:'รายการบริการ', employees:'พนักงาน / หมอนวด', sales:'ขายและคิดเงิน',
+    reports:'รายงานยอดขาย', closing:'ปิดยอดประจำวัน', settings:'ตั้งค่าระบบ', extensionFees:'ค่ามือต่อเวลา'
+  };
+  document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+  if (button) button.classList.add('active');
+  const isDashboard = page === 'dashboard';
+  const isServices = page === 'services';
+  const isEmployees = page === 'employees';
+  document.getElementById('dashboardPage').style.display = isDashboard ? 'block' : 'none';
+  document.getElementById('servicesPage').style.display = isServices ? 'block' : 'none';
+  document.getElementById('employeesPage').style.display = isEmployees ? 'block' : 'none';
+  document.getElementById('otherPage').style.display = (!isDashboard && !isServices && !isEmployees) ? 'block' : 'none';
+  document.getElementById('pageTitle').textContent = titles[page] || 'หน้าระบบ';
+  document.getElementById('otherTitle').textContent = titles[page] || 'หน้าระบบ';
+  document.getElementById('otherDescription').textContent =
+    isDashboard || isServices ? '' : 'หน้านี้จะพัฒนาและเชื่อมต่อกับฐานข้อมูล HANA ในขั้นตอนถัดไป';
+  if (page === 'beds') document.getElementById('otherDescription').textContent =
+    'การจัดการเตียงนวดจะพัฒนาต่อจากหน้าหลัก โดยใช้ข้อมูลเตียงชุดเดียวกัน';
+  if (isServices) loadServices();
+  if (isEmployees) { loadServices(); loadEmployees(); loadServiceFees(); }
+  if (page === 'settings') renderExtensionPriceSettings();
+  if (page === 'extensionFees') renderExtensionFeeSettings();
 }
 
-busy(btn,true);
 
-try{
-const r=await api('finishBooking',{
-bookingId:checkout.booking.id,
-paymentMethod:method,
-cashReceived:received
-});
-
-if(!r.ok)throw Error(r.error||'รับชำระไม่สำเร็จ');
-
-closeModal();
-toast('รับชำระเรียบร้อย เงินทอน '+money(r.changeAmount||0));
-await refreshAll(true);
-
-}catch(e){
-toast(e.message,'error');
-}finally{
-busy(btn,false);
+async function renderExtensionPriceSettings(){
+  document.getElementById('otherDescription').textContent='ตั้งค่าราคาค่าบริการต่อเวลา ซึ่งจะถูกบันทึกใน Google Sheets';
+  if(!extensionDataLoaded){try{await loadExtensionFees();}catch(e){hanaToast('โหลดการตั้งค่าไม่สำเร็จ: '+e.message);}}
+  const prices=getExtensionPrices();
+  document.getElementById('otherPage').innerHTML=`<div class="section-title" id="otherTitle">ตั้งค่าระบบ</div><p class="section-sub">กำหนดราคาบริการต่อเวลา 30, 60, 90 และ 120 นาที</p><section class="section"><div class="settings-prices">${[30,60,90,120].map(m=>`<div class="form-group"><label>${m} นาที (บาท)</label><input type="number" min="0" step="1" id="extensionPrice${m}" value="${Number(prices[m]||0)}"></div>`).join('')}</div><button class="btn btn-primary" onclick="saveExtensionPriceSettings()">บันทึกราคาต่อเวลา</button><div id="extensionPriceMessage" class="service-message" role="status"></div></section>`;
 }
+async function saveExtensionPriceSettings(){
+  const fees=[30,60,90,120].map(m=>({Duration:m,Price:Math.max(0,Number(document.getElementById('extensionPrice'+m)?.value||0)),TherapistFee:Number(extensionFeeRecords[m]?.fee||0),Status:'ACTIVE'}));
+  try{await hanaApi('saveExtensionFees',{fees});await loadExtensionFees();const msg=document.getElementById('extensionPriceMessage');if(msg)msg.textContent='บันทึกลง Google Sheets เรียบร้อยแล้ว';hanaToast('บันทึกราคาต่อเวลาแล้ว');}catch(e){hanaToast('บันทึกไม่สำเร็จ: '+e.message);}
 }
-
-function renderServices(){
-const rows=S.services||[];
-$('pageContent').innerHTML=`
-<div class="page-head"><div><h1>จัดการรายการบริการ</h1><p>เพิ่ม แก้ไข ลบ และเปิด–ปิดบริการที่ใช้ในหน้ารับลูกค้า</p></div><div class="actions"><button class="btn btn-light" onclick="refreshAll()">↻ รีเฟรช</button><button class="btn btn-gold" onclick="openServiceForm()">＋ เพิ่มบริการ</button></div></div>
-<div class="panel"><div class="panel-head"><div><h3>บริการทั้งหมด</h3><p>ข้อมูลจะบันทึกลง Google Sheets ทันที</p></div><span class="small">${rows.length} รายการ</span></div>
-<div class="table-wrap"><table><thead><tr><th>ชื่อบริการ</th><th>หมวดหมู่</th><th>เวลา</th><th>ราคา</th><th>สถานะ</th><th>เปิด / ปิด</th><th>จัดการ</th></tr></thead>
-<tbody>${rows.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.category||'-')}</td><td>${Number(s.minutes)} นาที</td><td class="service-price">${money(s.price)}</td><td>${s.active?'เปิดใช้งาน':'ปิดใช้งาน'}</td><td><button class="switch ${s.active?'on':''}" title="${s.active?'ปิดบริการ':'เปิดบริการ'}" onclick="toggleService('${esc(s.id)}',${!s.active})"></button></td><td><div class="inline-actions"><button class="btn btn-soft" onclick="openServiceForm('${esc(s.id)}')">แก้ไข</button><button class="btn btn-danger" onclick="deleteService('${esc(s.id)}')">ลบ</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="muted">ยังไม่มีบริการ กด “เพิ่มบริการ” เพื่อเริ่มต้น</td></tr>'}</tbody></table></div>
-<div class="small" style="margin-top:12px">การลบบริการจะไม่ลบประวัติการนวดหรือรายการรับเงินเก่าที่บันทึกไปแล้ว</div></div>`;
+async function renderExtensionFeeSettings(){
+  document.getElementById('otherDescription').textContent='กำหนดค่ามือหมอนวดสำหรับการต่อเวลาแต่ละช่วง บันทึกลง Google Sheets';
+  if(!extensionDataLoaded){try{await loadExtensionFees();}catch(e){hanaToast('โหลดค่ามือไม่สำเร็จ: '+e.message);}}
+  document.getElementById('otherPage').innerHTML=`<div class="section-title" id="otherTitle">จัดการค่ามือต่อเวลา</div><p class="section-sub">ตั้งค่าค่าบริการและค่ามือหมอแยกตามระยะเวลาต่อ</p><section class="section"><div class="settings-prices">${[30,60,90,120].map(m=>`<div class="form-group"><label>${m} นาที · ค่ามือหมอ (บาท)</label><input type="number" min="0" step="1" id="extensionFee${m}" value="${Number(extensionFeeRecords[m]?.fee||0)}"></div>`).join('')}</div><button class="btn btn-primary" onclick="saveExtensionFeeSettings()">บันทึกค่ามือต่อเวลา</button><div id="extensionFeeMessage" class="service-message" role="status"></div></section>`;
+}
+async function saveExtensionFeeSettings(){
+  const fees=[30,60,90,120].map(m=>({Duration:m,Price:Number(extensionFeeRecords[m]?.price||0),TherapistFee:Math.max(0,Number(document.getElementById('extensionFee'+m)?.value||0)),Status:'ACTIVE'}));
+  try{await hanaApi('saveExtensionFees',{fees});await loadExtensionFees();const msg=document.getElementById('extensionFeeMessage');if(msg)msg.textContent='บันทึกค่ามือต่อเวลาลง Google Sheets แล้ว';hanaToast('บันทึกค่ามือต่อเวลาแล้ว');}catch(e){hanaToast('บันทึกค่ามือไม่สำเร็จ: '+e.message);}
+}
+async function loadPosData(){
+  try{const r=await hanaApi('getPosData');const state=r?.state||r?.data||{};if(Array.isArray(state.beds)){state.beds.forEach(saved=>{const b=beds.find(x=>String(x.id)===String(saved.id));if(b)Object.assign(b,saved);});}if(Array.isArray(r?.sales))sales=r.sales;savePosState();renderBeds();renderSales();}catch(e){hanaToast('โหลดสถานะจากฐานข้อมูลไม่สำเร็จ: '+e.message);}
 }
 
-function openServiceForm(id=''){
-const service=(S.services||[]).find(x=>String(x.id)===String(id));
-const editing=!!service;
-const body=`<div class="form-grid">
-<div class="field full"><label>ชื่อบริการ *</label><input id="serviceName" maxlength="120" placeholder="เช่น นวดไทยเพื่อสุขภาพ" value="${esc(service?.name||'')}"></div>
-<div class="field"><label>หมวดหมู่</label><input id="serviceCategory" maxlength="80" placeholder="เช่น นวดไทย / นวดน้ำมัน" value="${esc(service?.category||'')}"></div>
-<div class="field"><label>ระยะเวลา (นาที) *</label><input id="serviceMinutes" type="number" min="1" step="1" value="${Number(service?.minutes||60)}"></div>
-<div class="field"><label>ราคา (บาท) *</label><input id="servicePrice" type="number" min="0" step="1" value="${Number(service?.price||0)}"></div>
-<div class="field"><label>สถานะ</label><select id="serviceActive"><option value="true" ${!service||service.active?'selected':''}>เปิดใช้งาน</option><option value="false" ${service&&!service.active?'selected':''}>ปิดใช้งาน</option></select></div>
-</div>`;
-modal(editing?'แก้ไขบริการ':'เพิ่มบริการ','กรอกข้อมูลบริการของร้าน',body,`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold" id="saveServiceBtn" onclick="saveService('${esc(service?.id||'')}')">บันทึกบริการ</button>`);
+// เรียก Apps Script ผ่าน JSONP เพื่อให้ GitHub Pages อ่านข้อมูลข้ามโดเมนได้
+function hanaApi(action, data = {}) {
+  return new Promise((resolve, reject) => {
+    const callbackName = 'hanaJsonp_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+    const script = document.createElement('script');
+    const params = new URLSearchParams({
+      action,
+      callback: callbackName,
+      data: JSON.stringify(data || {})
+    });
+    if (data && data.employeeId) params.set('employeeId', String(data.employeeId));
+    if (data && data.EmployeeID) params.set('EmployeeID', String(data.EmployeeID));
+    let finished = false;
+    const cleanup = () => {
+      if (script.parentNode) script.parentNode.removeChild(script);
+      try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+    };
+    const timer = setTimeout(() => {
+      if (finished) return;
+      finished = true; cleanup(); reject(new Error('หมดเวลารอการตอบกลับจาก Google Apps Script'));
+    }, 20000);
+    window[callbackName] = result => {
+      if (finished) return;
+      finished = true; clearTimeout(timer); cleanup();
+      if (result && result.success === false) reject(new Error(result.message || 'ทำรายการไม่สำเร็จ'));
+      else resolve(result);
+    };
+    script.onerror = () => {
+      if (finished) return;
+      finished = true; clearTimeout(timer); cleanup(); reject(new Error('เชื่อมต่อ Google Apps Script ไม่สำเร็จ กรุณาตรวจสอบการ Deploy และสิทธิ์การเข้าถึง'));
+    };
+    script.src = HANA_API_URL + (HANA_API_URL.includes('?') ? '&' : '?') + params.toString();
+    document.head.appendChild(script);
+  });
 }
 
-async function saveService(id=''){
-const name=$('serviceName')?.value.trim()||'';
-const category=$('serviceCategory')?.value.trim()||'';
-const minutes=Number($('serviceMinutes')?.value);
-const price=Number($('servicePrice')?.value);
-const active=$('serviceActive')?.value==='true';
-if(!name){toast('กรุณากรอกชื่อบริการ','error');return;}
-if(!Number.isInteger(minutes)||minutes<1){toast('ระยะเวลาต้องเป็นตัวเลขตั้งแต่ 1 นาทีขึ้นไป','error');return;}
-if(!Number.isFinite(price)||price<0){toast('กรุณาระบุราคาให้ถูกต้อง','error');return;}
-const btn=$('saveServiceBtn');busy(btn,true,'กำลังบันทึก...');
-try{
-const r=await api('saveService',{service:{id,name,category,minutes,price,active}});
-if(!r.ok)throw Error(r.error||'บันทึกบริการไม่สำเร็จ');
-closeModal();toast(id?'แก้ไขบริการเรียบร้อย':'เพิ่มบริการเรียบร้อย');await refreshAll(true);
-}catch(e){toast(e.message,'error');}finally{busy(btn,false);}
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
-
-async function deleteService(id){
-const service=(S.services||[]).find(x=>String(x.id)===String(id));
-if(!service)return;
-if(!confirm('ยืนยันลบบริการ “'+service.name+'” ?\nประวัติการนวดและรายการรับเงินเดิมจะยังคงอยู่'))return;
-try{
-const r=await api('deleteService',{serviceId:id});
-if(!r.ok)throw Error(r.error||'ลบบริการไม่สำเร็จ');
-toast('ลบบริการเรียบร้อย');await refreshAll(true);
-}catch(e){toast(e.message,'error');}
+function setServiceMessage(message, isError = false) {
+  const el = document.getElementById('serviceMessage');
+  if (!el) return;
+  el.textContent = message;
+  el.style.color = isError ? '#a36f61' : '#718263';
 }
-
-async function toggleService(id,active){
-try{
-const r=await api('setServiceActive',{serviceId:id,active});
-if(!r.ok)throw Error(r.error||'เปลี่ยนสถานะไม่สำเร็จ');
-toast('อัปเดตสถานะบริการแล้ว');
-await refreshAll(true);
-}catch(e){toast(e.message,'error')}
+function activeServices() {
+  return serviceRecords.filter(x => String(x.Status || 'ACTIVE').toUpperCase() === 'ACTIVE');
 }
-
-function renderStaff(){
-const list=S.employees||[];
-$('pageContent').innerHTML=`
-<div class="page-head"><div><h1>พนักงาน</h1><p>แตะรายชื่อพนักงานเพื่อดูเบอร์โทรและสถานะว่าง / ไม่ว่าง</p></div><div class="actions"><button class="btn btn-light" onclick="openStaffStatusModal()">ดูสถานะหมอนวด</button><button class="btn btn-gold" onclick="openAddEmployee()">＋ เพิ่มพนักงาน</button></div></div>
-<div class="panel"><div class="panel-head"><div><h3>รายชื่อพนักงาน</h3><p>แตะที่แถวรายชื่อเพื่อดูรายละเอียดและงานที่กำลังรับผิดชอบ</p></div><span class="small">${list.length} คน</span></div>
-<div class="employee-list">${list.map(e=>{
-const job=employeeBusy(e.id);
-const status=!e.active?'ปิดใช้งาน':job?'ไม่ว่าง':'ว่าง';
-const statusClass=!e.active?'staff-status-off':job?'staff-status-busy':'staff-status-free';
-return `<div class="employee-row staff-click-row" role="button" tabindex="0" onclick="openStaffDetail('${esc(e.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStaffDetail('${esc(e.id)}')}">
-<div><strong>${esc(e.name)}</strong><small>${esc(e.type||'พนักงาน')} · ${esc(e.phone||'ไม่ระบุเบอร์โทร')}</small></div>
-<div class="inline-actions"><span class="staff-status ${statusClass}">${status}</span><button class="switch ${e.active?'on':''}" title="${e.active?'ปิดใช้งาน':'เปิดใช้งาน'}" onclick="event.stopPropagation();toggleEmployee('${esc(e.id)}',${!e.active})"></button></div>
-</div>`;
-}).join('')||'<div class="empty">ยังไม่มีพนักงาน</div>'}</div></div>`;
+async function loadServices(showMessage = false) {
+  const tbody = document.getElementById('servicesTableBody');
+  if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="empty-note">กำลังโหลดรายการบริการ...</td></tr>';
+  try {
+    const result = await hanaApi('getServices');
+    serviceRecords = Array.isArray(result) ? result : (result.services || result.data || []);
+    renderServices();
+    populateBedServiceOptions();
+    if (serviceFeesLoaded) renderEmployeeServiceFees();
+    if (showMessage) setServiceMessage('โหลดรายการบริการจาก Google Sheets แล้ว');
+  } catch (error) {
+    if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="empty-note">โหลดข้อมูลไม่สำเร็จ: '+escapeHtml(error.message)+'</td></tr>';
+    setServiceMessage(error.message, true);
+  }
 }
-
-function staffJobText(job){
-if(!job)return 'ไม่มีรายการงานในขณะนี้';
-const state=job.status==='เตรียมไว้'?'เตรียมรับลูกค้า':'กำลังนวด';
-return `${state} · ${job.bedName||'ไม่ระบุเตียง'} · ${job.serviceName||'ไม่ระบุบริการ'}`;
+function renderServices() {
+  const tbody = document.getElementById('servicesTableBody');
+  if (!tbody) return;
+  const active = activeServices();
+  document.getElementById('serviceTotal').textContent = serviceRecords.length;
+  document.getElementById('serviceActive').textContent = active.length;
+  if (!serviceRecords.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-note">ยังไม่มีรายการบริการ กรุณาเพิ่มรายการใหม่</td></tr>';
+    return;
+  }
+  tbody.innerHTML = serviceRecords.map(item => {
+    const isActive = String(item.Status || 'ACTIVE').toUpperCase() === 'ACTIVE';
+    const id = escapeHtml(item.ServiceID || '');
+    return `<tr>
+      <td>${escapeHtml(item.ServiceName || '')}</td>
+      <td>${Number(item.Duration || 0)} นาที</td>
+      <td class="service-price">${money(item.Price)}</td>
+      <td class="service-price">${money(item.TherapistFee)}</td>
+      <td><span class="service-status ${isActive ? '' : 'inactive'}">${isActive ? 'เปิดใช้งาน' : 'ปิดใช้งาน'}</span></td>
+      <td><div class="service-action"><button class="btn btn-secondary" ${isActive ? '' : 'disabled'} onclick="editService('${id}')">แก้ไข</button><button class="btn btn-danger" ${isActive ? '' : 'disabled'} onclick="deleteService('${id}')">ลบ</button></div></td>
+    </tr>`;
+  }).join('');
 }
-
-function openStaffDetail(id){
-const e=S.employees.find(x=>String(x.id)===String(id));
-if(!e)return;
-const job=employeeBusy(e.id);
-const status=!e.active?'ปิดใช้งาน':job?'ไม่ว่าง':'ว่าง';
-const statusClass=!e.active?'staff-status-off':job?'staff-status-busy':'staff-status-free';
-const phone=String(e.phone||'').trim();
-modal('ข้อมูลพนักงาน',esc(e.name||'พนักงาน'),
-`<div class="staff-detail-card">
-<div class="staff-detail-avatar">${esc((e.name||'?').charAt(0))}</div>
-<h3>${esc(e.name||'-')}</h3>
-<p>${esc(e.type||'พนักงาน')}</p>
-<span class="staff-status ${statusClass}">${status}</span>
-<div class="staff-detail-line"><span>เบอร์โทรศัพท์</span><strong>${esc(phone||'ไม่ได้ระบุ')}</strong></div>
-${phone?`<a class="btn btn-light staff-call" href="tel:${esc(phone)}">โทรหาพนักงาน</a>`:''}
-<div class="staff-detail-line"><span>สถานะงาน</span><strong>${esc(staffJobText(job))}</strong></div>
-${job?`<div class="staff-current-job"><b>${job.status==='เตรียมไว้'?'รายการเตรียมไว้':'กำลังให้บริการ'}</b><span>${esc(job.bedName||'-')} · ${esc(job.serviceName||'-')}</span><small>ลูกค้า: ${esc(job.customerName||'ลูกค้าทั่วไป')}</small></div>`:''}
-</div>`,
-`<button class="btn btn-light" onclick="closeModal()">ปิด</button>`,true);
+function resetServiceForm() {
+  editingServiceId = null;
+  ['serviceNameInput','serviceDurationInput','servicePriceInput','serviceFeeInput'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('serviceSaveButton').textContent = 'บันทึกรายการ';
+  setServiceMessage('');
 }
-
-function openStaffStatusModal(){
-const list=S.employees||[];
-const cards=list.map(e=>{
-const job=employeeBusy(e.id);
-const status=!e.active?'ปิดใช้งาน':job?'ไม่ว่าง':'ว่าง';
-const cls=!e.active?'staff-status-off':job?'staff-status-busy':'staff-status-free';
-const phone=String(e.phone||'').trim();
-return `<button type="button" class="staff-status-card" onclick="openStaffDetail('${esc(e.id)}')">
-<span class="staff-card-top"><span class="emp-avatar">${esc((e.name||'?').charAt(0))}</span><span class="staff-status ${cls}">${status}</span></span>
-<strong>${esc(e.name||'-')}</strong>
-<small>${phone?`โทร. ${esc(phone)}`:'ไม่ได้ระบุเบอร์โทร'}</small>
-<small class="staff-job-summary">${esc(staffJobText(job))}</small>
-</button>`;
-}).join('');
-modal('สถานะหมอนวด','รายชื่อ เบอร์โทร และสถานะการทำงานปัจจุบัน',
-`<div class="staff-status-grid">${cards||'<div class="empty">ยังไม่มีรายชื่อพนักงาน</div>'}</div>`,
-`<button class="btn btn-light" onclick="closeModal()">ปิด</button>`,true);
+function editService(serviceId) {
+  const item = serviceRecords.find(x => String(x.ServiceID) === String(serviceId));
+  if (!item) return hanaToast('ไม่พบรายการบริการนี้');
+  editingServiceId = item.ServiceID;
+  document.getElementById('serviceNameInput').value = item.ServiceName || '';
+  document.getElementById('serviceDurationInput').value = item.Duration || '';
+  document.getElementById('servicePriceInput').value = item.Price ?? '';
+  document.getElementById('serviceFeeInput').value = item.TherapistFee ?? '';
+  document.getElementById('serviceSaveButton').textContent = 'บันทึกการแก้ไข';
+  document.getElementById('serviceNameInput').focus();
+  setServiceMessage('กำลังแก้ไข: ' + item.ServiceName);
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-
-function openAddEmployee(){
-modal('เพิ่มพนักงาน','กรอกข้อมูลพนักงานใหม่',
-`<div class="form-grid"><div class="field"><label>ชื่อพนักงาน</label><input id="empName" placeholder="ชื่อ - นามสกุล"></div><div class="field"><label>เบอร์โทรศัพท์</label><input id="empPhone" placeholder="เบอร์โทร"></div><div class="field"><label>ประเภท</label><select id="empType"><option>ประจำ</option><option>พาร์ตไทม์</option><option>พาร์ตเนอร์</option></select></div><div class="field"><label>เลขทะเบียน (ถ้ามี)</label><input id="empReg"></div></div>`,
-`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold" id="empSave" onclick="saveEmployee()">บันทึกพนักงาน</button>`);
+async function saveService() {
+  const data = {
+    ServiceName: document.getElementById('serviceNameInput').value.trim(),
+    Duration: Number(document.getElementById('serviceDurationInput').value),
+    Price: Number(document.getElementById('servicePriceInput').value),
+    TherapistFee: Number(document.getElementById('serviceFeeInput').value),
+    Category: '',
+    serviceName: document.getElementById('serviceNameInput').value.trim(),
+    duration: Number(document.getElementById('serviceDurationInput').value),
+    price: Number(document.getElementById('servicePriceInput').value),
+    therapistFee: Number(document.getElementById('serviceFeeInput').value)
+  };
+  if (!data.ServiceName) return setServiceMessage('กรุณากรอกชื่อรายการบริการ', true);
+  if (!Number.isFinite(data.Duration) || data.Duration <= 0) return setServiceMessage('กรุณากรอกเวลาเป็นนาทีมากกว่า 0', true);
+  if (!Number.isFinite(data.Price) || data.Price < 0) return setServiceMessage('กรุณากรอกราคาบริการให้ถูกต้อง', true);
+  if (!Number.isFinite(data.TherapistFee) || data.TherapistFee < 0) return setServiceMessage('กรุณากรอกค่ามือหมอให้ถูกต้อง', true);
+  const button = document.getElementById('serviceSaveButton');
+  button.disabled = true; button.textContent = 'กำลังบันทึก...';
+  try {
+    if (editingServiceId) {
+      data.ServiceID = editingServiceId;
+      data.serviceId = editingServiceId;
+      await hanaApi('updateService', data);
+      setServiceMessage('แก้ไขรายการบริการเรียบร้อยแล้ว');
+    } else {
+      await hanaApi('addService', data);
+      setServiceMessage('เพิ่มรายการบริการเรียบร้อยแล้ว');
+    }
+    resetServiceForm();
+    await loadServices();
+    setServiceMessage('บันทึกข้อมูลแล้ว รายการใหม่พร้อมให้เลือกใน Popup หน้าแรก');
+  } catch (error) {
+    setServiceMessage(error.message, true);
+  } finally {
+    button.disabled = false; button.textContent = editingServiceId ? 'บันทึกการแก้ไข' : 'บันทึกรายการ';
+  }
 }
-
+let pendingDeleteServiceId = '';
+async function deleteService(serviceId) {
+  const item = serviceRecords.find(x => String(x.ServiceID) === String(serviceId));
+  if (!item) return;
+  if (String(pendingDeleteServiceId) !== String(serviceId)) { pendingDeleteServiceId = serviceId; hanaToast('หากต้องการปิดใช้งาน “' + item.ServiceName + '” ให้กดปุ่มปิดใช้งานซ้ำอีกครั้ง'); return; }
+  pendingDeleteServiceId = '';
+  try {
+    await hanaApi('deleteService', {ServiceID:serviceId, serviceId:serviceId});
+    await loadServices();
+    setServiceMessage('ปิดใช้งานรายการบริการแล้ว');
+  } catch (error) { setServiceMessage(error.message, true); }
+}
+// EMPLOYEES
+function normalizeRows(result, keys) {
+  if (Array.isArray(result)) return result;
+  for (const key of keys) if (result && Array.isArray(result[key])) return result[key];
+  if (result && result.data && Array.isArray(result.data)) return result.data;
+  return [];
+}
+function employeeName(item) {
+  return String(item.EmployeeName || item.FullName || item.TherapistName || item.Name || item.name || item.StaffName || '').trim();
+}
+function activeEmployees() {
+  return employeeRecords.filter(x => !['INACTIVE','DISABLED','ลาออก','ปิดใช้งาน','ไม่ใช้งาน'].includes(String(x.Status || 'ACTIVE').toUpperCase()));
+}
+function employeeMessage(message, error=false) {
+  const el=document.getElementById('employeeMessage'); if(el){el.textContent=message;el.style.color=error?'#a36f61':'#718263';}
+}
+function feeMessage(message, error=false) {
+  const el=document.getElementById('feeMessage'); if(el){el.textContent=message;el.style.color=error?'#a36f61':'#718263';}
+}
+async function loadEmployees(showMessage=false) {
+  const tbody=document.getElementById('employeesTableBody');
+  if(tbody) tbody.innerHTML='<tr><td colspan="6" class="empty-note">กำลังโหลดข้อมูลพนักงาน...</td></tr>';
+  try {
+    const result=await hanaApi('getEmployees');
+    employeeRecords=normalizeRows(result,['employees','Employees','staff']);
+    renderEmployees(); populateTherapistOptions();
+    if(showMessage) employeeMessage('โหลดข้อมูลพนักงานจาก Google Sheets แล้ว');
+  } catch(error) {
+    if(tbody) tbody.innerHTML='<tr><td colspan="6" class="empty-note">โหลดข้อมูลไม่สำเร็จ: '+escapeHtml(error.message)+'</td></tr>';
+    employeeMessage(error.message,true);
+  }
+}
+function renderEmployees() {
+  const tbody=document.getElementById('employeesTableBody'); if(!tbody)return;
+  if(!employeeRecords.length){tbody.innerHTML='<tr><td colspan="6" class="empty-note">ยังไม่มีข้อมูลพนักงาน กรุณาเพิ่มรายชื่อใหม่</td></tr>';return;}
+  tbody.innerHTML=employeeRecords.map(item=>{
+    const active=!['INACTIVE','DISABLED','ลาออก','ปิดใช้งาน','ไม่ใช้งาน'].includes(String(item.Status||'ACTIVE').toUpperCase());
+    const id=escapeHtml(item.EmployeeID||'');
+    return `<tr><td>${escapeHtml(employeeName(item))}</td><td>${escapeHtml(item.Phone||'-')}</td><td>${escapeHtml(item.EmploymentType||'-')}</td><td>${escapeHtml(item.RegistrationNumber||'-')}</td><td><span class="employee-status ${active?'':'inactive'}">${active?'ใช้งาน':'ปิดใช้งาน'}</span></td><td><div class="service-action"><button class="btn btn-secondary" onclick="editEmployee('${id}')">แก้ไข</button><label class="switch-control" title="${active?'ปิด':'เปิด'}ใช้งานพนักงาน"><input type="checkbox" ${active?'checked':''} onchange="toggleEmployeeStatus('${id}',this.checked)"><span class="switch-track"></span><span class="switch-label">${active?'เปิด':'ปิด'}</span></label></div></td></tr>`;
+  }).join('');
+}
+function resetEmployeeForm(){
+  editingEmployeeId=null;
+  ['employeeNameInput','employeePhoneInput','employeeRegInput'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('employeeTypeInput').value='ประจำ';
+  document.getElementById('employeeSaveButton').textContent='บันทึกพนักงาน';
+  employeeMessage('');
+}
+function editEmployee(id){
+  const item=employeeRecords.find(x=>String(x.EmployeeID)===String(id));if(!item)return;
+  editingEmployeeId=item.EmployeeID;
+  document.getElementById('employeeNameInput').value=employeeName(item);
+  document.getElementById('employeePhoneInput').value=item.Phone||'';
+  document.getElementById('employeeTypeInput').value=item.EmploymentType||'ประจำ';
+  document.getElementById('employeeRegInput').value=item.RegistrationNumber||'';
+  document.getElementById('employeeSaveButton').textContent='บันทึกการแก้ไข';
+  employeeMessage('กำลังแก้ไขข้อมูล: '+employeeName(item));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 async function saveEmployee(){
-const name=$('empName').value.trim();
-if(!name){toast('กรุณากรอกชื่อพนักงาน','error');return}
-
-const btn=$('empSave');
-if(btn?.disabled)return;
-busy(btn,true);
-
-try{
-const r=await api('saveEmployee',{
-employee:{
-name,
-phone:$('empPhone').value.trim(),
-type:$('empType').value,
-registrationNo:$('empReg').value.trim()
+  const name=document.getElementById('employeeNameInput').value.trim();
+  // ส่งชื่อหลายรูปแบบเพื่อรองรับ Code.gs ทั้งรุ่นเดิมและรุ่นใหม่
+  const data={
+    EmployeeName:name,
+    employeeName:name,
+    FullName:name,
+    name:name,
+    StaffName:name,
+    Phone:document.getElementById('employeePhoneInput').value.trim(),
+    phone:document.getElementById('employeePhoneInput').value.trim(),
+    EmploymentType:document.getElementById('employeeTypeInput').value,
+    employmentType:document.getElementById('employeeTypeInput').value,
+    RegistrationNumber:document.getElementById('employeeRegInput').value.trim(),
+    registrationNumber:document.getElementById('employeeRegInput').value.trim()
+  };
+  if(!name)return employeeMessage('กรุณากรอกชื่อพนักงาน / หมอนวด',true);
+  const button=document.getElementById('employeeSaveButton');button.disabled=true;button.textContent='กำลังบันทึก...';
+  const isEditing=!!editingEmployeeId;
+  try{
+    if(isEditing){data.EmployeeID=editingEmployeeId;data.employeeId=editingEmployeeId;await hanaApi('updateEmployee',data);}
+    else await hanaApi('addEmployee',data);
+    resetEmployeeForm();await loadEmployees();employeeMessage('บันทึกข้อมูลพนักงานเรียบร้อยแล้ว');
+  }catch(error){employeeMessage(error.message,true);}
+  finally{button.disabled=false;button.textContent=isEditing?'บันทึกการแก้ไข':'บันทึกพนักงาน';}
 }
-});
-
-if(!r.ok)throw Error(r.error||'บันทึกไม่สำเร็จ');
-
-closeModal();
-toast('เพิ่มพนักงานแล้ว');
-await refreshAll(true);
-
-}catch(e){
-toast(e.message,'error');
-}finally{
-busy(btn,false);
+async function toggleEmployeeStatus(id, enabled){
+  const item=employeeRecords.find(x=>String(x.EmployeeID)===String(id));if(!item)return;
+  const nextStatus=enabled?'ACTIVE':'INACTIVE';
+  try{
+    await hanaApi('setEmployeeStatus',{EmployeeID:id,Status:nextStatus});
+    item.Status=nextStatus;
+    renderEmployees();
+    populateTherapistOptions();
+    employeeMessage(enabled?'เปิดใช้งานพนักงานแล้ว':'ปิดใช้งานพนักงานแล้ว');
+  }catch(error){
+    renderEmployees();
+    employeeMessage(error.message,true);
+  }
 }
+function populateTherapistOptions(){
+  const select=document.getElementById('therapistInput');if(!select)return;
+  const current=select.value;
+  const employees=activeEmployees();
+  select.innerHTML='<option value="">เลือกหมอนวด</option>'+employees.map(x=>`<option value="${escapeHtml(x.EmployeeID)}">${escapeHtml(employeeName(x))}</option>`).join('');
+  if(employees.some(x=>String(x.EmployeeID)===String(current)))select.value=current;
+  renderTherapistBoard();
 }
-
-async function toggleEmployee(id,active){
-try{
-const r=await api('setEmployeeActive',{employeeId:id,active});
-if(!r.ok)throw Error(r.error||'เปลี่ยนสถานะไม่สำเร็จ');
-toast('อัปเดตพนักงานแล้ว');
-await refreshAll(true);
-}catch(e){toast(e.message,'error')}
+function renderTherapistBoard(){
+  const board=document.getElementById('therapistBoard');if(!board)return;
+  const employees=activeEmployees();
+  if(!employees.length){board.innerHTML='<div class="empty-note" style="grid-column:1/-1">ยังไม่มีหมอนวดที่เปิดใช้งาน</div>';return;}
+  const selected=document.getElementById('therapistInput')?.value||'';
+  board.innerHTML=employees.map(person=>{
+    const busyBed=beds.find(b=>b!==selectedBed&&b.status==='busy'&&String(b.therapistId||'')===String(person.EmployeeID));
+    const isSelected=String(selected)===String(person.EmployeeID);
+    const disabled=!!busyBed;
+    const cls=disabled?'busy':(isSelected?'active selected':'active');
+    const state=disabled?'กำลังนวดที่ '+busyBed.name:'กำลังทำงาน';
+    return `<button type="button" class="therapist-card ${cls}" ${disabled?'disabled':''} onclick="selectTherapist('${escapeHtml(person.EmployeeID)}')"><span class="therapist-avatar">♙</span><span class="therapist-name">${escapeHtml(employeeName(person))}</span><span class="therapist-state">${state}</span></button>`;
+  }).join('');
 }
-
-function renderBeds(){
-const list=S.beds||[];
-$('pageContent').innerHTML=`
-<div class="page-head"><div><h1>จัดการเตียง</h1><p>เพิ่มและลบเตียงหรือห้องบริการ</p></div><button class="btn btn-gold" onclick="openAddBed()">＋ เพิ่มเตียง</button></div>
-<div class="panel"><div class="employee-list">${list.map(b=>`<div class="employee-row"><div><strong>${esc(b.name)}</strong><small>${esc(b.area||'ห้องหลัก')} · ${esc(b.status||'ว่าง')}</small></div><button class="btn btn-danger" onclick="deleteBed('${esc(b.id)}')" ${bookingForBed(b.id)?'disabled':''}>ลบเตียง</button></div>`).join('')||'<div class="empty">ยังไม่มีเตียง</div>'}</div></div>`;
+function selectTherapist(employeeId){
+  const person=activeEmployees().find(x=>String(x.EmployeeID)===String(employeeId));if(!person)return;
+  const busyBed=beds.find(b=>b!==selectedBed&&b.status==='busy'&&String(b.therapistId||'')===String(employeeId));
+  if(busyBed){hanaToast('หมอนวดคนนี้กำลังให้บริการอยู่ที่ '+busyBed.name);return;}
+  const input=document.getElementById('therapistInput');if(input)input.value=employeeId;
+  renderTherapistBoard();
 }
-
-function openAddBed(){
-modal('เพิ่มเตียง / ห้อง','ตั้งชื่อพื้นที่ให้บริการ',
-`<div class="form-grid"><div class="field"><label>ชื่อเตียง / ห้อง</label><input id="bedName" placeholder="เช่น เตียง 7"></div><div class="field"><label>พื้นที่</label><select id="bedArea"><option>ห้องหลัก</option><option>Aroma</option><option>VIP</option></select></div></div>`,
-`<button class="btn btn-light" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold" id="bedSave" onclick="saveBed()">บันทึก</button>`);
+async function loadServiceFees(showMessage=false){
+  const tbody=document.getElementById('employeeFeesTableBody');
+  const save=document.getElementById('feeSaveButton');
+  if(tbody)tbody.innerHTML='<tr><td colspan="6" class="empty-note">กำลังโหลดค่ามือกลาง...</td></tr>';
+  if(save)save.disabled=true;
+  try{
+    const result=await hanaApi('getServiceFees');
+    serviceFeeRecords=normalizeRows(result,['fees','serviceFees','records']);
+    serviceFeesLoaded=true;
+    renderEmployeeServiceFees();
+    if(save)save.disabled=false;
+    if(showMessage)feeMessage('โหลดค่ามือกลางจาก Google Sheets แล้ว');
+    return serviceFeeRecords;
+  }catch(error){
+    serviceFeesLoaded=false;
+    if(tbody)tbody.innerHTML='<tr><td colspan="6" class="empty-note">โหลดค่ามือกลางไม่สำเร็จ: '+escapeHtml(error.message)+'</td></tr>';
+    feeMessage(error.message,true);
+    throw error;
+  }
 }
-
-async function saveBed(){
-const name=$('bedName').value.trim();
-if(!name){toast('กรุณากรอกชื่อเตียง','error');return}
-
-const btn=$('bedSave');
-if(btn?.disabled)return;
-busy(btn,true);
-
-try{
-const r=await api('saveBed',{bed:{name,area:$('bedArea').value}});
-if(!r.ok)throw Error(r.error||'บันทึกเตียงไม่สำเร็จ');
-
-closeModal();
-toast('เพิ่มเตียงแล้ว');
-await refreshAll(true);
-
-}catch(e){
-toast(e.message,'error');
-}finally{
-busy(btn,false);
+function getServiceFeeConfig(serviceId){
+  return serviceFeeRecords.find(x=>String(x.ServiceID)===String(serviceId));
 }
+function calculateServiceFee(service){
+  const config=getServiceFeeConfig(service.ServiceID);
+  if(!config||String(config.Status||'ACTIVE').toUpperCase()!=='ACTIVE')return Number(service.TherapistFee||0);
+  const value=Number(config.FeeValue||0);
+  const amount=String(config.FeeType||'AMOUNT').toUpperCase()==='PERCENT'?Number(service.Price||0)*value/100:value;
+  return Math.round(amount*100)/100;
 }
-
-async function deleteBed(id){
-if(!confirm('ยืนยันลบเตียงนี้?'))return;
-try{
-const r=await api('deleteBed',{bedId:id});
-if(!r.ok)throw Error(r.error||'ลบเตียงไม่สำเร็จ');
-toast('ลบเตียงแล้ว');
-await refreshAll(true);
-}catch(e){toast(e.message,'error')}
+function renderEmployeeServiceFees(){
+  const tbody=document.getElementById('employeeFeesTableBody');if(!tbody)return;
+  const services=activeServices();
+  if(!services.length){tbody.innerHTML='<tr><td colspan="6" class="empty-note">ยังไม่มีรายการบริการที่เปิดใช้งาน กรุณาเพิ่มบริการก่อน</td></tr>';return;}
+  tbody.innerHTML=services.map(service=>{
+    const config=getServiceFeeConfig(service.ServiceID);
+    const enabled=!config||String(config.Status||'ACTIVE').toUpperCase()==='ACTIVE';
+    const type=String(config?.FeeType||'AMOUNT').toUpperCase()==='PERCENT'?'PERCENT':'AMOUNT';
+    const value=config?Number(config.FeeValue||0):Number(service.TherapistFee||0);
+    const example=type==='PERCENT'?Number(service.Price||0)*value/100:value;
+    return `<tr data-service-id="${escapeHtml(service.ServiceID)}" class="${enabled?'':'fee-row-disabled'}"><td>${escapeHtml(service.ServiceName||'')}</td><td>${money(service.Price)}</td><td class="fee-toggle-cell"><label class="switch-control"><input class="fee-enabled" type="checkbox" ${enabled?'checked':''} onchange="toggleFeeRow(this)"><span class="switch-track"></span><span class="switch-label">${enabled?'เปิด':'ปิด'}</span></label></td><td><select class="fee-type"><option value="AMOUNT" ${type==='AMOUNT'?'selected':''}>บาท</option><option value="PERCENT" ${type==='PERCENT'?'selected':''}>เปอร์เซ็นต์ (%)</option></select></td><td><input class="fee-value" type="number" min="0" step="0.01" value="${value}" oninput="updateFeeExample(this)"></td><td class="fee-example">${money(example)}</td></tr>`;
+  }).join('');
+  tbody.querySelectorAll('tr').forEach(row=>row.querySelector('.fee-type').addEventListener('change',()=>updateFeeExample(row.querySelector('.fee-value'))));
 }
-
-function renderPayout(){
-const list=S.services||[];
-$('pageContent').innerHTML=`
-<div class="page-head"><div><h1>ค่ามือพนักงาน</h1><p>กำหนดค่ามือมาตรฐานแยกตามบริการ</p></div><button class="btn btn-gold" onclick="savePayouts()">บันทึกค่ามือทั้งหมด</button></div>
-<div class="panel"><div class="panel-head"><div><h3>ค่ามือรายบริการ</h3><p>ระบบบันทึกค่ามือเป็นจำนวนเงิน ณ วันที่ปิดงาน</p></div></div>
-<div class="table-wrap"><table><thead><tr><th>บริการ</th><th>ราคา</th><th>ค่ามือพนักงาน (บาท)</th></tr></thead>
-<tbody>${list.map(s=>`<tr><td><b>${esc(s.name)}</b><div class="small">${s.minutes} นาที</div></td><td>${money(s.price)}</td><td><input class="control" style="max-width:150px" type="number" min="0" data-payout="${esc(s.id)}" value="${Number(S.servicePayouts?.[s.id]||0)}"></td></tr>`).join('')||'<tr><td colspan="3">ยังไม่มีบริการ</td></tr>'}</tbody></table></div></div>
-<div class="panel"><div class="panel-head"><div><h3>ค่ามือเมื่อต่อเวลา</h3><p>กำหนดค่ามือเมื่อเพิ่มเวลาการนวด</p></div></div>
-<div class="form-grid"><div class="field"><label>30 นาที</label><input id="ext30" type="number" min="0" value="50"></div><div class="field"><label>60 นาที</label><input id="ext60" type="number" min="0" value="100"></div><div class="field"><label>90 นาที</label><input id="ext90" type="number" min="0" value="150"></div><div class="field"><label>120 นาที</label><input id="ext120" type="number" min="0" value="200"></div></div>
-<button class="btn btn-soft" style="margin-top:10px" onclick="saveExtension()">บันทึกค่ามือต่อเวลา</button></div>`;
-
-loadExtension();
+function toggleFeeRow(input){
+  const row=input.closest('tr');
+  row.classList.toggle('fee-row-disabled',!input.checked);
+  row.querySelector('.switch-label').textContent=input.checked?'เปิด':'ปิด';
 }
-
-async function savePayouts(){
-const obj={};
-document.querySelectorAll('[data-payout]').forEach(i=>obj[i.dataset.payout]=Number(i.value||0));
-
-try{
-const r=await api('saveServicePayouts',{servicePayouts:obj});
-if(!r.ok)throw Error(r.error||'บันทึกค่ามือไม่สำเร็จ');
-S.servicePayouts=obj;
-toast('บันทึกค่ามือเรียบร้อย');
-}catch(e){toast(e.message,'error')}
+function updateFeeExample(input){
+  const row=input.closest('tr');const service=serviceRecords.find(x=>String(x.ServiceID)===String(row.dataset.serviceId));
+  const type=row.querySelector('.fee-type').value;const value=Number(input.value||0);
+  row.querySelector('.fee-example').textContent=money(type==='PERCENT'?Number(service?.Price||0)*value/100:value);
 }
-
-async function loadExtension(){
-try{
-const r=await api('getExtensionSettings');
-if(r.ok)['30','60','90','120'].forEach(k=>{
-if($('ext'+k))$('ext'+k).value=Number(r.rates?.[k]||0);
-});
-}catch(e){}
+async function saveServiceFees(){
+  const rows=[...document.querySelectorAll('#employeeFeesTableBody tr[data-service-id]')];
+  const fees=rows.map(row=>({ServiceID:row.dataset.serviceId,Status:row.querySelector('.fee-enabled').checked?'ACTIVE':'INACTIVE',FeeType:row.querySelector('.fee-type').value,FeeValue:Number(row.querySelector('.fee-value').value||0)}));
+  if(fees.some(x=>!Number.isFinite(x.FeeValue)||x.FeeValue<0||(x.FeeType==='PERCENT'&&x.FeeValue>100)))return feeMessage('กรุณาตรวจสอบค่ามือให้ถูกต้อง (เปอร์เซ็นต์ต้องไม่เกิน 100)',true);
+  const button=document.getElementById('feeSaveButton');button.disabled=true;button.textContent='กำลังบันทึก...';
+  try{
+    await hanaApi('saveServiceFees',{fees:fees});
+    await loadServiceFees();
+    feeMessage('บันทึกค่ามือกลางรายบริการเรียบร้อยแล้ว ทุกหมอนวดใช้ค่าเดียวกัน');
+  }catch(error){feeMessage(error.message,true);}
+  finally{button.disabled=false;button.textContent='บันทึกค่ามือทั้งหมด';}
 }
+function refreshFeeSettings(){loadServiceFees(true).catch(()=>{});}
 
-async function saveExtension(){
-const rates={
-30:Number($('ext30').value||0),
-60:Number($('ext60').value||0),
-90:Number($('ext90').value||0),
-120:Number($('ext120').value||0)
-};
-
-try{
-const r=await api('saveExtensionSettings',{rates});
-if(!r.ok)throw Error(r.error||'บันทึกไม่สำเร็จ');
-toast('บันทึกค่ามือต่อเวลาแล้ว');
-}catch(e){toast(e.message,'error')}
+function populateBedServiceOptions() {
+  const select = document.getElementById('serviceSelect');
+  if (!select) return;
+  const current = select.value;
+  const list = activeServices();
+  select.innerHTML = '<option value="">เลือกบริการ</option>' + list.map(item =>
+    `<option value="${escapeHtml(item.ServiceID)}">${escapeHtml(item.ServiceName)} · ${Number(item.Duration || 0)} นาที · ${money(item.Price)}</option>`
+  ).join('');
+  if (list.some(x => String(x.ServiceID) === String(current))) select.value = current;
+  onBedServiceChange();
 }
-
-async function renderReport(){
-const p=$('pageContent');
-
-p.innerHTML=`
-<div class="page-head"><div><h1>รายงานรายได้</h1><p>ตรวจสอบยอดรับชำระ ส่วนลด และค่ามือพนักงาน</p></div></div>
-<div class="panel"><div class="form-grid">
-<div class="field"><label>ช่วงรายงาน</label><select id="reportPeriod" onchange="loadReport()"><option value="day" ${reportPeriod==='day'?'selected':''}>รายวัน</option><option value="month" ${reportPeriod==='month'?'selected':''}>รายเดือน</option><option value="year" ${reportPeriod==='year'?'selected':''}>รายปี</option></select></div>
-<div class="field"><label>วันที่อ้างอิง</label><input id="reportDate" type="date" value="${esc(reportDate)}" onchange="loadReport()"></div>
-</div><div id="reportResult" class="muted">กำลังโหลดรายงาน...</div></div>`;
-
-await loadReport();
-}
-
-async function loadReport(){
-reportPeriod=$('reportPeriod').value;
-reportDate=$('reportDate').value;
-
-const box=$('reportResult');
-box.textContent='กำลังโหลดรายงาน...';
-
-try{
-const r=await api('report',{period:reportPeriod,dateKey:reportDate});
-if(!r.ok)throw Error(r.error||'โหลดรายงานไม่สำเร็จ');
-
-box.innerHTML=`
-<div class="grid stats" style="margin-top:15px">
-<div class="stat"><div class="stat-top">ยอดรับสุทธิ</div><strong>${money(r.total)}</strong></div>
-<div class="stat"><div class="stat-top">ยอดก่อนส่วนลด</div><strong>${money(r.gross)}</strong></div>
-<div class="stat"><div class="stat-top">ส่วนลด</div><strong>${money(r.discount)}</strong></div>
-<div class="stat"><div class="stat-top">จำนวนรายการ</div><strong>${Number(r.count||0)}</strong></div>
-<div class="stat"><div class="stat-top">รายได้ร้าน</div><strong>${money(r.shop)}</strong></div>
-<div class="stat"><div class="stat-top">ค่ามือพนักงาน</div><strong>${money(r.staff)}</strong></div>
-<div class="stat"><div class="stat-top">เงินสด</div><strong>${money(r.cash)}</strong></div>
-<div class="stat"><div class="stat-top">เงินโอน</div><strong>${money(r.transfer)}</strong></div>
-</div>
-<div class="panel" style="box-shadow:none;margin:14px 0 0;padding:0;border:0">
-<div class="panel-head"><div><h3>รายละเอียดการชำระ</h3><p>${esc(r.label||'')}</p></div></div>
-<div class="table-wrap"><table><thead><tr><th>เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>พนักงาน</th><th>ยอดสุทธิ</th><th>วิธีชำระ</th></tr></thead>
-<tbody>${(r.details||[]).map(x=>`<tr><td>${x.paidAt?new Date(x.paidAt).toLocaleString('th-TH'):'-'}</td><td>${esc(x.customerName)}</td><td>${esc(x.serviceName)}</td><td>${esc(x.employeeName)}</td><td><b>${money(x.net)}</b></td><td>${esc(x.paymentMethod)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">ไม่มีรายการในช่วงนี้</td></tr>'}</tbody></table></div></div>`;
-
-}catch(e){
-box.innerHTML=`<div class="empty" style="color:var(--red)">${esc(e.message)}</div>`;
-}
+function onBedServiceChange() {
+  const select = document.getElementById('serviceSelect');
+  if (!select) return;
+  const item = serviceRecords.find(x => String(x.ServiceID) === String(select.value) && String(x.Status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+  const duration = document.getElementById('durationSelect');
+  const price = document.getElementById('bedServicePrice');
+  const fee = document.getElementById('bedTherapistFee');
+  const info = document.getElementById('selectedServiceInfo');
+  if (duration) duration.value = item ? Number(item.Duration || 0) + ' นาที' : 'เลือกบริการก่อน';
+  if (price) price.value = item ? money(item.Price) : '-';
+  const calculatedFee = item ? calculateServiceFee(item) : 0;
+  if (fee) fee.value = item ? money(calculatedFee) : '-';
+  if (info) info.textContent = item ? 'ราคา ' + money(item.Price) + ' · ค่ามือหมอ ' + money(calculatedFee) : 'เลือกรายการบริการเพื่อดูราคาและเวลา';
+  updateBedDiscountPreview();
 }
 
-/* Restore session */
-(async function boot(){
-
-if(sessionStorage.getItem('hana_token')){
-
-try{
-
-$('loginScreen').classList.add('hidden');
-$('app').classList.remove('hidden');
-
-await refreshAll();
-showPage('dashboard');
-startLoops();
-
-}catch(e){
-
-$('app').classList.add('hidden');
-$('loginScreen').classList.remove('hidden');
-
+function showNotice() {
+  hanaToast('ยังไม่มีการแจ้งเตือนใหม่');
 }
 
+function initDate() {
+  const now = new Date();
+  document.getElementById('todayDate').textContent =
+    now.toLocaleDateString('th-TH',{
+      weekday:'short',
+      year:'numeric',
+      month:'long',
+      day:'numeric'
+    });
 }
 
-})();
+initDate();
+renderBeds();
+renderSales();
+refreshBedTimers();
+setInterval(refreshBedTimers, 1000);
+loadServices();
+loadEmployees();
+loadServiceFees();
+loadExtensionFees().catch(e=>hanaToast('โหลดค่าต่อเวลาไม่สำเร็จ: '+e.message));
+loadPosData();
 </script>
 </body>
 </html>
