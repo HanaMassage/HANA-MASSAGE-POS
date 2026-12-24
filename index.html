@@ -832,19 +832,8 @@ const body=`
 <div class="small">กดเพื่อเลือกหมอนวด · เลือกได้เฉพาะคนที่ว่าง</div>
 </div>
 <div class="form-grid" style="margin-top:14px">
-<div class="field"><label>ราคา (บาท)</label><input id="jobPrice" type="number" min="0" oninput="updateNewJobDiscountPreview()"></div>
-<div class="field">
-<label>รูปแบบส่วนลด</label>
-<select id="jobDiscountMode" onchange="switchDiscountMode('jobDiscount','jobDiscountMode',Number($('jobPrice')?.value||0),'jobDiscountLabel','jobDiscountPreview')">
-<option value="baht">ลดเป็นบาท (฿)</option>
-<option value="percent">ลดเป็นเปอร์เซ็นต์ (%)</option>
-</select>
-</div>
-<div class="field full">
-<label id="jobDiscountLabel">จำนวนส่วนลด (บาท)</label>
-<input id="jobDiscount" type="number" min="0" step="0.01" value="0" oninput="updateNewJobDiscountPreview()">
-<div class="small" id="jobDiscountPreview">ส่วนลดจริง 0 ฿</div>
-</div>
+<div class="field"><label>ราคา (บาท)</label><input id="jobPrice" type="number" min="0"></div>
+<div class="field"><label>ส่วนลด (บาท)</label><input id="jobDiscount" type="number" min="0" value="0"></div>
 </div>
 <div class="small">${mode==='start'?'ยืนยันแล้วระบบจะเริ่มจับเวลาทันที':'บันทึกเป็นรายการเตรียมไว้ โดยยังไม่เริ่มจับเวลา'}</div>`;
 
@@ -857,48 +846,9 @@ true);
 updateJobPrice();
 }
 
-function calculateDiscountAmount(value,mode,baseAmount){
-const raw=Number(value||0);
-const base=Math.max(0,Number(baseAmount||0));
-if(!Number.isFinite(raw)||raw<0)return NaN;
-const amount=mode==='percent'?base*Math.min(raw,100)/100:raw;
-return Math.min(base,Math.max(0,amount));
-}
-
-function switchDiscountMode(inputId,modeId,baseAmount,labelId,previewId){
-const input=$(inputId),modeSelect=$(modeId);
-if(!input||!modeSelect)return;
-const previousMode=input.dataset.discountMode||'baht';
-const nextMode=modeSelect.value;
-const base=Math.max(0,Number(baseAmount||0));
-const currentAmount=calculateDiscountAmount(input.value,previousMode,base);
-if(Number.isFinite(currentAmount)){
-input.value=nextMode==='percent'?(base>0?(currentAmount/base*100).toFixed(2):0):currentAmount.toFixed(2);
-}
-input.dataset.discountMode=nextMode;
-const label=$(labelId);
-if(label)label.textContent=nextMode==='percent'?'เปอร์เซ็นต์ส่วนลด (%)':'จำนวนส่วนลด (บาท)';
-updateDiscountPreview(inputId,modeId,base,labelId,previewId);
-}
-
-function updateDiscountPreview(inputId,modeId,baseAmount,labelId,previewId){
-const input=$(inputId),mode=$(modeId)?.value||'baht';
-if(!input)return;
-const base=Math.max(0,Number(baseAmount||0));
-input.max=mode==='percent'?100:base;
-const amount=calculateDiscountAmount(input.value,mode,base);
-const preview=$(previewId);
-if(preview)preview.textContent='ส่วนลดจริง '+money(Number.isFinite(amount)?amount:0);
-}
-
-function updateNewJobDiscountPreview(){
-updateDiscountPreview('jobDiscount','jobDiscountMode',Number($('jobPrice')?.value||0),'jobDiscountLabel','jobDiscountPreview');
-}
-
 function updateJobPrice(){
 const s=S.services.find(x=>String(x.id)===$('jobService')?.value);
 if(s&&$('jobPrice'))$('jobPrice').value=s.price;
-updateNewJobDiscountPreview();
 }
 
 async function saveNewJob(mode){
@@ -925,11 +875,11 @@ customerName:$('jobCustomer').value.trim()||'ลูกค้าทั่วไ�
 employeeId,
 serviceId:$('jobService').value,
 price:Number($('jobPrice').value),
-discount:calculateDiscountAmount($('jobDiscount').value,$('jobDiscountMode').value,Number($('jobPrice').value||0))
+discount:Number($('jobDiscount').value||0)
 };
 
-if(!Number.isFinite(booking.discount)||booking.discount<0){
-toast('กรุณาตรวจสอบจำนวนส่วนลด','error');
+if(booking.discount>booking.price){
+toast('ส่วนลดต้องไม่เกินราคาบริการ','error');
 return;
 }
 
@@ -1040,16 +990,8 @@ modal('กำลังให้บริการ',
 
 <div class="form-grid" style="margin-top:12px">
 <div class="field">
-<label>รูปแบบส่วนลด</label>
-<select id="jobDiscountEditMode" onchange="switchDiscountMode('jobDiscountEdit','jobDiscountEditMode',${Number(b.price||0)+extras.reduce((a,x)=>a+Number(x.price||0),0)},'jobDiscountEditLabel','jobDiscountEditPreview')">
-<option value="baht">ลดเป็นบาท (฿)</option>
-<option value="percent">ลดเป็นเปอร์เซ็นต์ (%)</option>
-</select>
-</div>
-<div class="field">
-<label id="jobDiscountEditLabel">จำนวนส่วนลด (บาท)</label>
-<input id="jobDiscountEdit" type="number" min="0" step="0.01" value="${Number(b.discount||0)}" data-discount-mode="baht" oninput="updateDiscountPreview('jobDiscountEdit','jobDiscountEditMode',${Number(b.price||0)+extras.reduce((a,x)=>a+Number(x.price||0),0)},'jobDiscountEditLabel','jobDiscountEditPreview')">
-<div class="small" id="jobDiscountEditPreview">ส่วนลดจริง ${money(b.discount||0)}</div>
+<label>ส่วนลด (บาท)</label>
+<input id="jobDiscountEdit" type="number" min="0" value="${Number(b.discount||0)}">
 </div>
 <div class="field">
 <label>เพิ่มบริการ</label>
@@ -1085,10 +1027,7 @@ updateTimers();
 }
 
 async function saveDiscount(){
-const b=selectedBooking;
-const gross=Number(b?.price||0)+(b?.extras||[]).reduce((a,x)=>a+Number(x.price||0),0);
-const d=calculateDiscountAmount($('jobDiscountEdit').value,$('jobDiscountEditMode').value,gross);
-if(!Number.isFinite(d)||d<0){toast('กรุณาตรวจสอบจำนวนส่วนลด','error');return;}
+const d=Number($('jobDiscountEdit').value||0);
 try{
 const r=await api('setBookingDiscount',{bookingId:selectedBooking.id,discount:d});
 if(!r.ok)throw Error(r.error||'บันทึกส่วนลดไม่สำเร็จ');
@@ -1166,23 +1105,42 @@ toast(e.message,'error');
 }
 }
 
-/* รับชำระเงิน: Spacebar ใส่ยอดสุทธิ */
+/* รับชำระเงิน: เลือกส่วนลดเป็นบาทหรือเปอร์เซ็นต์ และคำนวณยอดสุทธิทันที */
 function openCheckout(){
 const b=selectedBooking;
 if(!b)return;
 
 const extras=b.extras||[];
 const gross=Number(b.price)+extras.reduce((s,x)=>s+Number(x.price||0),0);
-const net=Math.max(0,gross-Number(b.discount||0));
-
-checkout={booking:b,gross,net};
+const currentDiscount=Math.min(gross,Math.max(0,Number(b.discount||0)));
+checkout={booking:b,gross,net:Math.max(0,gross-currentDiscount),discountAmount:currentDiscount,discountMode:'baht'};
 
 modal('รับชำระเงิน',
 `${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
-`<div class="stat">
+`<div class="field">
+<label>ยอดก่อนหักส่วนลด</label>
+<input value="${gross}" readonly>
+</div>
+
+<div class="form-grid">
+<div class="field">
+<label>รูปแบบส่วนลด</label>
+<select id="checkoutDiscountMode" onchange="changeCheckoutDiscountMode()">
+<option value="baht">ลดเป็นบาท (฿)</option>
+<option value="percent">ลดเป็นเปอร์เซ็นต์ (%)</option>
+</select>
+</div>
+<div class="field">
+<label id="checkoutDiscountLabel">ส่วนลด (บาท)</label>
+<input id="checkoutDiscount" type="number" min="0" max="${gross}" step="0.01" value="${currentDiscount}" oninput="updateCheckoutTotal()" placeholder="กรอกส่วนลด">
+</div>
+</div>
+<div class="stat" style="margin:12px 0">
+<div class="stat-top">ส่วนลดที่คิดเป็นเงินจริง</div>
+<strong id="checkoutDiscountAmount">${money(currentDiscount)}</strong>
+<div class="divider"></div>
 <div class="stat-top">ยอดชำระสุทธิ</div>
-<strong>${money(net)}</strong>
-<small>ยอดก่อนลด ${money(gross)} · ส่วนลด ${money(b.discount)}</small>
+<strong id="checkoutNet">${money(checkout.net)}</strong>
 </div>
 
 <div class="field">
@@ -1207,6 +1165,49 @@ modal('รับชำระเงิน',
 <button class="btn btn-gold" id="checkoutBtn" onclick="confirmCheckout()">ยืนยันรับชำระ</button>`);
 
 setTimeout(()=>$('cashReceived')?.focus(),100);
+}
+
+function getCheckoutDiscountAmount(){
+if(!checkout)return 0;
+const raw=Number($('checkoutDiscount')?.value||0);
+if(!Number.isFinite(raw)||raw<0)return NaN;
+const amount=$('checkoutDiscountMode')?.value==='percent'?checkout.gross*Math.min(raw,100)/100:raw;
+return Math.round(Math.min(checkout.gross,Math.max(0,amount))*100)/100;
+}
+
+function changeCheckoutDiscountMode(){
+if(!checkout)return;
+const mode=$('checkoutDiscountMode').value;
+const input=$('checkoutDiscount');
+const label=$('checkoutDiscountLabel');
+if(mode==='percent'){
+input.value=checkout.gross>0?(checkout.discountAmount/checkout.gross*100).toFixed(2):0;
+input.max=100;
+label.textContent='ส่วนลด (เปอร์เซ็นต์ %)';
+}else{
+input.value=checkout.discountAmount.toFixed(2);
+input.max=checkout.gross;
+label.textContent='ส่วนลด (บาท)';
+}
+checkout.discountMode=mode;
+updateCheckoutTotal();
+}
+
+function updateCheckoutTotal(){
+if(!checkout)return;
+const mode=$('checkoutDiscountMode')?.value||'baht';
+const input=$('checkoutDiscount');
+if(input)input.max=mode==='percent'?100:checkout.gross;
+const discount=getCheckoutDiscountAmount();
+if(!Number.isFinite(discount)){
+$('checkoutDiscountAmount').textContent='กรุณากรอกตัวเลขที่ถูกต้อง';
+return;
+}
+checkout.discountAmount=discount;
+checkout.net=Math.max(0,Math.round((checkout.gross-discount)*100)/100);
+$('checkoutDiscountAmount').textContent=money(discount);
+$('checkoutNet').textContent=money(checkout.net);
+calcChange();
 }
 
 function cashShortcut(event){
@@ -1238,6 +1239,13 @@ const btn=$('checkoutBtn');
 if(btn?.disabled)return;
 
 const method=$('paymentMethod').value;
+const discount=getCheckoutDiscountAmount();
+if(!Number.isFinite(discount)||discount<0||discount>checkout.gross){
+toast('กรุณาตรวจสอบจำนวนส่วนลด','error');
+return;
+}
+checkout.discountAmount=discount;
+checkout.net=Math.max(0,Math.round((checkout.gross-discount)*100)/100);
 const received=method==='เงินสด'?Number($('cashReceived').value||0):checkout.net;
 
 if(method==='เงินสด'&&received<checkout.net){
@@ -1248,6 +1256,10 @@ return;
 busy(btn,true);
 
 try{
+// บันทึกส่วนลดรวมเป็นจำนวนเงินจริงในระบบเดิม ก่อนปิดบิล
+const discountResult=await api('setBookingDiscount',{bookingId:checkout.booking.id,discount:discount});
+if(!discountResult.ok)throw Error(discountResult.error||'บันทึกส่วนลดไม่สำเร็จ');
+
 const r=await api('finishBooking',{
 bookingId:checkout.booking.id,
 paymentMethod:method,
