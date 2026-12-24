@@ -222,7 +222,19 @@ width:min(590px,100%);max-height:92vh;max-height:calc(100dvh - 32px);
 overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
 background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 80px #0003
 }
-.modal.wide{width:min(820px,100%)}
+ .modal.wide{width:min(820px,100%)}
+/* Popup รับชำระเงินแบบสองคอลัมน์ */
+.modal.checkout-modal{width:min(1040px,100%);padding:28px;}
+.checkout-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.checkout-panel{background:#fbfaf7;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.checkout-panel h4{margin:0 0 14px;color:var(--green);font-size:15px}
+.checkout-panel .field:first-child{margin-top:0}
+.checkout-total{background:#f3eee3;border:1px solid #e7dcc8;border-radius:14px;padding:16px;margin-top:14px}
+.checkout-total .stat-top{margin-bottom:5px}
+.checkout-total strong{font-size:25px;color:var(--green)}
+.checkout-modal .modal-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:720px){.modal.checkout-modal{padding:18px;width:min(100%,560px)}.checkout-layout{grid-template-columns:1fr;gap:12px}.checkout-panel{padding:15px}.checkout-total strong{font-size:22px}}
+
 .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
 .modal-head h3{margin:0;font-size:18px}
 .modal-head p{margin:4px 0;color:var(--muted);font-size:12px}
@@ -1261,11 +1273,13 @@ checkout={booking:b,gross,net:Math.max(0,gross-currentDiscount),discountAmount:c
 
 modal('รับชำระเงิน',
 `${b.bedName} · ${b.customerName||'ลูกค้าทั่วไป'}`,
-`<div class="field">
+`<div class="checkout-layout">
+<div class="checkout-panel">
+<h4>สรุปรายการและส่วนลด</h4>
+<div class="field">
 <label>ยอดก่อนหักส่วนลด</label>
 <input value="${gross}" readonly>
 </div>
-
 <div class="form-grid">
 <div class="field">
 <label>รูปแบบส่วนลด</label>
@@ -1279,14 +1293,16 @@ modal('รับชำระเงิน',
 <input id="checkoutDiscount" type="number" min="0" max="${gross}" step="0.01" value="${currentDiscount}" oninput="updateCheckoutTotal()" placeholder="กรอกส่วนลด">
 </div>
 </div>
-<div class="stat" style="margin:12px 0">
+<div class="checkout-total">
 <div class="stat-top">ส่วนลดที่คิดเป็นเงินจริง</div>
 <strong id="checkoutDiscountAmount">${money(currentDiscount)}</strong>
 <div class="divider"></div>
 <div class="stat-top">ยอดชำระสุทธิ</div>
 <strong id="checkoutNet">${money(checkout.net)}</strong>
 </div>
-
+</div>
+<div class="checkout-panel">
+<h4>รายละเอียดการรับชำระ</h4>
 <div class="field">
 <label>วิธีชำระเงิน</label>
 <select id="paymentMethod" onchange="toggleCash()">
@@ -1294,19 +1310,20 @@ modal('รับชำระเงิน',
 <option value="โอนเงิน">โอนเงิน</option>
 </select>
 </div>
-
 <div class="field" id="cashField">
 <label>รับเงินสด</label>
 <input id="cashReceived" type="number" min="0" oninput="calcChange()" onkeydown="cashShortcut(event)" placeholder="กรอกจำนวนเงิน หรือกด Spacebar">
 <div class="small">กด Spacebar เพื่อรับเงินพอดีอัตโนมัติ</div>
 </div>
-
 <div class="employee-row">
 <span>เงินทอน</span>
 <b id="changeValue">0 ฿</b>
+</div>
+</div>
 </div>`,
 `<button class="btn btn-light" onclick="openActive('${esc(b.bedId)}')">ย้อนกลับ</button>
-<button class="btn btn-gold" id="checkoutBtn" onclick="confirmCheckout()">ยืนยันรับชำระ</button>`);
+<button class="btn btn-gold" id="checkoutBtn" onclick="confirmCheckout()">ยืนยันรับชำระ</button>`,true);
+$('modalRoot').querySelector('.modal')?.classList.add('checkout-modal');
 
 setTimeout(()=>$('cashReceived')?.focus(),100);
 }
